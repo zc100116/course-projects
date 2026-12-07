@@ -1,0 +1,2 @@
+N=2..16: disagreements between proof and cycle model: 0
+examples N=8: gap 15 -> True | gap 14 -> False | gap 9 -> True | gap 16 -> True
