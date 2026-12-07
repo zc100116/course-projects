@@ -16,7 +16,7 @@
 // are don't-care until their valid bit says otherwise.
 // -----------------------------------------------------------------------------
 module sa_pe #(
-    parameter integer CPA_ARCH = 2
+    parameter integer CPA_ARCH = 1
 ) (
     input  wire        clk,
     input  wire        rst_n,

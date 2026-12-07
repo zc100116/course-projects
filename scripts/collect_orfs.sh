@@ -13,14 +13,20 @@ mkdir -p "$OUT"/{reports,logs,images,results}
 cp -f "$R"/*.rpt "$R"/*.txt "$R"/*.json "$OUT/reports/" 2>/dev/null || true
 cp -f "$L"/*.log "$L"/*.json "$OUT/logs/" 2>/dev/null || true
 cp -f "$S"/6_final.v "$S"/6_final.sdc "$S"/6_final.gds "$S"/6_final.def "$S"/6_final.spef "$OUT/results/" 2>/dev/null || true
+# LITE=1 (design-space experiments): keep only the overall layout and the worst path image
 for w in "$R"/*.webp; do
   [ -e "$w" ] || continue
-  convert "$w" "$OUT/images/$(basename "${w%.webp}").png"
+  b=$(basename "${w%.webp}")
+  if [ "${LITE:-0}" = 1 ] && [ "$b" != final_all ] && [ "$b" != final_worst_path ]; then continue; fi
+  convert "$w" "$OUT/images/$b.png"
 done
+if [ "${LITE:-0}" = 1 ]; then
+  rm -f "$OUT"/results/6_final.def "$OUT"/results/6_final.spef "$OUT"/results/6_final.gds
+fi
 
 # KLayout rendering of the final GDS with the platform layer colours
 LYP=$(ls /opt/eda-open/current/flow/platforms/$PLAT/*.lyp 2>/dev/null | head -1 || true)
-if [ -f "$S/6_final.gds" ]; then
+if [ -f "$S/6_final.gds" ] && [ "${LITE:-0}" != 1 ]; then
   klayout -zz -r "$ROOT/scripts/gds2png.py" -rd gds="$S/6_final.gds" -rd lyp="$LYP" \
           -rd out="$OUT/images/klayout_6_final_gds.png" >/dev/null
 fi

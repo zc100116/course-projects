@@ -44,6 +44,7 @@ def tcl_for(top: str, mark: dict) -> str:
     t0 = int(mark["t0_ns"] * 1000)  # dump timescale is 1 ps
     t1 = int(mark["t1_ns"] * 1000)
     lines = [TCL_HELPERS,
+             f"gtkwave::/Edit/Set_Trace_Max_Hier {mark.get('hier', 1)}",
              f"set sigs {{}}; foreach s {{{' '.join(sigs)}}} {{ lappend sigs [fullname $s] }}",
              "gtkwave::addSignalsFromList $sigs"]
     for fmt, lst in fmts.items():

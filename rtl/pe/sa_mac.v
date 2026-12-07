@@ -15,7 +15,7 @@
 // that a multiply-then-add MAC would need.
 // -----------------------------------------------------------------------------
 module sa_mac #(
-    parameter integer CPA_ARCH = 2   // 0 ripple, 1 Sklansky, 2 Kogge-Stone, 3 Brent-Kung, 4 Han-Carlson
+    parameter integer CPA_ARCH = 1   // 0 ripple, 1 Sklansky, 2 Kogge-Stone, 3 Brent-Kung, 4 Han-Carlson
 ) (
     input  wire [8:0]  a,
     input  wire [8:0]  b,

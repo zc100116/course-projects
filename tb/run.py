@@ -19,12 +19,21 @@ from cocotb_tools.runner import get_runner
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
+PE_SRCS = ["rtl/pe/sa_cells.v", "rtl/pe/sa_booth9.v", "rtl/pe/gen/sa_tree_mac.v",
+           "rtl/pe/gen/sa_cpa32.v", "rtl/pe/sa_mac.v", "rtl/pe/sa_pe.v"]
+
 BENCHES = {
     "mac_ref": dict(
         top="mac_ref",
         sources=["rtl/ref/mac_ref.v"],
         test_module="test_mac_ref",
         params={"ACC_W": 32},
+    ),
+    "sa_top": dict(
+        top="sa_top",
+        sources=PE_SRCS + ["rtl/array/sa_in.v", "rtl/array/sa_array.v", "rtl/array/sa_top.v"],
+        test_module="test_sa_top",
+        params={"N": 8, "CPA_ARCH": 1},
     ),
 }
 
@@ -35,7 +44,7 @@ def main() -> int:
     ap.add_argument("--sim", default="icarus")
     ap.add_argument("--waves", action="store_true")
     ap.add_argument("--seed", type=int, default=12345)
-    ap.add_argument("--testcase", default=None)
+    ap.add_argument("--testcase", default=None, help="comma-separated test names")
     args = ap.parse_args()
 
     cfg = BENCHES[args.bench]
@@ -53,13 +62,14 @@ def main() -> int:
     results = runner.test(
         hdl_toplevel=cfg["top"],
         test_module=cfg["test_module"],
-        testcase=args.testcase,
+        testcase=args.testcase.split(",") if args.testcase else None,
         test_dir=ROOT / "tb",
         build_dir=build_dir,
         waves=args.waves,
         seed=args.seed,
         results_xml=str(build_dir / "results.xml"),
         extra_env={"REPO_ROOT": str(ROOT), "SIM_BUILD_DIR": str(build_dir),
+                   "SA_N": str(cfg["params"].get("N", 8)),
                    "PYTHONPATH": f"{ROOT / 'model'}:{ROOT / 'tb'}"},
     )
     n_tests, n_fail = get_results(results)
