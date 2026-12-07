@@ -1,0 +1,18 @@
+$ verilator --binary --timing -Wno-fatal --top-module tb_mac_exhaustive rtl/pe/sa_cells.v rtl/pe/sa_booth9.v rtl/pe/gen/sa_tree_mac.v rtl/pe/gen/sa_cpa32.v rtl/pe/sa_mac.v rtl/exp/gen/exp_tree_mul.v rtl/exp/gen/exp_tree_csa.v rtl/exp/gen/exp_cpa18.v rtl/exp/exp_variants.v tb/unit/tb_mac_exhaustive.v 
+$ ./Vtb_mac_exhaustive
+tb_mac_exhaustive: 2^18 operand pairs x 16 accumulator values
+vectors checked             : 4194304
+sa_mac  ripple       errors : 0
+sa_mac  Sklansky     errors : 0
+sa_mac  Kogge-Stone  errors : 0
+sa_mac  Brent-Kung   errors : 0
+sa_mac  Han-Carlson  errors : 0
+exp_mul (a*b)        errors : 0
+exp_mac_sep          errors : 0
+exp_mac_csa (s+c)    errors : 0
+RESULT: PASS
+- /home/userone/sa_proj/tb/unit/tb_mac_exhaustive.v:127: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.051 devel
+- Verilator: $finish at 4ms; walltime 4.823 s; speed 869.729 us/s
+- Verilator: cpu 4.774 s on 1 threads; allocated 6 MB
+runtime: 4.8 s

@@ -20,7 +20,18 @@ PLATFORM ?= nangate45
 DESIGN   ?= mac_ref
 VARIANT  ?= base
 
-.PHONY: sim pnr index model-test clean-sim
+.PHONY: sim vtb gen pnr index model-test clean-sim
+
+# regenerate the structural arithmetic (Dadda trees, prefix adders) + statistics
+gen:
+	@mkdir -p $(EVID)/$(TAG)
+	$(PY) scripts/gen/gen_arith.py | tee $(EVID)/$(TAG)/gen_arith.log
+	cp -f rtl/pe/gen/gen_stats.json $(EVID)/$(TAG)/
+
+# self-checking Verilog testbench under Verilator: make vtb TB=tb_mac_exhaustive TAG=...
+vtb:
+	tb/unit/run_vtb.sh $(TB) $(EVID)/$(TAG)/$(TB).log
+	$(PLOTPY) scripts/log2png.py $(EVID)/$(TAG)/$(TB).log $(EVID)/$(TAG)/$(TB).png --title "Verilator: $(TB)"
 
 model-test:
 	$(PY) model/golden.py

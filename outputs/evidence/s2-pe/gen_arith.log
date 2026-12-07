@@ -1,0 +1,27 @@
+sa_tree_mac  stages=4 FA= 41 HA=27 max height 7 -> targets [6, 4, 3, 2]  est.delay=10.0
+    input        :  2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 3 3 4 4 5 5 6 7 7 5 6 4 5 3 4 2 3
+    after stage 1:  2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 3 3 4 4 5 6 6 6 6 5 6 4 5 3 4 2 3
+    after stage 2:  2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 3 4 4 4 4 4 4 4 4 4 4 4 4 3 4 2 3
+    after stage 3:  2 2 2 2 2 2 2 2 2 2 2 2 2 2 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 2 3
+    after stage 4:  2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+exp_tree_mul stages=3 FA= 25 HA=11 max height 6 -> targets [4, 3, 2]  est.delay=8.5
+    input        :  1 2 2 3 3 4 4 5 6 6 4 5 3 4 2 3 1 2
+    after stage 1:  1 2 2 3 4 4 4 4 4 4 4 4 3 4 2 3 1 2
+    after stage 2:  1 2 3 3 3 3 3 3 3 3 3 3 3 3 2 3 1 2
+    after stage 3:  2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 1 2
+exp_tree_csa stages=4 FA= 72 HA=28 max height 8 -> targets [6, 4, 3, 2]  est.delay=10.0
+    input        :  3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 4 4 5 5 6 6 7 8 8 6 7 5 6 4 5 3 4
+    after stage 1:  3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 4 4 5 6 6 6 6 6 6 6 6 5 6 4 5 3 4
+    after stage 2:  3 3 3 3 3 3 3 3 3 3 3 3 3 3 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 3 4
+    after stage 3:  3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3
+    after stage 4:  2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+sa_cpa32   ripple       prefix levels=31 G-nodes=31
+sa_cpa32   Sklansky     prefix levels= 5 G-nodes=80
+sa_cpa32   Kogge-Stone  prefix levels= 5 G-nodes=129
+sa_cpa32   Brent-Kung   prefix levels= 9 G-nodes=57
+sa_cpa32   Han-Carlson  prefix levels= 6 G-nodes=80
+exp_cpa18  ripple       prefix levels=17 G-nodes=17
+exp_cpa18  Sklansky     prefix levels= 5 G-nodes=35
+exp_cpa18  Kogge-Stone  prefix levels= 5 G-nodes=59
+exp_cpa18  Brent-Kung   prefix levels= 7 G-nodes=29
+exp_cpa18  Han-Carlson  prefix levels= 6 G-nodes=38
