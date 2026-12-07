@@ -10,3 +10,4 @@ build/
 *.spef
 *.gds
 *.def
+*_miter.aig
