@@ -8,7 +8,8 @@
 #   3. ABC iprove: prove every miter output constant 0 (a failing output is a
 #      counterexample; its name is looked up in *_points.txt)
 #
-#   lec_regcorr.sh TOP RTL_FILELIST NETLIST LOG
+#   [CHPARAM="N 16"] lec_regcorr.sh TOP RTL_FILELIST NETLIST LOG
+#   (CHPARAM: RTL top-level parameter overrides, e.g. for the 16x16 netlist)
 set -euo pipefail
 TOP=$1 FL=$2 NET=$3 LOG=$4
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
@@ -20,7 +21,9 @@ PREP="proc; flatten; opt_clean; techmap; techmap -map $ROOT/formal/async2sync_ma
   echo "LEC  gold = RTL ($FL), gate = $NET, top = $TOP"
   echo "     method: register correspondence by name + combinational check of every compare point (ABC &cec)"
   start=$(date +%s.%N)
-  yosys-orfs -q -p "read_verilog $RTL; hierarchy -top $TOP; $PREP;
+  CP=""
+  [ -n "${CHPARAM:-}" ] && CP="-chparam ${CHPARAM}"
+  yosys-orfs -q -p "read_verilog $RTL; hierarchy -top $TOP $CP; $PREP;
                     write_aiger -ascii -map $WD/gold.map $WD/gold.aag" > /dev/null
   # gate: opt_merge folds the two identical storage regs of each liberty cell model
   # (IQ, and the copy that drives QN) into one
