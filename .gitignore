@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+sim_build/
+build/
+.pylib/
+# large binaries stay local under outputs/evidence (not committed)
+*.odb
+*.fst
+*.vcd
+*.spef
+*.gds
+*.def

@@ -1,0 +1,46 @@
+# INT8 脉动阵列矩阵乘法加速器（课程作业第 12 题）
+
+2026 秋《数字集成电路设计》课程作业。设计、验证与后端实现全部使用开源工具，在课程虚拟机（`ssh sim-vm`）上运行。
+
+## 目录
+
+| 目录 | 内容 |
+|---|---|
+| `rtl/ref/` | 行为级参考模型（用 `*` 写的 MAC，作为对照组和等价检查的标准答案） |
+| `rtl/pe/` | 手工设计的运算单元：Booth 编码、Dadda 压缩树、前缀加法器、MAC |
+| `rtl/array/` | 脉动阵列、错拍/排空逻辑、控制器 |
+| `model/` | 比特精确的 Python 参考模型（`golden.py`） |
+| `tb/` | cocotb 测试平台（`run.py` 为统一入口） |
+| `flow/<平台>/<设计>/` | ORFS 配置（`config.mk`）与时序约束（`constraint.sdc`） |
+| `scripts/` | 远程运行、证据收集、出图脚本 |
+| `outputs/` | 文档（调研、规格、报告）与 `evidence/` 结果留存 |
+
+## 运行方式（在本机执行）
+
+```bash
+scripts/vm.sh make model-test                                   # 参考模型自检
+scripts/vm.sh make sim BENCH=mac_ref WAVES=1 TAG=s0-smoke       # 仿真 + 日志截图 + 波形截图
+scripts/vm.sh make pnr DESIGN=mac_ref PLATFORM=nangate45 TAG=s0-smoke   # RTL→GDS + 报告/版图收集
+scripts/vm.sh make index                                        # 重建 outputs/evidence/INDEX.md
+```
+
+`scripts/vm.sh` 先把源码同步到虚拟机的 `~/sa_proj`，再用 `/opt/eda-open/env.sh` 的干净开源环境执行命令（避开 Cadence 登录环境），最后把 `outputs/evidence/` 拉回本机。
+
+## 结果留存规则
+
+每次运行都把证据存到 `outputs/evidence/<TAG>/`：
+
+- `sim/`：仿真日志、日志截图（`*_sim_log.png`）、GTKWave 波形截图（`wave_*.png`）
+- `pnr_<平台>_<设计>_<变体>/`：
+  - `reports/`：综合、布局、时钟树、布线、最终时序/功耗/面积报告
+  - `logs/`：各步骤日志
+  - `results/`：最终网表、SDC、DEF、GDS
+  - `images/`：OpenROAD 版图截图、KLayout 渲染的 GDS、报告截图
+
+GDS、DEF、ODB、SPEF、FST 等大文件只保存在本地，不提交到 git。
+
+## 环境说明（虚拟机上的两处特殊处理）
+
+- **`scripts/bin/vvp`**：oss-cad-suite 自带的 `vvp` 包装脚本会强制加载它打包的 OpenSSL 和 Python 3.11，与 cocotb 使用的 Python 3.12 冲突。这个包装脚本改用系统动态链接器，只引入 vvp 必需的几个库。
+- **GTKWave 截图**：在 Xvfb 虚拟显示上运行时必须设置 `GDK_BACKEND=x11`，否则主窗口不会出现（见 `scripts/wave2png.py`）。
+- **出图用的 Python 库**（matplotlib、pillow）装在虚拟机的 `~/sa_proj/.pylib`，出图脚本用 `/opt/eda-open/python-env-20261204/bin/python3` 直接调用。不能用 `python-eda`，因为它会清掉 `PYTHONPATH`。

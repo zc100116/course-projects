@@ -1,0 +1,21 @@
+Yosys 0.68+ (git sha1 a5af9d690, Release, GNU /usr/bin/c++ 11.5.0) [github.com/The-OpenROAD-Project/yosys at HEAD]
+Using ABC speed script.
+1. Executing Liberty frontend: /opt/eda-open/current/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
+2. Executing Liberty frontend: /opt/eda-open/current/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
+3. Executing Verilog-2005 frontend: /home/userone/sa_proj/rtl/ref/mac_ref.v
+4. Executing Verilog-2005 frontend: /opt/eda-open/current/flow/platforms/nangate45/cells_clkgate.v
+5. Executing HIERARCHY pass (managing design hierarchy).
+6. Executing AST frontend in derive mode using pre-parsed AST for module `\mac_ref'.
+6.1. Analyzing design hierarchy..
+6.2. Analyzing design hierarchy..
+7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Warning: Ignoring module mac_ref because it contains processes (run 'proc' command first).
+8. Executing RTLIL backend.
+Warnings: 1 unique messages, 1 total
+End of script. Logfile hash: 8e52612063, time: 0.19s, user: 0.07s, system: 0.03s, MEM: 42.88 MB peak
+Yosys 0.68+ (git sha1 a5af9d690, Release, GNU /usr/bin/c++ 11.5.0) [github.com/The-OpenROAD-Project/yosys at HEAD]
+Time spent: 92% 4x read_liberty (0 sec), 2% 2x write_rtlil (0 sec), ...
+Elapsed time: 0:00.20[h:]min:sec. CPU time: user 0.14 sys 0.05 (98%). Peak memory: 47104KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+1_1_yosys_canonicalize .rtlil        0        0     0.95       46 fe74d2e657
