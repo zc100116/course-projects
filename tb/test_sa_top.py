@@ -21,7 +21,9 @@ from cocotb.triggers import FallingEdge, ReadOnly, RisingEdge
 from tbutil import MODES, WaveMarks, mode_name, now_ns  # noqa: I001  (sets sys.path)
 import golden
 
-CLK_NS = 10
+# 10 ns for the functional regression; the power run sets SA_CLK_NS=1.2 (the
+# implementation clock) so that the dumped switching activity is per real time
+CLK_NS = float(os.environ.get("SA_CLK_NS", "10"))
 ACC_W = 32
 
 
@@ -109,12 +111,20 @@ class Bench:
             ov = int(d.out_valid.value)
             if not ov:
                 continue
-            data = int(d.out_data.value)
+            # decode only the valid columns: an idle column's data is a don't-care and
+            # may be X in gate-level simulation (registers without reset)
+            bits = str(d.out_data.value)            # MSB first
             t_now = now_ns()
             for j in range(n):
                 if not (ov >> j) & 1:
                     continue
-                got = (data >> (32 * j)) & 0xFFFFFFFF
+                word = bits[len(bits) - 32 * (j + 1): len(bits) - 32 * j]
+                if set(word) - {"0", "1"}:
+                    self.errors += 1
+                    d._log.error("column %d: valid result contains X/Z: %s", j, word)
+                    self.col_ptr[j] += 1
+                    continue
+                got = int(word, 2)
                 idx = self.col_ptr[j]
                 self.col_ptr[j] += 1
                 ti, i = divmod(idx, n)
@@ -173,16 +183,25 @@ async def t1_directed_single_tile(dut):
     t0 = now_ns()
     await b.send([Tile(a, bm, False, False)])
     await b.drain()
-    WaveMarks().add("sa_top_single_tile", t0 + 30, t0 + 560,
+    pe = "u_array.row[{}].col[{}].u_pe.{}"
+    # figure 1: operands enter skewed (staircase) and PE(0,0) accumulates; ~20 cycles
+    WaveMarks().add("sa_top_t1_inputs", t0 + 30, t0 + 250,
                     ["clk", "in_valid", "in_ready", "in_last",
-                     "u_array.row[0].col[0].u_pe.a_q:dec", "u_array.row[1].col[0].u_pe.a_q:dec",
-                     "u_array.row[2].col[0].u_pe.a_q:dec", "u_array.row[3].col[0].u_pe.a_q:dec",
-                     "u_array.row[0].col[1].u_pe.b_q:dec", "u_array.row[0].col[2].u_pe.b_q:dec",
-                     "u_array.row[0].col[0].u_pe.acc:sdec", "u_array.row[7].col[7].u_pe.acc:sdec",
-                     "out_valid:bin",
-                     "u_array.row[0].col[0].u_pe.sh:sdec", "u_array.row[0].col[1].u_pe.sh:sdec"],
-                    "one tile: skewed operands (staircase), accumulation, results leaving the top every 2 cycles",
-                    hier=4)
+                     pe.format(0, 0, "a_q:sdec"), pe.format(1, 0, "a_q:sdec"),
+                     pe.format(2, 0, "a_q:sdec"), pe.format(3, 0, "a_q:sdec"),
+                     pe.format(0, 0, "b_q:sdec"), pe.format(0, 1, "b_q:sdec"), pe.format(0, 2, "b_q:sdec"),
+                     pe.format(0, 0, "v_q"), pe.format(0, 0, "l_q"),
+                     pe.format(0, 0, "acc:sdec"), pe.format(1, 1, "acc:sdec")],
+                    "inputs: row i of A reaches column 0 i cycles late (staircase), B likewise per column; "
+                    "PE(0,0) accumulates 4, 10, 16, 20, 44", hier=4, width=1900)
+    # figure 2: results leave the top of columns 0 and 1, one every 2 cycles; ~30 cycles
+    WaveMarks().add("sa_top_t1_outputs", t0 + 100, t0 + 420,
+                    ["clk", "in_last", pe.format(7, 7, "acc:sdec"), "out_valid:bin",
+                     pe.format(0, 0, "sh:sdec"), pe.format(0, 0, "sh_v"),
+                     pe.format(0, 1, "sh:sdec"), pe.format(0, 1, "sh_v"),
+                     pe.format(1, 0, "sh:sdec"), pe.format(7, 0, "sh:sdec")],
+                    "outputs: C[i][j] appears on column j at t_L+2+2i+j; the chain carries one result every "
+                    "2 cycles", hier=4, width=2700)
     dut._log.info("C[0][:] = %s (matches numpy)", [int(x) for x in golden.matmul(a, bm, False, False)[0]])
     b.finish("t1_directed_single_tile")
 
@@ -236,12 +255,16 @@ async def t4_backpressure(dut):
     gaps = (np.diff(b.last_accepts) / CLK_NS).astype(int)
     dut._log.info("distances between last beats: %s (expected all = P_MIN = %d)", [int(g) for g in gaps], 2 * b.n - 1)
     assert (gaps == 2 * b.n - 1).all()
-    WaveMarks().add("sa_top_backpressure", t0 + 20, t0 + 20 + 3 * (2 * b.n - 1) * CLK_NS,
-                    ["clk", "in_valid", "in_ready", "in_last", "out_valid:bin",
-                     "u_array.row[0].col[0].u_pe.sh:sdec", "u_array.row[0].col[0].u_pe.sh_v",
-                     "u_array.row[1].col[0].u_pe.sh_v", "u_array.row[7].col[0].u_pe.sh_v"],
-                    "K = 1..4 tiles back to back: in_ready drops so last beats are 2N-1 cycles apart",
-                    hier=4)
+    pe = "u_array.row[{}].col[{}].u_pe.{}"
+    # ~2 periods of 2N-1 cycles: in_ready drops on each early last beat
+    WaveMarks().add("sa_top_backpressure", t0 + 20, t0 + 20 + 2 * (2 * b.n - 1) * CLK_NS + 40,
+                    ["clk", "in_valid", "in_ready", "in_last",
+                     pe.format(0, 0, "l_q"), pe.format(7, 0, "l_q"),
+                     "out_valid:bin",
+                     pe.format(7, 0, "sh_v"), pe.format(4, 0, "sh_v"), pe.format(1, 0, "sh_v"),
+                     pe.format(0, 0, "sh_v")],
+                    "K = 1..4 tiles back to back: in_ready drops until 2N-1 cycles have passed since the "
+                    "previous last beat; the valid bits walk up the result chain", hier=4, width=2700)
     b.finish("t4_backpressure")
 
 
@@ -282,3 +305,23 @@ async def t6_long_accumulation(dut):
     dut._log.info("K=%d: C[0][0] = %d = 65025*K (2^31-1 = %d)", k, golden.wrap(int(t.expect[0, 0]), 32), 2**31 - 1)
     assert golden.wrap(int(t.expect[0, 0]), 32) == 65025 * k
     b.finish("t6_long_accumulation")
+
+
+@cocotb.test()
+async def p1_power_workload(dut):
+    """Power workload: 40 random full-range signed 8x16x8 tiles back to back (K >= 2N-1,
+    so the array never stalls). Run alone on the routed netlist with SA_CLK_NS=1.2 and a
+    waveform dump; the switching activity then feeds OpenSTA report_power."""
+    b = Bench(dut)
+    await b.reset()
+    n = b.n
+    rng = np.random.default_rng(2026)
+    tiles = [rand_tile(n, 2 * n, rng, True, True) for _ in range(40)]
+    t0 = now_ns()
+    await b.send(tiles)
+    t1 = now_ns()
+    await b.drain()
+    busy = len(tiles) * 2 * n
+    dut._log.info("power workload: %d tiles x K=%d = %d busy cycles; streaming %.1f..%.1f ns, end %.1f ns "
+                  "(clock %.2f ns)", len(tiles), 2 * n, busy, t0, t1, now_ns(), CLK_NS)
+    b.finish("p1_power_workload")

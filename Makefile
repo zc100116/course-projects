@@ -39,7 +39,7 @@ model-test:
 sim:
 	@mkdir -p $(EVID)/$(TAG)/sim
 	set -o pipefail; $(PY) tb/run.py $(BENCH) --sim $(SIM) $(if $(WAVES),--waves) \
-	    $(if $(TESTCASE),--testcase $(TESTCASE)) \
+	    $(if $(TESTCASE),--testcase $(TESTCASE)) $(foreach p,$(PLUSARGS),--plusarg $(p)) \
 	    2>&1 | tee $(EVID)/$(TAG)/sim/$(BENCH)$(SUFFIX)_sim.log
 	$(PLOTPY) scripts/log2png.py $(EVID)/$(TAG)/sim/$(BENCH)$(SUFFIX)_sim.log \
 	    $(EVID)/$(TAG)/sim/$(BENCH)$(SUFFIX)_sim_log.png --title "cocotb simulation: $(BENCH)$(SUFFIX) ($(SIM))" \

@@ -1,0 +1,276 @@
+
+==========================================================================
+floorplan final report_tns
+--------------------------------------------------------------------------
+tns max 0.00
+
+==========================================================================
+floorplan final report_wns
+--------------------------------------------------------------------------
+wns max 0.00
+
+==========================================================================
+floorplan final report_worst_slack
+--------------------------------------------------------------------------
+worst slack max 0.02
+
+==========================================================================
+floorplan final report_clock_min_period
+--------------------------------------------------------------------------
+core_clock period_min = 1.18 fmax = 847.50
+
+==========================================================================
+floorplan final report_checks -path_delay min
+--------------------------------------------------------------------------
+Startpoint: u_in.a0[0]$_DFF_P_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: u_array.row[0].col[0].u_pe.a_q[0]$_DFF_P_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                  0.00    0.00    0.00 ^ u_in.a0[0]$_DFF_P_/CK (DFF_X1)
+     1    1.06    0.01    0.08    0.08 v u_in.a0[0]$_DFF_P_/Q (DFF_X1)
+                                         a_edge[0] (net)
+                  0.01    0.00    0.08 v u_array.row[0].col[0].u_pe.a_q[0]$_DFF_P_/D (DFF_X1)
+                                  0.08   data arrival time
+
+                  0.00    0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          0.00    0.00   clock reconvergence pessimism
+                                  0.00 ^ u_array.row[0].col[0].u_pe.a_q[0]$_DFF_P_/CK (DFF_X1)
+                          0.00    0.00   library hold time
+                                  0.00   data required time
+-----------------------------------------------------------------------------
+                                  0.00   data required time
+                                 -0.08   data arrival time
+-----------------------------------------------------------------------------
+                                  0.08   slack (MET)
+
+
+
+==========================================================================
+floorplan final report_checks -path_delay max
+--------------------------------------------------------------------------
+Startpoint: u_array.row[7].col[0].u_pe.b_q[3]$_DFF_P_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: u_array.row[7].col[0].u_pe.acc[30]$_DFFE_PN0P_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                  0.00    0.00    0.00 ^ u_array.row[7].col[0].u_pe.b_q[3]$_DFF_P_/CK (DFF_X1)
+     2    6.59    0.02    0.10    0.10 ^ u_array.row[7].col[0].u_pe.b_q[3]$_DFF_P_/Q (DFF_X1)
+                                         u_array.b_o[507] (net)
+                  0.02    0.00    0.10 ^ _56646_/A (BUF_X4)
+     5   12.63    0.01    0.03    0.12 ^ _56646_/Z (BUF_X4)
+                                         _22876_ (net)
+                  0.01    0.00    0.12 ^ _56649_/A1 (NAND2_X4)
+     7   12.64    0.01    0.02    0.14 v _56649_/ZN (NAND2_X4)
+                                         _22879_ (net)
+                  0.01    0.00    0.14 v _56650_/S (MUX2_X1)
+     1    1.68    0.01    0.05    0.19 ^ _56650_/Z (MUX2_X1)
+                                         _22880_ (net)
+                  0.01    0.00    0.19 ^ _56651_/B2 (AOI21_X1)
+     1    3.14    0.01    0.02    0.21 v _56651_/ZN (AOI21_X1)
+                                         _22881_ (net)
+                  0.01    0.00    0.21 v _56655_/A (AOI221_X2)
+     1    1.70    0.04    0.07    0.27 ^ _56655_/ZN (AOI221_X2)
+                                         _22885_ (net)
+                  0.04    0.00    0.27 ^ _56656_/A (INV_X1)
+     1    3.40    0.01    0.01    0.29 v _56656_/ZN (INV_X1)
+                                         _01009_ (net)
+                  0.01    0.00    0.29 v _69580_/B (FA_X1)
+     1    1.70    0.01    0.12    0.41 ^ _69580_/S (FA_X1)
+                                         _01012_ (net)
+                  0.01    0.00    0.41 ^ _56676_/A (INV_X1)
+     1    2.66    0.01    0.01    0.41 v _56676_/ZN (INV_X1)
+                                         u_array.row[7].col[0].u_pe.u_mac.u_tree.t1_c10_f0_s (net)
+                  0.01    0.00    0.41 v _69591_/CI (FA_X1)
+     1    2.76    0.01    0.11    0.53 ^ _69591_/S (FA_X1)
+                                         u_array.row[7].col[0].u_pe.u_mac.u_tree.t2_c10_f0_s (net)
+                  0.01    0.00    0.53 ^ _69603_/CI (FA_X1)
+     1    3.06    0.02    0.09    0.62 v _69603_/S (FA_X1)
+                                         u_array.row[7].col[0].u_pe.u_mac.u_tree.t3_c10_f0_s (net)
+                  0.02    0.00    0.62 v _72316_/A (HA_X1)
+     1    3.00    0.01    0.06    0.68 v _72316_/S (HA_X1)
+                                         u_array.row[7].col[0].u_pe.u_mac.u_cpa.p[10] (net)
+                  0.01    0.00    0.68 v _36611_/A (BUF_X4)
+     4    6.61    0.01    0.03    0.70 v _36611_/Z (BUF_X4)
+                                         _07232_ (net)
+                  0.01    0.00    0.70 v _36612_/A (INV_X1)
+     1    3.33    0.01    0.01    0.72 ^ _36612_/ZN (INV_X1)
+                                         _07233_ (net)
+                  0.01    0.00    0.72 ^ _36613_/B2 (OAI21_X2)
+     1    5.61    0.01    0.02    0.74 v _36613_/ZN (OAI21_X2)
+                                         _07234_ (net)
+                  0.01    0.00    0.74 v _36614_/B1 (AOI21_X4)
+     2    5.15    0.02    0.02    0.76 ^ _36614_/ZN (AOI21_X4)
+                                         _07235_ (net)
+                  0.02    0.00    0.76 ^ _36630_/B1 (OAI221_X2)
+     4    9.64    0.03    0.04    0.80 v _36630_/ZN (OAI221_X2)
+                                         u_array.row[7].col[0].u_pe.u_mac.u_cpa.genblk1.g_sk.G3_15 (net)
+                  0.03    0.00    0.80 v _36637_/B1 (AOI221_X2)
+     3    7.06    0.05    0.09    0.89 ^ _36637_/ZN (AOI221_X2)
+                                         _07256_ (net)
+                  0.05    0.00    0.89 ^ _36638_/C1 (OAI211_X2)
+     3    6.48    0.02    0.04    0.93 v _36638_/ZN (OAI211_X2)
+                                         _07257_ (net)
+                  0.02    0.00    0.93 v _36648_/B1 (AOI221_X2)
+     2    5.67    0.05    0.08    1.01 ^ _36648_/ZN (AOI221_X2)
+                                         _07267_ (net)
+                  0.05    0.00    1.01 ^ _36650_/B1 (OAI21_X2)
+     2    7.14    0.02    0.03    1.04 v _36650_/ZN (OAI21_X2)
+                                         _07269_ (net)
+                  0.02    0.00    1.04 v _54911_/B (XNOR2_X2)
+     2    3.30    0.02    0.04    1.08 ^ _54911_/ZN (XNOR2_X2)
+                                         _21781_ (net)
+                  0.02    0.00    1.08 ^ _54912_/A2 (NOR2_X1)
+     1    1.48    0.01    0.01    1.09 v _54912_/ZN (NOR2_X1)
+                                         _21782_ (net)
+                  0.01    0.00    1.09 v _54913_/B (MUX2_X2)
+     1    1.05    0.01    0.05    1.14 v _54913_/Z (MUX2_X2)
+                                         _03311_ (net)
+                  0.01    0.00    1.14 v u_array.row[7].col[0].u_pe.acc[30]$_DFFE_PN0P_/D (DFFR_X1)
+                                  1.14   data arrival time
+
+                  0.00    1.20    1.20   clock core_clock (rise edge)
+                          0.00    1.20   clock network delay (ideal)
+                          0.00    1.20   clock reconvergence pessimism
+                                  1.20 ^ u_array.row[7].col[0].u_pe.acc[30]$_DFFE_PN0P_/CK (DFFR_X1)
+                         -0.04    1.16   library setup time
+                                  1.16   data required time
+-----------------------------------------------------------------------------
+                                  1.16   data required time
+                                 -1.14   data arrival time
+-----------------------------------------------------------------------------
+                                  0.02   slack (MET)
+
+
+
+==========================================================================
+floorplan final report_checks -unconstrained
+--------------------------------------------------------------------------
+Startpoint: u_array.row[7].col[0].u_pe.b_q[3]$_DFF_P_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: u_array.row[7].col[0].u_pe.acc[30]$_DFFE_PN0P_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                  0.00    0.00    0.00 ^ u_array.row[7].col[0].u_pe.b_q[3]$_DFF_P_/CK (DFF_X1)
+     2    6.59    0.02    0.10    0.10 ^ u_array.row[7].col[0].u_pe.b_q[3]$_DFF_P_/Q (DFF_X1)
+                                         u_array.b_o[507] (net)
+                  0.02    0.00    0.10 ^ _56646_/A (BUF_X4)
+     5   12.63    0.01    0.03    0.12 ^ _56646_/Z (BUF_X4)
+                                         _22876_ (net)
+                  0.01    0.00    0.12 ^ _56649_/A1 (NAND2_X4)
+     7   12.64    0.01    0.02    0.14 v _56649_/ZN (NAND2_X4)
+                                         _22879_ (net)
+                  0.01    0.00    0.14 v _56650_/S (MUX2_X1)
+     1    1.68    0.01    0.05    0.19 ^ _56650_/Z (MUX2_X1)
+                                         _22880_ (net)
+                  0.01    0.00    0.19 ^ _56651_/B2 (AOI21_X1)
+     1    3.14    0.01    0.02    0.21 v _56651_/ZN (AOI21_X1)
+                                         _22881_ (net)
+                  0.01    0.00    0.21 v _56655_/A (AOI221_X2)
+     1    1.70    0.04    0.07    0.27 ^ _56655_/ZN (AOI221_X2)
+                                         _22885_ (net)
+                  0.04    0.00    0.27 ^ _56656_/A (INV_X1)
+     1    3.40    0.01    0.01    0.29 v _56656_/ZN (INV_X1)
+                                         _01009_ (net)
+                  0.01    0.00    0.29 v _69580_/B (FA_X1)
+     1    1.70    0.01    0.12    0.41 ^ _69580_/S (FA_X1)
+                                         _01012_ (net)
+                  0.01    0.00    0.41 ^ _56676_/A (INV_X1)
+     1    2.66    0.01    0.01    0.41 v _56676_/ZN (INV_X1)
+                                         u_array.row[7].col[0].u_pe.u_mac.u_tree.t1_c10_f0_s (net)
+                  0.01    0.00    0.41 v _69591_/CI (FA_X1)
+     1    2.76    0.01    0.11    0.53 ^ _69591_/S (FA_X1)
+                                         u_array.row[7].col[0].u_pe.u_mac.u_tree.t2_c10_f0_s (net)
+                  0.01    0.00    0.53 ^ _69603_/CI (FA_X1)
+     1    3.06    0.02    0.09    0.62 v _69603_/S (FA_X1)
+                                         u_array.row[7].col[0].u_pe.u_mac.u_tree.t3_c10_f0_s (net)
+                  0.02    0.00    0.62 v _72316_/A (HA_X1)
+     1    3.00    0.01    0.06    0.68 v _72316_/S (HA_X1)
+                                         u_array.row[7].col[0].u_pe.u_mac.u_cpa.p[10] (net)
+                  0.01    0.00    0.68 v _36611_/A (BUF_X4)
+     4    6.61    0.01    0.03    0.70 v _36611_/Z (BUF_X4)
+                                         _07232_ (net)
+                  0.01    0.00    0.70 v _36612_/A (INV_X1)
+     1    3.33    0.01    0.01    0.72 ^ _36612_/ZN (INV_X1)
+                                         _07233_ (net)
+                  0.01    0.00    0.72 ^ _36613_/B2 (OAI21_X2)
+     1    5.61    0.01    0.02    0.74 v _36613_/ZN (OAI21_X2)
+                                         _07234_ (net)
+                  0.01    0.00    0.74 v _36614_/B1 (AOI21_X4)
+     2    5.15    0.02    0.02    0.76 ^ _36614_/ZN (AOI21_X4)
+                                         _07235_ (net)
+                  0.02    0.00    0.76 ^ _36630_/B1 (OAI221_X2)
+     4    9.64    0.03    0.04    0.80 v _36630_/ZN (OAI221_X2)
+                                         u_array.row[7].col[0].u_pe.u_mac.u_cpa.genblk1.g_sk.G3_15 (net)
+                  0.03    0.00    0.80 v _36637_/B1 (AOI221_X2)
+     3    7.06    0.05    0.09    0.89 ^ _36637_/ZN (AOI221_X2)
+                                         _07256_ (net)
+                  0.05    0.00    0.89 ^ _36638_/C1 (OAI211_X2)
+     3    6.48    0.02    0.04    0.93 v _36638_/ZN (OAI211_X2)
+                                         _07257_ (net)
+                  0.02    0.00    0.93 v _36648_/B1 (AOI221_X2)
+     2    5.67    0.05    0.08    1.01 ^ _36648_/ZN (AOI221_X2)
+                                         _07267_ (net)
+                  0.05    0.00    1.01 ^ _36650_/B1 (OAI21_X2)
+     2    7.14    0.02    0.03    1.04 v _36650_/ZN (OAI21_X2)
+                                         _07269_ (net)
+                  0.02    0.00    1.04 v _54911_/B (XNOR2_X2)
+     2    3.30    0.02    0.04    1.08 ^ _54911_/ZN (XNOR2_X2)
+                                         _21781_ (net)
+                  0.02    0.00    1.08 ^ _54912_/A2 (NOR2_X1)
+     1    1.48    0.01    0.01    1.09 v _54912_/ZN (NOR2_X1)
+                                         _21782_ (net)
+                  0.01    0.00    1.09 v _54913_/B (MUX2_X2)
+     1    1.05    0.01    0.05    1.14 v _54913_/Z (MUX2_X2)
+                                         _03311_ (net)
+                  0.01    0.00    1.14 v u_array.row[7].col[0].u_pe.acc[30]$_DFFE_PN0P_/D (DFFR_X1)
+                                  1.14   data arrival time
+
+                  0.00    1.20    1.20   clock core_clock (rise edge)
+                          0.00    1.20   clock network delay (ideal)
+                          0.00    1.20   clock reconvergence pessimism
+                                  1.20 ^ u_array.row[7].col[0].u_pe.acc[30]$_DFFE_PN0P_/CK (DFFR_X1)
+                         -0.04    1.16   library setup time
+                                  1.16   data required time
+-----------------------------------------------------------------------------
+                                  1.16   data required time
+                                 -1.14   data arrival time
+-----------------------------------------------------------------------------
+                                  0.02   slack (MET)
+
+
+
+==========================================================================
+floorplan final report_power
+--------------------------------------------------------------------------
+[WARNING STA-2402] power activity propagation through registers did not converge after 50 passes.
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             3.27e-02   2.54e-03   4.81e-04   3.57e-02  45.8%
+Combinational          2.27e-02   1.82e-02   1.24e-03   4.22e-02  54.2%
+Clock                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  5.54e-02   2.08e-02   1.72e-03   7.79e-02 100.0%
+                          71.1%      26.7%       2.2%

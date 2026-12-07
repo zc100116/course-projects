@@ -12,7 +12,7 @@ RDIR=${VM_DIR:-sa_proj}
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 
 ssh "$HOST" "mkdir -p ~/$RDIR/outputs/evidence"
-for d in rtl tb model flow scripts; do
+for d in rtl tb model flow scripts formal; do
   rsync -az --delete --exclude '__pycache__' "$ROOT/$d/" "$HOST:$RDIR/$d/"
 done
 rsync -az "$ROOT/Makefile" "$HOST:$RDIR/Makefile"

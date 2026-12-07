@@ -1,0 +1,2 @@
+GTKWave screenshot of sa_top.fst, 725-1065 ns
+K = 1..4 tiles back to back: in_ready drops until 2N-1 cycles have passed since the previous last beat; the valid bits walk up the result chain

@@ -109,7 +109,7 @@ def main() -> None:
     for i, (name, mark) in enumerate(marks.items()):
         out = a.out_dir / f"wave_{name}.png"
         shoot(fst, tcl_for(top, mark), out, disp=90 + i,
-              size=(1700, 200 + 24 * len(mark["signals"])))
+              size=(mark.get("width", 1700), 200 + 24 * len(mark["signals"])))
         (a.out_dir / f"wave_{name}.txt").write_text(
             f"GTKWave screenshot of {fst.name}, {mark['t0_ns']:.0f}-{mark['t1_ns']:.0f} ns\n{mark.get('note','')}\n")
         print(f"[wave2png] {out}")

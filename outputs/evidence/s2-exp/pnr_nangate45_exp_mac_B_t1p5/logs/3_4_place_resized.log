@@ -1,0 +1,178 @@
+OpenROAD 93e80ff 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db -hier /home/userone/sa_proj/build/orfs/results/nangate45/exp/mac_B_t1p5/3_3_place_gp.odb
+[WARNING ORD-0012] Hierarchical flow (-hier) is currently in development and may cause multiple issues. Do not use in production environments.
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/mac_B_t1p5/3_3_place_gp.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+estimate_parasitics
+[INFO GPL-0098] Initialize gpl and estimate target density.
+replace_arith_modules
+replace_arith_modules -path_count 1000 -target setup -slack_threshold 0.0
+[INFO RSZ-0151] Starting arithmetic module replacement to optimize 'setup' target
+[INFO RSZ-0152] Analyzing 1000 critical paths with slack < 0.00
+[INFO RSZ-0153] Identified 0 violating endpoints
+[INFO RSZ-0154] Identified 0 critical arithmetic instances
+global_placement -incremental -density 0.9450610280036926
+[INFO GPL-0083] Execute incremental mode global placement.
+[INFO GPL-0001] ---- Initialize GPL Main Data Structures
+[INFO GPL-0002] DBU: 2000
+[INFO GPL-0003] SiteSize: (  0.190  1.400 ) um
+[INFO GPL-0004] CoreBBox: (  1.140  1.400 ) ( 57.950 57.400 ) um
+[INFO GPL-0016] Core area:                    3181.360 um^2
+[INFO GPL-0036] Movable instances area:       1541.736 um^2
+[INFO GPL-0037] Total instances area:         1563.016 um^2
+[INFO GPL-0035] Pin density area adjust:        77.280 um^2
+[INFO GPL-0032] ---- Initialize Region: Top-level
+[INFO GPL-0006] Number of instances:               938
+[INFO GPL-0007] Movable instances:                 858
+[INFO GPL-0008] Fixed instances:                    80
+[INFO GPL-0009] Dummy instances:                     0
+[INFO GPL-0010] Number of nets:                   1079
+[INFO GPL-0011] Number of pins:                   3002
+[INFO GPL-0012] Die BBox:       (  0.000  0.000 ) ( 59.000 59.000 ) um
+[INFO GPL-0013] Placement BBox: (  1.140  1.400 ) ( 57.950 57.400 ) um
+[INFO GPL-0014] Region name: top-level.
+[INFO GPL-0015] Region area:                  3181.360 um^2
+[INFO GPL-0017] Fixed instances area:           21.280 um^2
+[INFO GPL-0018] Movable instances area:       1619.016 um^2
+[INFO GPL-0019] Utilization:                    51.233 %
+[INFO GPL-0020] Standard cells area:          1619.016 um^2
+[INFO GPL-0021] Large instances area:            0.000 um^2
+[INFO GPL-0154] Identified 858 placed instances
+[INFO GPL-0155] Identified 0 not placed instances
+[INFO GPL-0156] Identified all instances as placed. Skipping incremental mode
+Perform buffer insertion and gate resizing...
+repair_design -verbose
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |      1079
+       10 |     +0.0% |       0 |       0 |             0 |      1069
+       20 |     +0.0% |       0 |       0 |             0 |      1059
+       30 |     +0.0% |       0 |       0 |             0 |      1049
+       40 |     +0.0% |       0 |       0 |             0 |      1039
+       50 |     +0.0% |       0 |       0 |             0 |      1029
+       60 |     +0.0% |       0 |       0 |             0 |      1019
+       70 |     +0.0% |       0 |       0 |             0 |      1009
+       80 |     +0.0% |       0 |       0 |             0 |       999
+       90 |     +0.0% |       0 |       0 |             0 |       989
+      100 |     +0.0% |       0 |       0 |             0 |       979
+      110 |     +0.0% |       0 |       0 |             0 |       969
+      120 |     +0.0% |       0 |       0 |             0 |       959
+      130 |     +0.0% |       0 |       0 |             0 |       949
+      140 |     +0.0% |       0 |       0 |             0 |       939
+      150 |     +0.0% |       0 |       0 |             0 |       929
+      160 |     +0.0% |       0 |       0 |             0 |       919
+      170 |     +0.0% |       0 |       0 |             0 |       909
+      180 |     +0.0% |       0 |       0 |             0 |       899
+      190 |     +0.0% |       0 |       0 |             0 |       889
+      200 |     +0.0% |       0 |       0 |             0 |       879
+      210 |     +0.0% |       0 |       0 |             0 |       869
+      220 |     +0.0% |       0 |       0 |             0 |       859
+      230 |     +0.0% |       0 |       0 |             0 |       849
+      240 |     +0.0% |       0 |       0 |             0 |       839
+      250 |     +0.0% |       0 |       0 |             0 |       829
+      260 |     +0.0% |       0 |       0 |             0 |       819
+      270 |     +0.0% |       0 |       0 |             0 |       809
+      280 |     +0.0% |       0 |       0 |             0 |       799
+      290 |     +0.0% |       0 |       0 |             0 |       789
+      300 |     +0.0% |       0 |       0 |             0 |       779
+      310 |     +0.0% |       0 |       0 |             0 |       769
+      320 |     +0.0% |       0 |       0 |             0 |       759
+      330 |     +0.0% |       0 |       0 |             0 |       749
+      340 |     +0.0% |       0 |       0 |             0 |       739
+      350 |     +0.0% |       0 |       0 |             0 |       729
+      360 |     +0.0% |       0 |       0 |             0 |       719
+      370 |     +0.0% |       0 |       0 |             0 |       709
+      380 |     +0.0% |       0 |       0 |             0 |       699
+      390 |     +0.0% |       0 |       0 |             0 |       689
+      400 |     +0.0% |       0 |       0 |             0 |       679
+      410 |     +0.0% |       0 |       0 |             0 |       669
+      420 |     +0.0% |       0 |       0 |             0 |       659
+      430 |     +0.0% |       0 |       0 |             0 |       649
+      440 |     +0.0% |       0 |       0 |             0 |       639
+      450 |     +0.0% |       0 |       0 |             0 |       629
+      460 |     +0.0% |       0 |       0 |             0 |       619
+      470 |     +0.0% |       0 |       0 |             0 |       609
+      480 |     +0.0% |       0 |       0 |             0 |       599
+      490 |     +0.0% |       0 |       0 |             0 |       589
+      500 |     +0.0% |       0 |       0 |             0 |       579
+      510 |     +0.0% |       0 |       0 |             0 |       569
+      520 |     +0.0% |       0 |       0 |             0 |       559
+      530 |     +0.0% |       0 |       0 |             0 |       549
+      540 |     +0.0% |       0 |       0 |             0 |       539
+      550 |     +0.0% |       0 |       0 |             0 |       529
+      560 |     +0.0% |       0 |       0 |             0 |       519
+      570 |     +0.0% |       0 |       0 |             0 |       509
+      580 |     +0.0% |       0 |       0 |             0 |       499
+      590 |     +0.0% |       0 |       0 |             0 |       489
+      600 |     +0.0% |       0 |       0 |             0 |       479
+      610 |     +0.0% |       0 |       0 |             0 |       469
+      620 |     +0.0% |       0 |       0 |             0 |       459
+      630 |     +0.0% |       0 |       0 |             0 |       449
+      640 |     +0.0% |       0 |       0 |             0 |       439
+      650 |     +0.0% |       0 |       0 |             0 |       429
+      660 |     +0.0% |       0 |       0 |             0 |       419
+      670 |     +0.0% |       0 |       0 |             0 |       409
+      680 |     +0.0% |       0 |       0 |             0 |       399
+      690 |     +0.0% |       0 |       0 |             0 |       389
+      700 |     +0.0% |       0 |       0 |             0 |       379
+      710 |     +0.0% |       0 |       0 |             0 |       369
+      720 |     +0.0% |       0 |       0 |             0 |       359
+      730 |     +0.0% |       0 |       0 |             0 |       349
+      740 |     +0.0% |       0 |       0 |             0 |       339
+      750 |     +0.0% |       0 |       0 |             0 |       329
+      760 |     +0.0% |       0 |       0 |             0 |       319
+      770 |     +0.0% |       0 |       0 |             0 |       309
+      780 |     +0.0% |       0 |       0 |             0 |       299
+      790 |     +0.0% |       0 |       0 |             0 |       289
+      800 |     +0.0% |       0 |       0 |             0 |       279
+      810 |     +0.0% |       0 |       0 |             0 |       269
+      820 |     +0.0% |       0 |       0 |             0 |       259
+      830 |     +0.0% |       0 |       0 |             0 |       249
+      840 |     +0.0% |       0 |       0 |             0 |       239
+      850 |     +0.0% |       0 |       0 |             0 |       229
+      860 |     +0.0% |       0 |       0 |             0 |       219
+      870 |     +0.0% |       0 |       0 |             0 |       209
+      880 |     +0.0% |       0 |       0 |             0 |       199
+      890 |     +0.0% |       0 |       0 |             0 |       189
+      900 |     +0.0% |       0 |       0 |             0 |       179
+      910 |     +0.0% |       0 |       0 |             0 |       169
+      920 |     +0.0% |       0 |       0 |             0 |       159
+      930 |     +0.0% |       0 |       0 |             0 |       149
+      940 |     +0.0% |       0 |       0 |             0 |       139
+      950 |     +0.0% |       0 |       0 |             0 |       129
+      960 |     +0.0% |       0 |       0 |             0 |       119
+      970 |     +0.0% |       0 |       0 |             0 |       109
+      980 |     +0.0% |       0 |       0 |             0 |        99
+      990 |     +0.0% |       0 |       0 |             0 |        89
+     1000 |     +0.0% |       0 |       0 |             0 |        79
+     1010 |     +0.0% |       0 |       0 |             0 |        69
+     1020 |     +0.0% |       0 |       0 |             0 |        59
+     1030 |     +0.0% |       0 |       0 |             0 |        49
+     1040 |     +0.0% |       0 |       0 |             0 |        39
+     1050 |     +0.0% |       0 |       0 |             0 |        29
+     1060 |     +0.0% |       0 |       0 |             0 |        19
+     1070 |     +0.0% |       0 |       0 |             0 |         9
+    final |     +0.0% |       0 |       0 |             0 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0504] Runtime: 0.08s
+Floating nets: 
+Report metrics stage 3, resizer...
+
+==========================================================================
+resizer report_design_area
+--------------------------------------------------------------------------
+Design area 1563 um^2 49% utilization.
+Instance count before 938, after 938
+Pin count before 2948, after 2948
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/mac_B_t1p5/3_4_place_resized.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mac_B_t1p5/3_4_place_resized.odb
+Elapsed time: 0:01.83[h:]min:sec. CPU time: user 1.07 sys 1.34 (131%). Peak memory: 243980KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+3_4_place_resized      .odb          1        2     1.32      238 5dc6648b59
+3_4_place_resized      .sdc                                       cc4b2d0b0a

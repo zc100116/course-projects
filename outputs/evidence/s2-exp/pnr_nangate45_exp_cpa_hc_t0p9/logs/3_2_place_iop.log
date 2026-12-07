@@ -1,0 +1,27 @@
+OpenROAD 93e80ff 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_hc_t0p9/3_1_place_gp_skip_io.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_hc_t0p9/3_1_place_gp_skip_io.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+place_pins -hor_layers metal5 -ver_layers metal6
+Found 0 macro blocks.
+Using 2 tracks default min distance between IO pins.
+[INFO PPL-0001] Number of available slots 388
+[INFO PPL-0002] Number of I/O             54
+[INFO PPL-0003] Number of I/O w/sink      54
+[INFO PPL-0004] Number of I/O w/o sink    0
+[INFO PPL-0005] Slots per section         200
+[INFO PPL-0008] Successfully assigned pins to sections.
+[INFO PPL-0012] I/O nets HPWL: 781.42 um.
+Design area 1260 um^2 44% utilization.
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_hc_t0p9/3_2_place_iop.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_hc_t0p9/3_2_place_iop.odb
+Elapsed time: 0:00.97[h:]min:sec. CPU time: user 0.44 sys 2.90 (344%). Peak memory: 105080KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+3_2_place_iop          .odb          0        3     3.44      102 89e9bd2b90
+3_2_place_iop          .sdc                                       e09be243b1

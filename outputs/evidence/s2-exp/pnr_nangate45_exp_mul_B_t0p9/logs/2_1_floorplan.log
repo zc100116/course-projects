@@ -1,0 +1,130 @@
+OpenROAD 93e80ff 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db -hier /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_B_t0p9/1_synth.odb
+[WARNING ORD-0012] Hierarchical flow (-hier) is currently in development and may cause multiple issues. Do not use in production environments.
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_B_t0p9/1_synth.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+source /opt/eda-open/current/flow/platforms/nangate45/global_connect.tcl
+global_connect
+
+==========================================================================
+Floorplan check_setup
+--------------------------------------------------------------------------
+number instances in verilog is 308
+initialize_floorplan -utilization 40 -aspect_ratio 1.0 -core_space 1.0 -site FreePDK45_38x28_10R_NP_162NW_34O
+[INFO IFP-0107] Defining die area using utilization: 40.00% and aspect ratio: 1.
+[WARNING IFP-0028] Core area lower left (1.000, 1.000) snapped to (1.140, 1.400).
+[INFO IFP-0001] Added 31 rows of 232 site FreePDK45_38x28_10R_NP_162NW_34O.
+[INFO IFP-0100] Die BBox:  (  0.000  0.000 ) ( 46.335 46.335 ) um
+[INFO IFP-0101] Core BBox: (  1.140  1.400 ) ( 45.220 44.800 ) um
+[INFO IFP-0102] Core area:                         1913.072 um^2
+[INFO IFP-0103] Total instances area:               786.296 um^2
+[INFO IFP-0104] Effective utilization:                0.411
+[INFO IFP-0105] Number of instances:                    307
+source /opt/eda-open/current/flow/platforms/nangate45/make_tracks.tcl
+source /opt/eda-open/current/flow/platforms/nangate45/fastroute.tcl
+set_dont_use "TAPCELL_X1 FILLCELL_X1 AOI211_X1 OAI211_X1"
+repair_tie_fanout -separation 0 NangateOpenCellLibrary/LOGIC0_X1/Z
+[INFO RSZ-0042] Inserted 7 tie LOGIC0_X1 instances.
+repair_tie_fanout -separation 0 NangateOpenCellLibrary/LOGIC1_X1/Z
+replace_arith_modules
+replace_arith_modules -path_count 1000 -target setup -slack_threshold 0.0
+[INFO RSZ-0151] Starting arithmetic module replacement to optimize 'setup' target
+[INFO RSZ-0152] Analyzing 1000 critical paths with slack < 0.00
+[INFO RSZ-0153] Identified 10 violating endpoints
+[INFO RSZ-0154] Identified 1 critical arithmetic instances
+[INFO ODB-0496] swapMaster sanity check passed (0 failures)
+[INFO RSZ-0160] 1 arithmetic instances have swapped to improve 'setup' target
+repair_timing -setup_margin 0 -hold_margin 0 -repair_tns 100 -setup -skip_last_gasp -sequence unbuffer,sizeup,swap,vt_swap -verbose
+[WARNING EST-0027] no estimated parasitics. Using wire load models.
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove 
+[INFO RSZ-0094] Found 9 endpoints with setup violations.
+[INFO RSZ-0099] Repairing 9 out of 9 (100.00%) violating endpoints...
+   Iter   | Removed | Resized | Inserted | Cloned |  Pin  |   Area   |    WNS   |    TNS     |  Viol  |  Worst
+          | Buffers |  Gates  | Buffers  |  Gates | Swaps |          |          |            | Endpts | Endpoint
+------------------------------------------------------------------------------------------------------------------------------
+       0* |       0 |       0 |        0 |      0 |     0 |    +0.0% |   -0.154 |       -1.0 |      9 | p_out\[17\]$_DFF_P_/D
+      10* |       0 |       5 |        0 |      0 |     4 |    +0.3% |   -0.136 |       -0.9 |      9 | p_out\[15\]$_DFF_P_/D
+      20* |       0 |      11 |        0 |      0 |     8 |    +0.9% |   -0.134 |       -0.9 |      9 | p_out\[17\]$_DFF_P_/D
+      30* |       0 |      13 |        0 |      0 |    16 |    +1.1% |   -0.121 |       -0.8 |      9 | p_out\[17\]$_DFF_P_/D
+      40* |       0 |      19 |        0 |      0 |    20 |    +1.5% |   -0.121 |       -0.8 |      9 | p_out\[17\]$_DFF_P_/D
+      50* |       0 |      24 |        0 |      0 |    25 |    +1.8% |   -0.118 |       -0.7 |      9 | p_out\[17\]$_DFF_P_/D
+      60* |       0 |      31 |        0 |      0 |    28 |    +2.6% |   -0.116 |       -0.8 |      9 | p_out\[15\]$_DFF_P_/D
+      69* |       0 |      36 |        0 |      0 |    32 |    +3.1% |   -0.111 |       -0.8 |      9 | p_out\[17\]$_DFF_P_/D
+      70* |       0 |      36 |        0 |      0 |    32 |    +3.1% |   -0.111 |       -0.8 |      9 | p_out\[17\]$_DFF_P_/D
+      80* |       0 |      42 |        0 |      0 |    36 |    +3.6% |   -0.122 |       -0.8 |      9 | p_out\[17\]$_DFF_P_/D
+      90* |       0 |      47 |        0 |      0 |    41 |    +4.2% |   -0.138 |       -0.9 |      9 | p_out\[15\]$_DFF_P_/D
+      93* |       0 |      36 |        0 |      0 |    33 |    +3.1% |   -0.111 |       -0.7 |      9 | p_out\[17\]$_DFF_P_/D
+      97* |       0 |      36 |        0 |      0 |    33 |    +3.1% |   -0.111 |       -0.7 |      9 | p_out\[17\]$_DFF_P_/D
+     100* |       0 |      38 |        0 |      0 |    33 |    +3.3% |   -0.114 |       -0.8 |      9 | p_out\[15\]$_DFF_P_/D
+     107* |       0 |      37 |        0 |      0 |    33 |    +3.2% |   -0.111 |       -0.8 |      9 | p_out\[17\]$_DFF_P_/D
+     110* |       0 |      39 |        0 |      0 |    33 |    +3.4% |   -0.111 |       -0.8 |      9 | p_out\[17\]$_DFF_P_/D
+     119* |       0 |      39 |        0 |      0 |    34 |    +3.4% |   -0.111 |       -0.8 |      9 | p_out\[17\]$_DFF_P_/D
+     120* |       0 |      39 |        0 |      0 |    34 |    +3.4% |   -0.111 |       -0.8 |      9 | p_out\[17\]$_DFF_P_/D
+     123* |       0 |      40 |        0 |      0 |    34 |    +3.5% |   -0.111 |       -0.8 |      9 | p_out\[17\]$_DFF_P_/D
+     130* |       0 |      46 |        0 |      0 |    34 |    +4.2% |   -0.119 |       -0.8 |      9 | p_out\[15\]$_DFF_P_/D
+     134* |       0 |      41 |        0 |      0 |    34 |    +3.6% |   -0.111 |       -0.8 |      9 | p_out\[17\]$_DFF_P_/D
+     140* |       0 |      46 |        0 |      0 |    34 |    +4.1% |   -0.121 |       -0.8 |      9 | p_out\[17\]$_DFF_P_/D
+     145* |       0 |      41 |        0 |      0 |    34 |    +3.6% |   -0.111 |       -0.8 |      9 | p_out\[17\]$_DFF_P_/D
+     150* |       0 |      45 |        0 |      0 |    34 |    +4.2% |   -0.135 |       -0.8 |      9 | p_out\[15\]$_DFF_P_/D
+     151* |       0 |      41 |        0 |      0 |    34 |    +3.6% |   -0.111 |       -0.8 |      9 | p_out\[17\]$_DFF_P_/D
+     151* |       0 |      41 |        0 |      0 |    34 |    +3.6% |   -0.111 |       -0.8 |      9 | p_out\[17\]$_DFF_P_/D
+    final |       0 |      41 |        0 |      0 |    34 |    +3.6% |   -0.111 |       -0.8 |     10 | p_out\[17\]$_DFF_P_/D
+------------------------------------------------------------------------------------------------------------------------------
+[INFO RSZ-0051] Resized 41 instances: 41 up, 0 up match, 0 down, 0 VT
+[INFO RSZ-0043] Swapped pins on 34 instances.
+[WARNING RSZ-0062] Unable to repair all setup violations.
+[INFO RSZ-0505] Runtime: 3.35s
+Default units for flow
+ time 1ns
+ capacitance 1fF
+ resistance 1kohm
+ voltage 1v
+ current 1mA
+ power 1nW
+ distance 1um
+   Layer   | Unit Resistance | Unit Capacitance 
+           |       (kohm/um) |          (fF/um)
+------------------------------------------------
+    metal1 |        5.43e-03 |         7.42e-02
+    metal2 |        3.57e-03 |         8.34e-02
+    metal3 |        3.57e-03 |         1.04e-01
+    metal4 |        1.50e-03 |         1.19e-01
+    metal5 |        1.50e-03 |         1.09e-01
+    metal6 |        1.50e-03 |         1.14e-01
+    metal7 |        1.88e-04 |         1.17e-01
+    metal8 |        1.88e-04 |         9.45e-02
+    metal9 |        3.75e-05 |         1.06e-01
+   metal10 |        3.75e-05 |         7.37e-01
+------------------------------------------------
+
+   Layer   | Via Resistance 
+           |         (kohm) 
+----------------------------
+      via1 |       5.00e-03 
+      via2 |       5.00e-03 
+      via3 |       5.00e-03 
+      via4 |       3.00e-03 
+      via5 |       3.00e-03 
+      via6 |       3.00e-03 
+      via7 |       1.00e-03 
+      via8 |       1.00e-03 
+      via9 |       5.00e-04 
+----------------------------
+Report metrics stage 2, floorplan final...
+
+==========================================================================
+floorplan final report_design_area
+--------------------------------------------------------------------------
+Design area 859 um^2 45% utilization.
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_B_t0p9/2_1_floorplan.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_B_t0p9/2_1_floorplan.odb
+Elapsed time: 0:03.87[h:]min:sec. CPU time: user 0.38 sys 2.06 (62%). Peak memory: 146948KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+2_1_floorplan          .odb          3        2     0.63      143 d30242866e
+2_1_floorplan          .sdc                                       2f095df91e

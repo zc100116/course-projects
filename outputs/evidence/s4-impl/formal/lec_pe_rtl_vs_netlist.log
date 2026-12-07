@@ -1,0 +1,18 @@
+LEC  gold = RTL (build/lec_neg/good.f), gate = build/lec_pe/pe_net.v, top = sa_pe
+     engine: Yosys miter + ABC dprove (register correspondence, SAT sweeping, induction, PDR)
+======== ABC command line "read /tmp/tmp.V15G6bOOd1/miter.aig; strash; print_stats; dprove -v"
+/tmp/tmp.V15G6bOOd1/miter     : i/o =   55/    1  lat =  152  and =   2639  lev = 60
+Running "bmc2". AIG:  PI/PO/Reg = 55/1/152.  Node =   2639. Lev =    60.
+Params: FramesMax = 20. NodesDelta = 2000. ConfMaxOne = 2000. ConfMaxAll = 0.
+   0 : F =    4. O =   0.  And =    3650. Var =    1502. Conf =   2001.    0 MB     0.43 sec
+No output failed in 0 frames.  Time =     0.43 sec
+Reached local conflict limit (2000).
+Original miter:       Latches =   152. Nodes =   2639.
+Sequential cleanup:   Latches =   148. Nodes =   2586. Time =     0.00 sec
+Forward retiming:     Latches =   198. Nodes =   2586. Time =     0.00 sec
+Latch-corr (I= 15):   Latches =   156. Nodes =   2508. Time =     0.56 sec
+Fraiging:             Latches =   156. Nodes =   2278. Time =     0.01 sec
+Min-reg retiming:     Latches =    85. Nodes =   2278. Time =     0.00 sec
+K-step (K= 1,I= 33):  Latches =     0. Nodes =      0. Time =     0.56 sec
+Networks are equivalent.  Time =     1.14 sec
+runtime: 11.5 s

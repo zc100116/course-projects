@@ -1,0 +1,132 @@
+OpenROAD 93e80ff 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_rc_t0p9/1_synth.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_rc_t0p9/1_synth.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+source /opt/eda-open/current/flow/platforms/nangate45/global_connect.tcl
+global_connect
+
+==========================================================================
+Floorplan check_setup
+--------------------------------------------------------------------------
+Warning: There is 1 input port missing set_input_delay.
+number instances in verilog is 471
+initialize_floorplan -utilization 40 -aspect_ratio 1.0 -core_space 1.0 -site FreePDK45_38x28_10R_NP_162NW_34O
+[INFO IFP-0107] Defining die area using utilization: 40.00% and aspect ratio: 1.
+[WARNING IFP-0028] Core area lower left (1.000, 1.000) snapped to (1.140, 1.400).
+[INFO IFP-0001] Added 35 rows of 262 site FreePDK45_38x28_10R_NP_162NW_34O.
+[INFO IFP-0100] Die BBox:  (  0.000  0.000 ) ( 52.045 52.045 ) um
+[INFO IFP-0101] Core BBox: (  1.140  1.400 ) ( 50.920 50.400 ) um
+[INFO IFP-0102] Core area:                         2439.220 um^2
+[INFO IFP-0103] Total instances area:              1001.756 um^2
+[INFO IFP-0104] Effective utilization:                0.411
+[INFO IFP-0105] Number of instances:                    471
+source /opt/eda-open/current/flow/platforms/nangate45/make_tracks.tcl
+source /opt/eda-open/current/flow/platforms/nangate45/fastroute.tcl
+set_dont_use "TAPCELL_X1 FILLCELL_X1 AOI211_X1 OAI211_X1"
+repair_tie_fanout -separation 0 NangateOpenCellLibrary/LOGIC0_X1/Z
+repair_tie_fanout -separation 0 NangateOpenCellLibrary/LOGIC1_X1/Z
+repair_timing -setup_margin 0 -hold_margin 0 -repair_tns 100 -setup -skip_last_gasp -sequence unbuffer,sizeup,swap,vt_swap -verbose
+[WARNING EST-0027] no estimated parasitics. Using wire load models.
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove 
+[INFO RSZ-0094] Found 26 endpoints with setup violations.
+[INFO RSZ-0099] Repairing 26 out of 26 (100.00%) violating endpoints...
+   Iter   | Removed | Resized | Inserted | Cloned |  Pin  |   Area   |    WNS   |    TNS     |  Viol  |  Worst
+          | Buffers |  Gates  | Buffers  |  Gates | Swaps |          |          |            | Endpts | Endpoint
+------------------------------------------------------------------------------------------------------------------------------
+       0* |       0 |       0 |        0 |      0 |     0 |    +0.0% |   -1.642 |      -23.5 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      10* |       0 |       3 |        0 |      0 |     6 |    +0.1% |   -1.577 |      -22.7 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      20* |       0 |       3 |        0 |      0 |    16 |    +0.1% |   -1.493 |      -21.0 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      30* |       0 |       8 |        0 |      0 |    21 |    +0.4% |   -1.454 |      -20.7 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      40* |       0 |       8 |        0 |      0 |    31 |    +0.4% |   -1.385 |      -19.2 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      50* |       0 |      13 |        0 |      0 |    36 |    +1.1% |   -1.379 |      -19.1 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      56* |       0 |      15 |        0 |      0 |    39 |    +1.2% |   -1.363 |      -19.1 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      58* |       0 |      15 |        0 |      0 |    39 |    +1.2% |   -1.363 |      -19.1 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      60* |       0 |      16 |        0 |      0 |    39 |    +1.2% |   -1.363 |      -19.1 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      60* |       0 |      15 |        0 |      0 |    39 |    +1.2% |   -1.363 |      -19.1 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      62* |       0 |      15 |        0 |      0 |    39 |    +1.2% |   -1.363 |      -19.1 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      64* |       0 |      15 |        0 |      0 |    39 |    +1.2% |   -1.363 |      -19.1 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      66* |       0 |      15 |        0 |      0 |    39 |    +1.2% |   -1.363 |      -19.1 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      68* |       0 |      15 |        0 |      0 |    39 |    +1.2% |   -1.363 |      -19.1 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      70* |       0 |      16 |        0 |      0 |    39 |    +1.2% |   -1.363 |      -19.1 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      70* |       0 |      15 |        0 |      0 |    39 |    +1.2% |   -1.363 |      -19.1 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      72* |       0 |      15 |        0 |      0 |    39 |    +1.2% |   -1.363 |      -19.1 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      74* |       0 |      15 |        0 |      0 |    39 |    +1.2% |   -1.363 |      -19.1 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      76* |       0 |      15 |        0 |      0 |    39 |    +1.2% |   -1.363 |      -19.1 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      77* |       0 |      15 |        0 |      0 |    39 |    +1.2% |   -1.363 |      -19.1 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      78* |       0 |      15 |        0 |      0 |    39 |    +1.2% |   -1.363 |      -19.1 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      79* |       0 |      15 |        0 |      0 |    39 |    +1.2% |   -1.363 |      -19.1 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      80* |       0 |      15 |        0 |      0 |    39 |    +1.2% |   -1.363 |      -19.1 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      80* |       0 |      15 |        0 |      0 |    39 |    +1.2% |   -1.363 |      -19.1 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      81* |       0 |      15 |        0 |      0 |    39 |    +1.2% |   -1.363 |      -19.1 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      82* |       0 |      15 |        0 |      0 |    39 |    +1.2% |   -1.363 |      -19.1 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      83* |       0 |      15 |        0 |      0 |    39 |    +1.2% |   -1.363 |      -19.1 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      84* |       0 |      15 |        0 |      0 |    39 |    +1.2% |   -1.363 |      -19.1 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      85* |       0 |      15 |        0 |      0 |    39 |    +1.2% |   -1.363 |      -19.1 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      86* |       0 |      15 |        0 |      0 |    39 |    +1.2% |   -1.363 |      -19.1 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      87* |       0 |      15 |        0 |      0 |    39 |    +1.2% |   -1.363 |      -19.1 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      88* |       0 |      15 |        0 |      0 |    39 |    +1.2% |   -1.363 |      -19.1 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      89* |       0 |      15 |        0 |      0 |    39 |    +1.2% |   -1.363 |      -19.1 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      90* |       0 |      15 |        0 |      0 |    39 |    +1.2% |   -1.363 |      -19.1 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      90* |       0 |      15 |        0 |      0 |    39 |    +1.2% |   -1.363 |      -19.1 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      91* |       0 |      15 |        0 |      0 |    39 |    +1.2% |   -1.363 |      -19.1 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      91* |       0 |      15 |        0 |      0 |    39 |    +1.2% |   -1.363 |      -19.1 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+    final |       0 |      15 |        0 |      0 |    39 |    +1.2% |   -1.363 |      -19.1 |     25 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+------------------------------------------------------------------------------------------------------------------------------
+[INFO RSZ-0051] Resized 15 instances: 15 up, 0 up match, 0 down, 0 VT
+[INFO RSZ-0043] Swapped pins on 39 instances.
+[WARNING RSZ-0062] Unable to repair all setup violations.
+[INFO RSZ-0505] Runtime: 3.09s
+Default units for flow
+ time 1ns
+ capacitance 1fF
+ resistance 1kohm
+ voltage 1v
+ current 1mA
+ power 1nW
+ distance 1um
+   Layer   | Unit Resistance | Unit Capacitance 
+           |       (kohm/um) |          (fF/um)
+------------------------------------------------
+    metal1 |        5.43e-03 |         7.42e-02
+    metal2 |        3.57e-03 |         8.34e-02
+    metal3 |        3.57e-03 |         1.04e-01
+    metal4 |        1.50e-03 |         1.19e-01
+    metal5 |        1.50e-03 |         1.09e-01
+    metal6 |        1.50e-03 |         1.14e-01
+    metal7 |        1.88e-04 |         1.17e-01
+    metal8 |        1.88e-04 |         9.45e-02
+    metal9 |        3.75e-05 |         1.06e-01
+   metal10 |        3.75e-05 |         7.37e-01
+------------------------------------------------
+
+   Layer   | Via Resistance 
+           |         (kohm) 
+----------------------------
+      via1 |       5.00e-03 
+      via2 |       5.00e-03 
+      via3 |       5.00e-03 
+      via4 |       3.00e-03 
+      via5 |       3.00e-03 
+      via6 |       3.00e-03 
+      via7 |       1.00e-03 
+      via8 |       1.00e-03 
+      via9 |       5.00e-04 
+----------------------------
+Report metrics stage 2, floorplan final...
+
+==========================================================================
+floorplan final report_design_area
+--------------------------------------------------------------------------
+Design area 1013 um^2 42% utilization.
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_rc_t0p9/2_1_floorplan.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_rc_t0p9/2_1_floorplan.odb
+Elapsed time: 0:04.37[h:]min:sec. CPU time: user 0.61 sys 1.80 (55%). Peak memory: 144664KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+2_1_floorplan          .odb          4        2     0.55      141 e2de65ccaf
+2_1_floorplan          .sdc                                       e09be243b1

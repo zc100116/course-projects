@@ -81,18 +81,20 @@ module sa_in #(
                 assign l_edge[0]      = l0;
                 assign b_edge[0 +: 9] = b0[0 +: 9];
             end else begin : g_delay
-                // row i of A with its control bits, and column i of B: i stages each
-                reg [8:0] a_d [0:i-1];
-                reg [8:0] b_d [0:i-1];
-                reg [i-1:0] v_d, l_d;
-                integer s;
+                // row i of A with its control bits, and column i of B: i stages each,
+                // kept as shift vectors (newest stage in the low bits)
+                reg [9*i-1:0] a_d, b_d;
+                reg [i-1:0]   v_d, l_d;
 
-                always @(posedge clk) begin
-                    a_d[0] <= a0[9*i +: 9];
-                    b_d[0] <= b0[9*i +: 9];
-                    for (s = 1; s < i; s = s + 1) begin
-                        a_d[s] <= a_d[s-1];
-                        b_d[s] <= b_d[s-1];
+                if (i == 1) begin : g_one
+                    always @(posedge clk) begin
+                        a_d <= a0[9*i +: 9];
+                        b_d <= b0[9*i +: 9];
+                    end
+                end else begin : g_many
+                    always @(posedge clk) begin
+                        a_d <= {a_d[9*(i-1)-1:0], a0[9*i +: 9]};
+                        b_d <= {b_d[9*(i-1)-1:0], b0[9*i +: 9]};
                     end
                 end
 
@@ -106,10 +108,10 @@ module sa_in #(
                     end
                 end
 
-                assign a_edge[9*i +: 9] = a_d[i-1];
+                assign a_edge[9*i +: 9] = a_d[9*(i-1) +: 9];
                 assign v_edge[i]        = v_d[i-1];
                 assign l_edge[i]        = l_d[i-1];
-                assign b_edge[9*i +: 9] = b_d[i-1];
+                assign b_edge[9*i +: 9] = b_d[9*(i-1) +: 9];
             end
         end
     endgenerate

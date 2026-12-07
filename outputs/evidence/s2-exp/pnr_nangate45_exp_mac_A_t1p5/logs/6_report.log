@@ -1,0 +1,71 @@
+OpenROAD 93e80ff 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mac_A_t1p5/6_1_fill.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/mac_A_t1p5/6_1_fill.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/mac_A_t1p5/6_final.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mac_A_t1p5/6_final.odb
+Deleted 0 routing obstructions
+Elapsed time: 0:02.26[h:]min:sec. CPU time: user 1.68 sys 1.34 (133%). Peak memory: 27900KB.
+Global output passed lec test
+[INFO RCX-0431] Defined process_corner X with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner X
+[INFO RCX-0435] Reading extraction model file /opt/eda-open/current/flow/platforms/nangate45/rcx_patterns.rules ...
+[INFO RCX-0436] RC segment generation exp_mac (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 2453 rc segments
+[INFO RCX-0439] Coupling Cap extraction exp_mac ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 50% of 4088 wires extracted
+[INFO RCX-0442] 100% of 4088 wires extracted
+[INFO RCX-0045] Extract 1016 nets, 3426 rsegs, 3426 caps, 5227 ccs
+[INFO RCX-0443] 1016 nets finished
+[INFO PSM-0040] All shapes on net VDD are connected.
+[INFO PSM-0073] Using bump pattern on metal7 with x-pitch 140.0000um, y-pitch 140.0000um, and size 70.0000um with a reduction factor of 3x.
+########## IR report #################
+Net              : VDD
+Corner           : default
+Total power      : 1.28e-03 W
+Supply voltage   : 1.10e+00 V
+Worstcase voltage: 1.10e+00 V
+Average voltage  : 1.10e+00 V
+Average IR drop  : 5.28e-04 V
+Worstcase IR drop: 1.02e-03 V
+Percentage drop  : 0.09 %
+######################################
+[INFO PSM-0040] All shapes on net VSS are connected.
+[INFO PSM-0073] Using bump pattern on metal7 with x-pitch 140.0000um, y-pitch 140.0000um, and size 70.0000um with a reduction factor of 3x.
+########## IR report #################
+Net              : VSS
+Corner           : default
+Total power      : 1.28e-03 W
+Supply voltage   : 0.00e+00 V
+Worstcase voltage: 2.42e-03 V
+Average voltage  : 7.39e-04 V
+Average IR drop  : 7.39e-04 V
+Worstcase IR drop: 2.42e-03 V
+Percentage drop  : 0.22 %
+######################################
+Cell type report:                       Count       Area
+  Fill cell                               951    1696.02
+  Tap cell                                 80      21.28
+  Clock buffer                              5       6.65
+  Timing Repair Buffer                    162     142.84
+  Inverter                                 75      39.90
+  Clock inverter                            3       2.66
+  Sequential cell                          52     262.28
+  Multi-Input combinational cell          508    1009.74
+  Total                                  1836    3181.36
+Report metrics stage 6, finish...
+
+==========================================================================
+finish report_design_area
+--------------------------------------------------------------------------
+Design area 1485 um^2 47% utilization.
+Elapsed time: 0:08.78[h:]min:sec. CPU time: user 6.10 sys 2.79 (101%). Peak memory: 198320KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+6_report                             2        3     1.34       27 N/A

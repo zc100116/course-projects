@@ -11,6 +11,7 @@ flag as worth plotting) end up in the build directory as well.
 from __future__ import annotations
 
 import argparse
+import os
 import pathlib
 import sys
 
@@ -35,6 +36,16 @@ BENCHES = {
         test_module="test_sa_top",
         params={"N": 8, "CPA_ARCH": 1},
     ),
+    # gate-level: the routed netlist of the 8x8 run (zero-delay cell models generated
+    # from the liberty by scripts/gen_cell_models.sh; timing is signed off by STA)
+    "sa_top_gl": dict(
+        top="sa_top",
+        sources=["build/cells/nangate45_cells.v",
+                 os.environ.get("GL_NETLIST", "build/orfs/results/nangate45/sa_top/n8_t1p2/6_final.v")],
+        test_module="test_sa_top",
+        params={},
+        n=8,
+    ),
 }
 
 
@@ -45,6 +56,7 @@ def main() -> int:
     ap.add_argument("--waves", action="store_true")
     ap.add_argument("--seed", type=int, default=12345)
     ap.add_argument("--testcase", default=None, help="comma-separated test names")
+    ap.add_argument("--plusarg", action="append", default=[], help="simulator plusarg, e.g. gl_init=rand")
     args = ap.parse_args()
 
     cfg = BENCHES[args.bench]
@@ -67,10 +79,12 @@ def main() -> int:
         build_dir=build_dir,
         waves=args.waves,
         seed=args.seed,
+        plusargs=[f"+{p}" for p in args.plusarg],
         results_xml=str(build_dir / "results.xml"),
         extra_env={"REPO_ROOT": str(ROOT), "SIM_BUILD_DIR": str(build_dir),
-                   "SA_N": str(cfg["params"].get("N", 8)),
-                   "PYTHONPATH": f"{ROOT / 'model'}:{ROOT / 'tb'}"},
+                   "SA_N": str(cfg.get("n", cfg["params"].get("N", 8))),
+                   "PYTHONPATH": f"{ROOT / 'model'}:{ROOT / 'tb'}",
+                   "SA_CLK_NS": os.environ.get("SA_CLK_NS", "10")},
     )
     n_tests, n_fail = get_results(results)
     print(f"[run.py] bench={args.bench} sim={args.sim} tests={n_tests} failed={n_fail}")

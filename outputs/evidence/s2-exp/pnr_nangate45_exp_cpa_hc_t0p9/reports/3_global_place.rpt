@@ -1,0 +1,257 @@
+
+==========================================================================
+global place report_tns
+--------------------------------------------------------------------------
+tns max -3.74
+
+==========================================================================
+global place report_wns
+--------------------------------------------------------------------------
+wns max -0.18
+
+==========================================================================
+global place report_worst_slack
+--------------------------------------------------------------------------
+worst slack max -0.18
+
+==========================================================================
+global place report_clock_min_period
+--------------------------------------------------------------------------
+core_clock period_min = 1.08 fmax = 925.50
+
+==========================================================================
+global place report_checks -path_delay min
+--------------------------------------------------------------------------
+Startpoint: g_cpa.acc[22]$_DFFE_PN0P_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: g_cpa.acc[22]$_DFFE_PN0P_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                  0.00    0.00    0.00 ^ g_cpa.acc[22]$_DFFE_PN0P_/CK (DFFR_X1)
+     3    4.33    0.01    0.09    0.09 v g_cpa.acc[22]$_DFFE_PN0P_/Q (DFFR_X1)
+                                         net36 (net)
+                  0.01    0.00    0.09 v _0816_/A2 (NAND2_X1)
+     1    1.72    0.01    0.02    0.11 ^ _0816_/ZN (NAND2_X1)
+                                         _0287_ (net)
+                  0.01    0.00    0.11 ^ _0817_/A (OAI21_X1)
+     1    1.20    0.01    0.01    0.12 v _0817_/ZN (OAI21_X1)
+                                         _0074_ (net)
+                  0.01    0.00    0.12 v g_cpa.acc[22]$_DFFE_PN0P_/D (DFFR_X1)
+                                  0.12   data arrival time
+
+                  0.00    0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          0.00    0.00   clock reconvergence pessimism
+                                  0.00 ^ g_cpa.acc[22]$_DFFE_PN0P_/CK (DFFR_X1)
+                          0.00    0.00   library hold time
+                                  0.00   data required time
+-----------------------------------------------------------------------------
+                                  0.00   data required time
+                                 -0.12   data arrival time
+-----------------------------------------------------------------------------
+                                  0.12   slack (MET)
+
+
+
+==========================================================================
+global place report_checks -path_delay max
+--------------------------------------------------------------------------
+Startpoint: rb[1]$_DFF_P_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: g_cpa.acc[29]$_DFFE_PN0P_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                  0.00    0.00    0.00 ^ rb[1]$_DFF_P_/CK (DFF_X1)
+     9   21.27    0.05    0.13    0.13 ^ rb[1]$_DFF_P_/Q (DFF_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.b[1] (net)
+                  0.05    0.00    0.13 ^ place389/A (BUF_X2)
+     4   11.90    0.02    0.04    0.17 ^ place389/Z (BUF_X2)
+                                         net389 (net)
+                  0.02    0.00    0.17 ^ _0942_/B1 (AOI21_X1)
+     1    1.67    0.01    0.02    0.19 v _0942_/ZN (AOI21_X1)
+                                         _0382_ (net)
+                  0.01    0.00    0.19 v _0943_/A2 (NOR2_X1)
+     1    1.91    0.02    0.03    0.22 ^ _0943_/ZN (NOR2_X1)
+                                         _0383_ (net)
+                  0.02    0.00    0.22 ^ _0944_/A2 (NOR2_X1)
+     1    1.65    0.01    0.01    0.23 v _0944_/ZN (NOR2_X1)
+                                         _0384_ (net)
+                  0.01    0.00    0.23 v _0945_/A (AOI221_X1)
+     1    4.35    0.06    0.09    0.32 ^ _0945_/ZN (AOI221_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_booth.grp[1].p[4] (net)
+                  0.06    0.00    0.32 ^ _1127_/B (HA_X1)
+     1    3.79    0.03    0.07    0.38 ^ _1127_/S (HA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_tree.t1_c6_h1_s (net)
+                  0.03    0.00    0.38 ^ _1077_/B (FA_X1)
+     1    2.85    0.02    0.10    0.48 v _1077_/S (FA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_tree.t2_c6_f0_s (net)
+                  0.02    0.00    0.48 v _1093_/CI (FA_X1)
+     2    4.86    0.02    0.12    0.60 ^ _1093_/S (FA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_tree.t3_c6_f0_s (net)
+                  0.02    0.00    0.60 ^ _1114_/B (HA_X1)
+     2    3.02    0.03    0.05    0.66 ^ _1114_/S (HA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_cpa.p[6] (net)
+                  0.03    0.00    0.66 ^ _0586_/A2 (NOR3_X1)
+     1    1.91    0.01    0.01    0.67 v _0586_/ZN (NOR3_X1)
+                                         _0151_ (net)
+                  0.01    0.00    0.67 v place252/A (BUF_X2)
+     1    5.74    0.01    0.03    0.70 v place252/Z (BUF_X2)
+                                         net252 (net)
+                  0.01    0.00    0.70 v _0589_/A3 (NOR4_X4)
+     2    5.14    0.04    0.07    0.77 ^ _0589_/ZN (NOR4_X4)
+                                         _0154_ (net)
+                  0.04    0.00    0.77 ^ _0595_/B1 (AOI21_X2)
+     1    5.87    0.02    0.02    0.80 v _0595_/ZN (AOI21_X2)
+                                         _0160_ (net)
+                  0.02    0.00    0.80 v _0596_/B1 (AOI21_X4)
+     2    5.37    0.02    0.03    0.82 ^ _0596_/ZN (AOI21_X4)
+                                         _0161_ (net)
+                  0.02    0.00    0.82 ^ _0597_/A1 (OR4_X4)
+     2   13.29    0.01    0.03    0.86 ^ _0597_/ZN (OR4_X4)
+                                         _0162_ (net)
+                  0.01    0.00    0.86 ^ _0682_/B1 (AOI21_X4)
+     1    2.93    0.01    0.01    0.87 v _0682_/ZN (AOI21_X4)
+                                         _0005_ (net)
+                  0.01    0.00    0.87 v _1043_/CI (FA_X1)
+     1    4.61    0.02    0.08    0.94 v _1043_/CO (FA_X1)
+                                         _0006_ (net)
+                  0.02    0.00    0.94 v _0834_/B (XNOR2_X2)
+     1    0.98    0.01    0.04    0.98 v _0834_/ZN (XNOR2_X2)
+                                         _0294_ (net)
+                  0.01    0.00    0.98 v _0835_/B (MUX2_X1)
+     1    1.14    0.01    0.06    1.04 v _0835_/Z (MUX2_X1)
+                                         _0081_ (net)
+                  0.01    0.00    1.04 v g_cpa.acc[29]$_DFFE_PN0P_/D (DFFR_X1)
+                                  1.04   data arrival time
+
+                  0.00    0.90    0.90   clock core_clock (rise edge)
+                          0.00    0.90   clock network delay (ideal)
+                          0.00    0.90   clock reconvergence pessimism
+                                  0.90 ^ g_cpa.acc[29]$_DFFE_PN0P_/CK (DFFR_X1)
+                         -0.04    0.86   library setup time
+                                  0.86   data required time
+-----------------------------------------------------------------------------
+                                  0.86   data required time
+                                 -1.04   data arrival time
+-----------------------------------------------------------------------------
+                                 -0.18   slack (VIOLATED)
+
+
+
+==========================================================================
+global place report_checks -unconstrained
+--------------------------------------------------------------------------
+Startpoint: rb[1]$_DFF_P_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: g_cpa.acc[29]$_DFFE_PN0P_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                  0.00    0.00    0.00 ^ rb[1]$_DFF_P_/CK (DFF_X1)
+     9   21.27    0.05    0.13    0.13 ^ rb[1]$_DFF_P_/Q (DFF_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.b[1] (net)
+                  0.05    0.00    0.13 ^ place389/A (BUF_X2)
+     4   11.90    0.02    0.04    0.17 ^ place389/Z (BUF_X2)
+                                         net389 (net)
+                  0.02    0.00    0.17 ^ _0942_/B1 (AOI21_X1)
+     1    1.67    0.01    0.02    0.19 v _0942_/ZN (AOI21_X1)
+                                         _0382_ (net)
+                  0.01    0.00    0.19 v _0943_/A2 (NOR2_X1)
+     1    1.91    0.02    0.03    0.22 ^ _0943_/ZN (NOR2_X1)
+                                         _0383_ (net)
+                  0.02    0.00    0.22 ^ _0944_/A2 (NOR2_X1)
+     1    1.65    0.01    0.01    0.23 v _0944_/ZN (NOR2_X1)
+                                         _0384_ (net)
+                  0.01    0.00    0.23 v _0945_/A (AOI221_X1)
+     1    4.35    0.06    0.09    0.32 ^ _0945_/ZN (AOI221_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_booth.grp[1].p[4] (net)
+                  0.06    0.00    0.32 ^ _1127_/B (HA_X1)
+     1    3.79    0.03    0.07    0.38 ^ _1127_/S (HA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_tree.t1_c6_h1_s (net)
+                  0.03    0.00    0.38 ^ _1077_/B (FA_X1)
+     1    2.85    0.02    0.10    0.48 v _1077_/S (FA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_tree.t2_c6_f0_s (net)
+                  0.02    0.00    0.48 v _1093_/CI (FA_X1)
+     2    4.86    0.02    0.12    0.60 ^ _1093_/S (FA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_tree.t3_c6_f0_s (net)
+                  0.02    0.00    0.60 ^ _1114_/B (HA_X1)
+     2    3.02    0.03    0.05    0.66 ^ _1114_/S (HA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_cpa.p[6] (net)
+                  0.03    0.00    0.66 ^ _0586_/A2 (NOR3_X1)
+     1    1.91    0.01    0.01    0.67 v _0586_/ZN (NOR3_X1)
+                                         _0151_ (net)
+                  0.01    0.00    0.67 v place252/A (BUF_X2)
+     1    5.74    0.01    0.03    0.70 v place252/Z (BUF_X2)
+                                         net252 (net)
+                  0.01    0.00    0.70 v _0589_/A3 (NOR4_X4)
+     2    5.14    0.04    0.07    0.77 ^ _0589_/ZN (NOR4_X4)
+                                         _0154_ (net)
+                  0.04    0.00    0.77 ^ _0595_/B1 (AOI21_X2)
+     1    5.87    0.02    0.02    0.80 v _0595_/ZN (AOI21_X2)
+                                         _0160_ (net)
+                  0.02    0.00    0.80 v _0596_/B1 (AOI21_X4)
+     2    5.37    0.02    0.03    0.82 ^ _0596_/ZN (AOI21_X4)
+                                         _0161_ (net)
+                  0.02    0.00    0.82 ^ _0597_/A1 (OR4_X4)
+     2   13.29    0.01    0.03    0.86 ^ _0597_/ZN (OR4_X4)
+                                         _0162_ (net)
+                  0.01    0.00    0.86 ^ _0682_/B1 (AOI21_X4)
+     1    2.93    0.01    0.01    0.87 v _0682_/ZN (AOI21_X4)
+                                         _0005_ (net)
+                  0.01    0.00    0.87 v _1043_/CI (FA_X1)
+     1    4.61    0.02    0.08    0.94 v _1043_/CO (FA_X1)
+                                         _0006_ (net)
+                  0.02    0.00    0.94 v _0834_/B (XNOR2_X2)
+     1    0.98    0.01    0.04    0.98 v _0834_/ZN (XNOR2_X2)
+                                         _0294_ (net)
+                  0.01    0.00    0.98 v _0835_/B (MUX2_X1)
+     1    1.14    0.01    0.06    1.04 v _0835_/Z (MUX2_X1)
+                                         _0081_ (net)
+                  0.01    0.00    1.04 v g_cpa.acc[29]$_DFFE_PN0P_/D (DFFR_X1)
+                                  1.04   data arrival time
+
+                  0.00    0.90    0.90   clock core_clock (rise edge)
+                          0.00    0.90   clock network delay (ideal)
+                          0.00    0.90   clock reconvergence pessimism
+                                  0.90 ^ g_cpa.acc[29]$_DFFE_PN0P_/CK (DFFR_X1)
+                         -0.04    0.86   library setup time
+                                  0.86   data required time
+-----------------------------------------------------------------------------
+                                  0.86   data required time
+                                 -1.04   data arrival time
+-----------------------------------------------------------------------------
+                                 -0.18   slack (VIOLATED)
+
+
+
+==========================================================================
+global place report_power
+--------------------------------------------------------------------------
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             3.87e-04   5.53e-05   4.35e-06   4.46e-04  25.8%
+Combinational          7.02e-04   5.52e-04   2.72e-05   1.28e-03  74.2%
+Clock                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  1.09e-03   6.08e-04   3.16e-05   1.73e-03 100.0%
+                          63.0%      35.2%       1.8%

@@ -1,0 +1,28 @@
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.12.4 interpreter at /opt/eda-open/python-env-20261204/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 12345
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /opt/eda-open/python-env-20261204/lib64/python3.12/site-packages/cocotb
+     0.00ns WARNING  py.warnings                        /opt/eda-open/python-env-20261204/lib64/python3.12/site-packages/cocotb/_init.py:102: DeprecationWarning: COCOTB_TESTCASE is deprecated in favor of COCOTB_TEST_FILTER
+                                                          _setup_regression_manager()
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_sa_top.t1_directed_single_tile (1/2)
+                                                            One 8x8x8 tile, small values, no bubbles: values and output timing.
+   670.00ns INFO     cocotb.sa_top                      C[0][:] = [44, 47, 30, 48, 41, 44, 47, 30] (matches numpy)
+   670.00ns INFO     cocotb.sa_top                      t1_directed_single_tile: tiles=1 results=64/64 value_errors=0 timing_errors=0 stall_cycles=0
+   670.00ns INFO     cocotb.regression                  test_sa_top.t1_directed_single_tile passed
+   670.00ns INFO     cocotb.regression                  running test_sa_top.t4_backpressure (2/2)
+                                                            Short tiles (K = 1..4) back to back: in_ready must enforce P_MIN = 2N-1 exactly.
+  3530.00ns INFO     cocotb.sa_top                      distances between last beats: [15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15] (expected all = P_MIN = 15)
+  3530.00ns INFO     cocotb.sa_top                      t4_backpressure: tiles=16 results=1024/1024 value_errors=0 timing_errors=0 stall_cycles=186
+  3530.00ns INFO     cocotb.regression                  test_sa_top.t4_backpressure passed
+  3530.00ns INFO     cocotb.regression                  *********************************************************************************************
+                                                        ** TEST                                 STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *********************************************************************************************
+                                                        ** test_sa_top.t1_directed_single_tile   PASS         670.00           0.19       3517.77  **
+                                                        ** test_sa_top.t4_backpressure           PASS        2860.00           1.18       2421.63  **
+                                                        *********************************************************************************************
+                                                        ** TESTS=2 PASS=2 FAIL=0 SKIP=0                      3530.00           1.37       2568.34  **
+                                                        *********************************************************************************************
+FST info: dumpfile /home/userone/sa_proj/build/sim/sa_top/sa_top.fst opened for output.
+[run.py] bench=sa_top sim=icarus tests=6 failed=0

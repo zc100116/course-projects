@@ -1,0 +1,318 @@
+OpenROAD 93e80ff 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_A_t1p5/4_cts.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_A_t1p5/4_cts.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+pin_access
+[INFO DRT-0149] Reading tech and libs.
+
+Units:                2000
+Number of layers:     21
+Number of macros:     135
+Number of vias:       33
+Number of viarulegen: 19
+
+[INFO DRT-0150] Reading design.
+
+Design:                   exp_mulr
+Die area:                 ( 0 0 ) ( 91050 91050 )
+Number of track patterns: 20
+Number of DEF vias:       0
+Number of components:     400
+Number of terminals:      37
+Number of snets:          2
+Number of nets:           500
+
+[INFO DRT-0167] List of default vias:
+  Layer via2
+    default via: via2_5
+  Layer via3
+    default via: via3_2
+  Layer via4
+    default via: via4_0
+  Layer via5
+    default via: via5_0
+  Layer via6
+    default via: via6_0
+  Layer via7
+    default via: via7_0
+  Layer via8
+    default via: via8_0
+  Layer via9
+    default via: via9_0
+[INFO DRT-0162] Library cell analysis.
+[INFO DRT-0163] Instance analysis.
+[INFO DRT-0164] Number of unique instances = 42.
+[INFO DRT-0168] Init region query.
+[INFO DRT-0024]   Complete active.
+[INFO DRT-0024]   Complete Fr_VIA.
+[INFO DRT-0024]   Complete metal1.
+[INFO DRT-0024]   Complete via1.
+[INFO DRT-0024]   Complete metal2.
+[INFO DRT-0024]   Complete via2.
+[INFO DRT-0024]   Complete metal3.
+[INFO DRT-0024]   Complete via3.
+[INFO DRT-0024]   Complete metal4.
+[INFO DRT-0024]   Complete via4.
+[INFO DRT-0024]   Complete metal5.
+[INFO DRT-0024]   Complete via5.
+[INFO DRT-0024]   Complete metal6.
+[INFO DRT-0024]   Complete via6.
+[INFO DRT-0024]   Complete metal7.
+[INFO DRT-0024]   Complete via7.
+[INFO DRT-0024]   Complete metal8.
+[INFO DRT-0024]   Complete via8.
+[INFO DRT-0024]   Complete metal9.
+[INFO DRT-0024]   Complete via9.
+[INFO DRT-0024]   Complete metal10.
+[INFO DRT-0033] active shape region query size = 0.
+[INFO DRT-0033] FR_VIA shape region query size = 0.
+[INFO DRT-0033] metal1 shape region query size = 8426.
+[INFO DRT-0033] via1 shape region query size = 141.
+[INFO DRT-0033] metal2 shape region query size = 94.
+[INFO DRT-0033] via2 shape region query size = 141.
+[INFO DRT-0033] metal3 shape region query size = 94.
+[INFO DRT-0033] via3 shape region query size = 141.
+[INFO DRT-0033] metal4 shape region query size = 56.
+[INFO DRT-0033] via4 shape region query size = 60.
+[INFO DRT-0033] metal5 shape region query size = 29.
+[INFO DRT-0033] via5 shape region query size = 60.
+[INFO DRT-0033] metal6 shape region query size = 32.
+[INFO DRT-0033] via6 shape region query size = 24.
+[INFO DRT-0033] metal7 shape region query size = 9.
+[INFO DRT-0033] via7 shape region query size = 0.
+[INFO DRT-0033] metal8 shape region query size = 0.
+[INFO DRT-0033] via8 shape region query size = 0.
+[INFO DRT-0033] metal9 shape region query size = 0.
+[INFO DRT-0033] via9 shape region query size = 0.
+[INFO DRT-0033] metal10 shape region query size = 0.
+[INFO DRT-0165] Start pin access.
+[INFO DRT-0078]   Complete 213 pins.
+[INFO DRT-0081]   Complete 42 unique inst patterns.
+[INFO DRT-0084]   Complete 220 groups.
+#scanned instances     = 400
+#unique  instances     = 42
+#stdCellGenAp          = 1066
+#stdCellValidPlanarAp  = 0
+#stdCellValidViaAp     = 769
+#stdCellPinNoAp        = 0
+#stdCellPinCnt         = 1212
+#instTermValidViaApCnt = 0
+#macroGenAp            = 0
+#macroValidPlanarAp    = 0
+#macroValidViaAp       = 0
+#macroNoAp             = 0
+[INFO DRT-0166] Complete pin access.
+[INFO DRT-0267] cpu time = 00:00:05, elapsed time = 00:00:03, memory = 104.72 (MB), peak = 104.27 (MB)
+set_global_routing_layer_adjustment metal2 0.25
+set_global_routing_layer_adjustment metal3 0.25
+set_global_routing_layer_adjustment metal4 0.125
+set_global_routing_layer_adjustment metal5 0.125
+set_global_routing_layer_adjustment metal6 0.125
+set_global_routing_layer_adjustment metal7 0.125
+set_global_routing_layer_adjustment metal8 0.125
+set_global_routing_layer_adjustment metal9 0.125
+set_global_routing_layer_adjustment metal10 0.125
+global_route -congestion_report_file /home/userone/sa_proj/build/orfs/reports/nangate45/exp/mul_A_t1p5/congestion.rpt -congestion_iterations 10 -congestion_report_iter_step 5 -verbose -use_cugr
+[INFO GRT-0020] Min routing layer: metal2
+[INFO GRT-0021] Max routing layer: metal10
+[INFO GRT-0022] Global adjustment: 0%
+[INFO GRT-0023] Grid origin: (0, 0)
+[INFO GRT-0088] Layer metal1  Track-Pitch = 0.1400  line-2-Via Pitch: 0.1350
+[INFO GRT-0088] Layer metal2  Track-Pitch = 0.1900  line-2-Via Pitch: 0.1400
+[INFO GRT-0088] Layer metal3  Track-Pitch = 0.1400  line-2-Via Pitch: 0.1400
+[INFO GRT-0088] Layer metal4  Track-Pitch = 0.2800  line-2-Via Pitch: 0.2800
+[INFO GRT-0088] Layer metal5  Track-Pitch = 0.2800  line-2-Via Pitch: 0.2800
+[INFO GRT-0088] Layer metal6  Track-Pitch = 0.2800  line-2-Via Pitch: 0.2800
+[INFO GRT-0088] Layer metal7  Track-Pitch = 0.8000  line-2-Via Pitch: 0.8000
+[INFO GRT-0088] Layer metal8  Track-Pitch = 0.8000  line-2-Via Pitch: 0.8000
+[INFO GRT-0088] Layer metal9  Track-Pitch = 1.6000  line-2-Via Pitch: 1.6000
+[INFO GRT-0088] Layer metal10 Track-Pitch = 1.6000  line-2-Via Pitch: 1.6000
+[INFO GRT-0003] Macros: 0
+[INFO GRT-0004] Blockages: 0
+[INFO GRT-0019] Found 6 clock nets.
+[INFO GRT-0001] Minimum degree: 2
+[INFO GRT-0002] Maximum degree: 14
+Design statistics
+Nets:                473
+Special nets:        2
+Routing layers:      10
+
+[INFO GRT-0053] Routing resources analysis:
+          Routing      Original      Derated      Resource
+Layer     Direction    Resources     Resources    Reduction (%)
+---------------------------------------------------------------
+metal1     Horizontal          0             0          0.00%
+metal2     Vertical         3304          2478          25.00%
+metal3     Horizontal       4473          3355          24.99%
+metal4     Vertical         2114          1850          12.49%
+metal5     Horizontal       2252          1971          12.48%
+metal6     Vertical         2266          1983          12.49%
+metal7     Horizontal        637           560          12.09%
+metal8     Vertical          784           686          12.50%
+metal9     Horizontal        392           350          10.71%
+metal10    Vertical          392           350          10.71%
+---------------------------------------------------------------
+
+Stage 1: Pattern routing.
+Routing statistics
+Wire length:           16652
+Total via count:       1864
+Total congestion:      0.00
+Min resource:          0.00
+Bottleneck:            (6, 1, 6)
+[INFO GRT-0130] CUGR congestion report:
+Layer   Dir     Resource     Wire Dmd      Via Dmd    Total Dmd  Usage (%)
+--------------------------------------------------------------------------
+metal1    H         0.00         0.00         0.00         0.00       0.00
+metal2    V      2477.79       546.00       107.45       653.45      26.37
+metal3    H      3354.51       462.00        66.89       528.89      15.77
+metal4    V      1849.75        53.50         8.42        61.92       3.35
+metal5    H      1970.93        22.00         5.14        27.14       1.38
+metal6    V      1983.17        28.00         2.82        30.82       1.55
+metal7    H       560.09         0.00         0.00         0.00       0.00
+metal8    V       686.00         0.00         0.00         0.00       0.00
+metal9    H       350.00         0.00         0.00         0.00       0.00
+metal10   V       350.00         0.00         0.00         0.00       0.00
+--------------------------------------------------------------------------
+Total           13582.23      1111.50       190.72      1302.22       9.59
+[INFO GRT-0018] Total wirelength: 5329 um
+[INFO GRT-0014] Routed nets: 473
+[INFO GRT-0303] Global routing runtime = 00:00:00
+estimate_parasitics
+Perform buffer insertion and gate resizing...
+repair_design -verbose
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |       503
+       10 |     +0.0% |       0 |       0 |             0 |       493
+       20 |     +0.0% |       0 |       0 |             0 |       483
+       30 |     +0.0% |       0 |       0 |             0 |       473
+       40 |     +0.0% |       0 |       0 |             0 |       463
+       50 |     +0.0% |       0 |       0 |             0 |       453
+       60 |     +0.0% |       0 |       0 |             0 |       443
+       70 |     +0.0% |       0 |       0 |             0 |       433
+       80 |     +0.0% |       0 |       0 |             0 |       423
+       90 |     +0.0% |       0 |       0 |             0 |       413
+      100 |     +0.0% |       0 |       0 |             0 |       403
+      110 |     +0.0% |       0 |       0 |             0 |       393
+      120 |     +0.0% |       0 |       0 |             0 |       383
+      130 |     +0.0% |       0 |       0 |             0 |       373
+      140 |     +0.0% |       0 |       0 |             0 |       363
+      150 |     +0.0% |       0 |       0 |             0 |       353
+      160 |     +0.0% |       0 |       0 |             0 |       343
+      170 |     +0.0% |       0 |       0 |             0 |       333
+      180 |     +0.0% |       0 |       0 |             0 |       323
+      190 |     +0.0% |       0 |       0 |             0 |       313
+      200 |     +0.0% |       0 |       0 |             0 |       303
+      210 |     +0.0% |       0 |       0 |             0 |       293
+      220 |     +0.0% |       0 |       0 |             0 |       283
+      230 |     +0.0% |       0 |       0 |             0 |       273
+      240 |     +0.0% |       0 |       0 |             0 |       263
+      250 |     +0.0% |       0 |       0 |             0 |       253
+      260 |     +0.0% |       0 |       0 |             0 |       243
+      270 |     +0.0% |       0 |       0 |             0 |       233
+      280 |     +0.0% |       0 |       0 |             0 |       223
+      290 |     +0.0% |       0 |       0 |             0 |       213
+      300 |     +0.0% |       0 |       0 |             0 |       203
+      310 |     +0.0% |       0 |       0 |             0 |       193
+      320 |     +0.0% |       0 |       0 |             0 |       183
+      330 |     +0.0% |       0 |       0 |             0 |       173
+      340 |     +0.0% |       0 |       0 |             0 |       163
+      350 |     +0.0% |       0 |       0 |             0 |       153
+      360 |     +0.0% |       0 |       0 |             0 |       143
+      370 |     +0.0% |       0 |       0 |             0 |       133
+      380 |     +0.0% |       0 |       0 |             0 |       123
+[WARNING RSZ-0104] Net _208_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _209_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _210_ only has one pin. Check if it is intended to be dangling.
+      390 |     +0.0% |       0 |       0 |             0 |       113
+[WARNING RSZ-0104] Net _211_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _212_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _213_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _214_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _215_ only has one pin. Check if it is intended to be dangling.
+      400 |     +0.0% |       0 |       0 |             0 |       103
+[WARNING RSZ-0104] Net _216_ only has one pin. Check if it is intended to be dangling.
+      410 |     +0.0% |       0 |       0 |             0 |        93
+      420 |     +0.0% |       0 |       0 |             0 |        83
+[WARNING RSZ-0104] Net _224_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _225_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _226_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _227_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _228_ only has one pin. Check if it is intended to be dangling.
+      430 |     +0.0% |       0 |       0 |             0 |        73
+[WARNING RSZ-0104] Net _229_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _230_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _231_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _232_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _234_ only has one pin. Check if it is intended to be dangling.
+      440 |     +0.0% |       0 |       0 |             0 |        63
+[WARNING RSZ-0104] Net _217_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _218_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _219_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _220_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _221_ only has one pin. Check if it is intended to be dangling.
+      450 |     +0.0% |       0 |       0 |             0 |        53
+[WARNING RSZ-0104] Net _222_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _223_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _233_ only has one pin. Check if it is intended to be dangling.
+      460 |     +0.0% |       0 |       0 |             0 |        43
+      470 |     +0.0% |       0 |       0 |             0 |        33
+      480 |     +0.0% |       0 |       0 |             0 |        23
+      490 |     +0.0% |       0 |       0 |             0 |        13
+      500 |     +0.0% |       0 |       0 |             0 |         3
+    final |     +0.0% |       0 |       0 |             0 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0504] Runtime: 0.07s
+global_route -start_incremental
+detailed_placement -quiet
+[INFO DPL-0009] Utilization: 43.4%
+[INFO DPL-0501] Legalized with 0 moves: displacement total 0.0 u, max 0.0 u; HPWL 2683.7 -> 2683.7 u (+0.0 %).
+[INFO DPL-0500] Runtime: 0.00s
+global_route -end_incremental -congestion_report_file /home/userone/sa_proj/build/orfs/reports/nangate45/exp/mul_A_t1p5/congestion_post_repair_design.rpt
+Repair setup and hold violations...
+estimate_parasitics
+repair_timing -setup_margin 0 -hold_margin 0 -repair_tns 100 -verbose
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
+[INFO RSZ-0098] No setup violations found
+[INFO RSZ-0505] Runtime: 0.43s
+[INFO RSZ-0033] No hold violations found.
+[INFO RSZ-0506] Runtime: 0.00s
+global_route -start_incremental
+detailed_placement -quiet
+[INFO DPL-0009] Utilization: 43.4%
+[INFO DPL-0501] Legalized with 0 moves: displacement total 0.0 u, max 0.0 u; HPWL 2683.7 -> 2683.7 u (+0.0 %).
+[INFO DPL-0500] Runtime: 0.00s
+check_placement -placeable -verbose
+global_route -end_incremental -congestion_report_file /home/userone/sa_proj/build/orfs/reports/nangate45/exp/mul_A_t1p5/congestion_post_repair_timing.rpt
+estimate_parasitics
+Repair antennas...
+[WARNING GRT-0246] No diode with LEF class CORE ANTENNACELL found.
+check_placement -placeable -verbose
+[INFO ANT-0002] Found 0 net violations.
+[INFO ANT-0001] Found 0 pin violations.
+Estimate parasitics...
+estimate_parasitics
+Report metrics stage 5, global route...
+
+==========================================================================
+global route report_design_area
+--------------------------------------------------------------------------
+Design area 790 um^2 43% utilization.
+[INFO FLW-0007] clock core_clock period 1.500000
+[INFO FLW-0008] Clock core_clock period 1.019
+[INFO FLW-0009] Clock core_clock slack 0.427
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_A_t1p5/updated_clks.sdc
+[INFO FLW-0011] Path endpoint path count 84
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_A_t1p5/5_1_grt.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_A_t1p5/5_1_grt.odb
+Elapsed time: 0:05.71[h:]min:sec. CPU time: user 5.55 sys 2.37 (138%). Peak memory: 155308KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+5_1_grt                .odb          5        8     1.39      151 125c2d4eef
+5_1_grt                .sdc                                       c9471edc82

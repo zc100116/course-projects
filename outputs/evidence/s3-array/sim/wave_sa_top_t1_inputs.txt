@@ -1,0 +1,2 @@
+GTKWave screenshot of sa_top.fst, 55-275 ns
+inputs: row i of A reaches column 0 i cycles late (staircase), B likewise per column; PE(0,0) accumulates 4, 10, 16, 20, 44

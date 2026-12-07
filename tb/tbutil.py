@@ -24,10 +24,14 @@ class WaveMarks:
     def __init__(self) -> None:
         self.path = pathlib.Path(os.environ.get("SIM_BUILD_DIR", ".")) / "wave_marks.json"
 
-    def add(self, name: str, t0: float, t1: float, signals: list[str], note: str = "", hier: int = 1) -> None:
-        """hier = how many trailing hierarchy levels GTKWave shows in the signal names."""
+    def add(self, name: str, t0: float, t1: float, signals: list[str], note: str = "", hier: int = 1,
+            width: int = 1700) -> None:
+        """hier  = how many trailing hierarchy levels GTKWave shows in the signal names
+        width = window width in pixels (choose it so that every cycle is wide enough
+                for the longest value shown)."""
         marks = json.loads(self.path.read_text()) if self.path.exists() else {}
-        marks[name] = {"t0_ns": t0, "t1_ns": t1, "signals": signals, "note": note, "hier": hier}
+        marks[name] = {"t0_ns": t0, "t1_ns": t1, "signals": signals, "note": note, "hier": hier,
+                       "width": width}
         self.path.write_text(json.dumps(marks, indent=2, ensure_ascii=False))
 
 

@@ -1,0 +1,83 @@
+OpenROAD 93e80ff 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_A_t1p5/3_3_place_gp.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_A_t1p5/3_3_place_gp.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+estimate_parasitics
+Perform buffer insertion and gate resizing...
+repair_design -verbose
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |       495
+       10 |     +0.0% |       0 |       0 |             0 |       485
+       20 |     +0.0% |       0 |       0 |             0 |       475
+       30 |     +0.0% |       0 |       0 |             0 |       465
+       40 |     +0.0% |       0 |       0 |             0 |       455
+       50 |     +0.0% |       0 |       0 |             0 |       445
+       60 |     +0.0% |       0 |       0 |             0 |       435
+       70 |     +0.0% |       0 |       0 |             0 |       425
+       80 |     +0.0% |       0 |       0 |             0 |       415
+       90 |     +0.0% |       0 |       0 |             0 |       405
+      100 |     +0.0% |       0 |       0 |             0 |       395
+      110 |     +0.0% |       0 |       0 |             0 |       385
+      120 |     +0.0% |       0 |       0 |             0 |       375
+      130 |     +0.0% |       0 |       0 |             0 |       365
+      140 |     +0.0% |       0 |       0 |             0 |       355
+      150 |     +0.0% |       0 |       0 |             0 |       345
+      160 |     +0.0% |       0 |       0 |             0 |       335
+      170 |     +0.0% |       0 |       0 |             0 |       325
+      180 |     +0.0% |       0 |       0 |             0 |       315
+      190 |     +0.0% |       0 |       0 |             0 |       305
+      200 |     +0.0% |       0 |       0 |             0 |       295
+      210 |     +0.0% |       0 |       0 |             0 |       285
+      220 |     +0.0% |       0 |       0 |             0 |       275
+      230 |     +0.0% |       0 |       0 |             0 |       265
+      240 |     +0.0% |       0 |       0 |             0 |       255
+      250 |     +0.0% |       0 |       0 |             0 |       245
+      260 |     +0.0% |       0 |       0 |             0 |       235
+      270 |     +0.0% |       0 |       0 |             0 |       225
+      280 |     +0.0% |       0 |       0 |             0 |       215
+      290 |     +0.0% |       0 |       0 |             0 |       205
+      300 |     +0.0% |       0 |       0 |             0 |       195
+      310 |     +0.0% |       0 |       0 |             0 |       185
+      320 |     +0.0% |       0 |       0 |             0 |       175
+      330 |     +0.0% |       0 |       0 |             0 |       165
+      340 |     +0.0% |       0 |       0 |             0 |       155
+      350 |     +0.0% |       0 |       0 |             0 |       145
+      360 |     +0.0% |       0 |       0 |             0 |       135
+      370 |     +0.0% |       0 |       0 |             0 |       125
+      380 |     +0.0% |       0 |       0 |             0 |       115
+      390 |     +0.0% |       0 |       0 |             0 |       105
+      400 |     +0.0% |       0 |       0 |             0 |        95
+      410 |     +0.0% |       0 |       0 |             0 |        85
+      420 |     +0.0% |       0 |       0 |             0 |        75
+      430 |     +0.0% |       0 |       0 |             0 |        65
+      440 |     +0.0% |       0 |       0 |             0 |        55
+      450 |     +0.0% |       0 |       0 |             0 |        45
+      460 |     +0.0% |       0 |       0 |             0 |        35
+      470 |     +0.0% |       0 |       0 |             0 |        25
+      480 |     +0.0% |       0 |       0 |             0 |        15
+      490 |     +0.0% |       0 |       0 |             0 |         5
+    final |     +0.0% |       0 |       0 |             0 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0504] Runtime: 0.07s
+Floating nets: 
+Report metrics stage 3, resizer...
+
+==========================================================================
+resizer report_design_area
+--------------------------------------------------------------------------
+Design area 781 um^2 43% utilization.
+Instance count before 392, after 392
+Pin count before 1199, after 1199
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_A_t1p5/3_4_place_resized.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_A_t1p5/3_4_place_resized.odb
+Elapsed time: 0:04.06[h:]min:sec. CPU time: user 1.09 sys 0.86 (47%). Peak memory: 233068KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+3_4_place_resized      .odb          4        2     0.48      227 3790309d28
+3_4_place_resized      .sdc                                       622bb9b3b6

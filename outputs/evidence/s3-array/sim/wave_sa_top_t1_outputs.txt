@@ -1,0 +1,2 @@
+GTKWave screenshot of sa_top.fst, 125-445 ns
+outputs: C[i][j] appears on column j at t_L+2+2i+j; the chain carries one result every 2 cycles
