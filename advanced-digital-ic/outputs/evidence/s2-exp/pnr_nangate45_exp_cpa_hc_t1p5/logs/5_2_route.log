@@ -1,0 +1,453 @@
+OpenROAD 93e80ff 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_hc_t1p5/5_1_grt.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_hc_t1p5/5_1_grt.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+detailed_route -output_drc /home/userone/sa_proj/build/orfs/reports/nangate45/exp/cpa_hc_t1p5/5_route_drc.rpt -output_maze /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_hc_t1p5/maze.log -droute_end_iter 64 -verbose 1 -drc_report_iter_step 5
+[INFO DRT-0149] Reading tech and libs.
+
+Units:                2000
+Number of layers:     21
+Number of macros:     135
+Number of vias:       33
+Number of viarulegen: 19
+
+[INFO DRT-0150] Reading design.
+
+Design:                   exp_mac
+Die area:                 ( 0 0 ) ( 112540 112540 )
+Number of track patterns: 20
+Number of DEF vias:       0
+Number of components:     770
+Number of terminals:      54
+Number of snets:          2
+Number of nets:           862
+
+[INFO DRT-0167] List of default vias:
+  Layer via2
+    default via: via2_5
+  Layer via3
+    default via: via3_2
+  Layer via4
+    default via: via4_0
+  Layer via5
+    default via: via5_0
+  Layer via6
+    default via: via6_0
+  Layer via7
+    default via: via7_0
+  Layer via8
+    default via: via8_0
+  Layer via9
+    default via: via9_0
+[INFO DRT-0162] Library cell analysis.
+[INFO DRT-0163] Instance analysis.
+[INFO DRT-0164] Number of unique instances = 67.
+[INFO DRT-0168] Init region query.
+[INFO DRT-0024]   Complete active.
+[INFO DRT-0024]   Complete Fr_VIA.
+[INFO DRT-0024]   Complete metal1.
+[INFO DRT-0024]   Complete via1.
+[INFO DRT-0024]   Complete metal2.
+[INFO DRT-0024]   Complete via2.
+[INFO DRT-0024]   Complete metal3.
+[INFO DRT-0024]   Complete via3.
+[INFO DRT-0024]   Complete metal4.
+[INFO DRT-0024]   Complete via4.
+[INFO DRT-0024]   Complete metal5.
+[INFO DRT-0024]   Complete via5.
+[INFO DRT-0024]   Complete metal6.
+[INFO DRT-0024]   Complete via6.
+[INFO DRT-0024]   Complete metal7.
+[INFO DRT-0024]   Complete via7.
+[INFO DRT-0024]   Complete metal8.
+[INFO DRT-0024]   Complete via8.
+[INFO DRT-0024]   Complete metal9.
+[INFO DRT-0024]   Complete via9.
+[INFO DRT-0024]   Complete metal10.
+[INFO DRT-0033] active shape region query size = 0.
+[INFO DRT-0033] FR_VIA shape region query size = 0.
+[INFO DRT-0033] metal1 shape region query size = 13851.
+[INFO DRT-0033] via1 shape region query size = 234.
+[INFO DRT-0033] metal2 shape region query size = 156.
+[INFO DRT-0033] via2 shape region query size = 234.
+[INFO DRT-0033] metal3 shape region query size = 156.
+[INFO DRT-0033] via3 shape region query size = 234.
+[INFO DRT-0033] metal4 shape region query size = 96.
+[INFO DRT-0033] via4 shape region query size = 140.
+[INFO DRT-0033] metal5 shape region query size = 51.
+[INFO DRT-0033] via5 shape region query size = 140.
+[INFO DRT-0033] metal6 shape region query size = 59.
+[INFO DRT-0033] via6 shape region query size = 56.
+[INFO DRT-0033] metal7 shape region query size = 21.
+[INFO DRT-0033] via7 shape region query size = 0.
+[INFO DRT-0033] metal8 shape region query size = 0.
+[INFO DRT-0033] via8 shape region query size = 0.
+[INFO DRT-0033] metal9 shape region query size = 0.
+[INFO DRT-0033] via9 shape region query size = 0.
+[INFO DRT-0033] metal10 shape region query size = 0.
+[INFO DRT-0165] Start pin access.
+[INFO DRT-0078]   Complete 385 pins.
+[INFO DRT-0081]   Complete 67 unique inst patterns.
+[INFO DRT-0084]   Complete 400 groups.
+#scanned instances     = 770
+#unique  instances     = 67
+#stdCellGenAp          = 1920
+#stdCellValidPlanarAp  = 0
+#stdCellValidViaAp     = 1436
+#stdCellPinNoAp        = 0
+#stdCellPinCnt         = 2490
+#instTermValidViaApCnt = 0
+#macroGenAp            = 0
+#macroValidPlanarAp    = 0
+#macroValidViaAp       = 0
+#macroNoAp             = 0
+[INFO DRT-0166] Complete pin access.
+[INFO DRT-0267] cpu time = 00:00:10, elapsed time = 00:00:06, memory = 106.70 (MB), peak = 106.22 (MB)
+
+[INFO DRT-0157] Number of guides:     5528
+
+[INFO DRT-0169] Post process guides.
+[INFO DRT-0176] GCELLGRID X 0 DO 19 STEP 5700 ;
+[INFO DRT-0177] GCELLGRID Y 0 DO 19 STEP 5700 ;
+[INFO DRT-0028]   Complete active.
+[INFO DRT-0028]   Complete Fr_VIA.
+[INFO DRT-0028]   Complete metal1.
+[INFO DRT-0028]   Complete via1.
+[INFO DRT-0028]   Complete metal2.
+[INFO DRT-0028]   Complete via2.
+[INFO DRT-0028]   Complete metal3.
+[INFO DRT-0028]   Complete via3.
+[INFO DRT-0028]   Complete metal4.
+[INFO DRT-0028]   Complete via4.
+[INFO DRT-0028]   Complete metal5.
+[INFO DRT-0028]   Complete via5.
+[INFO DRT-0028]   Complete metal6.
+[INFO DRT-0028]   Complete via6.
+[INFO DRT-0028]   Complete metal7.
+[INFO DRT-0028]   Complete via7.
+[INFO DRT-0028]   Complete metal8.
+[INFO DRT-0028]   Complete via8.
+[INFO DRT-0028]   Complete metal9.
+[INFO DRT-0028]   Complete via9.
+[INFO DRT-0028]   Complete metal10.
+[INFO DRT-0178] Init guide query.
+[INFO DRT-0035]   Complete active (guide).
+[INFO DRT-0035]   Complete Fr_VIA (guide).
+[INFO DRT-0035]   Complete metal1 (guide).
+[INFO DRT-0035]   Complete via1 (guide).
+[INFO DRT-0035]   Complete metal2 (guide).
+[INFO DRT-0035]   Complete via2 (guide).
+[INFO DRT-0035]   Complete metal3 (guide).
+[INFO DRT-0035]   Complete via3 (guide).
+[INFO DRT-0035]   Complete metal4 (guide).
+[INFO DRT-0035]   Complete via4 (guide).
+[INFO DRT-0035]   Complete metal5 (guide).
+[INFO DRT-0035]   Complete via5 (guide).
+[INFO DRT-0035]   Complete metal6 (guide).
+[INFO DRT-0035]   Complete via6 (guide).
+[INFO DRT-0035]   Complete metal7 (guide).
+[INFO DRT-0035]   Complete via7 (guide).
+[INFO DRT-0035]   Complete metal8 (guide).
+[INFO DRT-0035]   Complete via8 (guide).
+[INFO DRT-0035]   Complete metal9 (guide).
+[INFO DRT-0035]   Complete via9 (guide).
+[INFO DRT-0035]   Complete metal10 (guide).
+[INFO DRT-0036] active guide region query size = 0.
+[INFO DRT-0036] FR_VIA guide region query size = 0.
+[INFO DRT-0036] metal1 guide region query size = 1899.
+[INFO DRT-0036] via1 guide region query size = 0.
+[INFO DRT-0036] metal2 guide region query size = 1517.
+[INFO DRT-0036] via2 guide region query size = 0.
+[INFO DRT-0036] metal3 guide region query size = 774.
+[INFO DRT-0036] via3 guide region query size = 0.
+[INFO DRT-0036] metal4 guide region query size = 107.
+[INFO DRT-0036] via4 guide region query size = 0.
+[INFO DRT-0036] metal5 guide region query size = 70.
+[INFO DRT-0036] via5 guide region query size = 0.
+[INFO DRT-0036] metal6 guide region query size = 40.
+[INFO DRT-0036] via6 guide region query size = 0.
+[INFO DRT-0036] metal7 guide region query size = 0.
+[INFO DRT-0036] via7 guide region query size = 0.
+[INFO DRT-0036] metal8 guide region query size = 0.
+[INFO DRT-0036] via8 guide region query size = 0.
+[INFO DRT-0036] metal9 guide region query size = 0.
+[INFO DRT-0036] via9 guide region query size = 0.
+[INFO DRT-0036] metal10 guide region query size = 0.
+[INFO DRT-0179] Init gr pin query.
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 108.95 (MB), peak = 108.47 (MB)
+[INFO DRT-0245] skipped writing guide updates to database.
+[INFO DRT-0181] Start track assignment.
+[INFO DRT-0184] Done with 1664 vertical wires in 1 frboxes and 2743 horizontal wires in 1 frboxes.
+[INFO DRT-0186] Done with 437 vertical wires in 1 frboxes and 443 horizontal wires in 1 frboxes.
+[INFO DRT-0182] Complete track assignment.
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 117.32 (MB), peak = 116.86 (MB)
+[INFO DRT-0187] Start routing data preparation.
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 117.38 (MB), peak = 116.86 (MB)
+[INFO DRT-0194] Start detail routing.
+[INFO DRT-0195] Start 0th optimization iteration.
+    Completing 10% with 0 violations.
+    elapsed time = 00:00:00, memory = 143.76 (MB).
+    Completing 20% with 0 violations.
+    elapsed time = 00:00:00, memory = 149.76 (MB).
+    Completing 30% with 0 violations.
+    elapsed time = 00:00:00, memory = 151.76 (MB).
+    Completing 40% with 0 violations.
+    elapsed time = 00:00:01, memory = 151.76 (MB).
+    Completing 50% with 13 violations.
+    elapsed time = 00:00:01, memory = 167.93 (MB).
+    Completing 60% with 13 violations.
+    elapsed time = 00:00:04, memory = 153.93 (MB).
+    Completing 70% with 29 violations.
+    elapsed time = 00:00:05, memory = 171.93 (MB).
+    Completing 80% with 29 violations.
+    elapsed time = 00:00:10, memory = 155.93 (MB).
+    Completing 100% with 71 violations.
+    elapsed time = 00:00:12, memory = 156.09 (MB).
+[INFO DRT-0199]   Number of violations = 118.
+Viol/Layer      metal2 metal3
+Metal Spacing        6      1
+Recheck             33     14
+Short               58      6
+[INFO DRT-0267] cpu time = 00:00:13, elapsed time = 00:00:12, memory = 164.68 (MB), peak = 560.18 (MB)
+Total wire length = 5961 um.
+Total wire length on LAYER metal1 = 0 um.
+Total wire length on LAYER metal2 = 2754 um.
+Total wire length on LAYER metal3 = 2785 um.
+Total wire length on LAYER metal4 = 230 um.
+Total wire length on LAYER metal5 = 73 um.
+Total wire length on LAYER metal6 = 116 um.
+Total wire length on LAYER metal7 = 0 um.
+Total wire length on LAYER metal8 = 0 um.
+Total wire length on LAYER metal9 = 0 um.
+Total wire length on LAYER metal10 = 0 um.
+Total number of vias = 4801.
+Up-via summary (total 4801):
+
+---------------
+ active       0
+ metal1    2459
+ metal2    2104
+ metal3     128
+ metal4      67
+ metal5      43
+ metal6       0
+ metal7       0
+ metal8       0
+ metal9       0
+---------------
+       4801
+
+
+[INFO DRT-0195] Start 1st optimization iteration.
+    Completing 10% with 118 violations.
+    elapsed time = 00:00:00, memory = 164.68 (MB).
+    Completing 20% with 118 violations.
+    elapsed time = 00:00:00, memory = 164.68 (MB).
+    Completing 30% with 118 violations.
+    elapsed time = 00:00:00, memory = 182.68 (MB).
+    Completing 40% with 118 violations.
+    elapsed time = 00:00:00, memory = 178.68 (MB).
+    Completing 50% with 103 violations.
+    elapsed time = 00:00:01, memory = 190.68 (MB).
+    Completing 60% with 103 violations.
+    elapsed time = 00:00:02, memory = 172.68 (MB).
+    Completing 70% with 79 violations.
+    elapsed time = 00:00:03, memory = 188.68 (MB).
+    Completing 80% with 79 violations.
+    elapsed time = 00:00:03, memory = 180.68 (MB).
+    Completing 100% with 33 violations.
+    elapsed time = 00:00:05, memory = 180.68 (MB).
+[INFO DRT-0199]   Number of violations = 33.
+Viol/Layer      metal2 metal3
+Metal Spacing       15      0
+Short               17      1
+[INFO DRT-0267] cpu time = 00:00:07, elapsed time = 00:00:05, memory = 182.68 (MB), peak = 562.19 (MB)
+Total wire length = 5893 um.
+Total wire length on LAYER metal1 = 0 um.
+Total wire length on LAYER metal2 = 2700 um.
+Total wire length on LAYER metal3 = 2773 um.
+Total wire length on LAYER metal4 = 237 um.
+Total wire length on LAYER metal5 = 73 um.
+Total wire length on LAYER metal6 = 109 um.
+Total wire length on LAYER metal7 = 0 um.
+Total wire length on LAYER metal8 = 0 um.
+Total wire length on LAYER metal9 = 0 um.
+Total wire length on LAYER metal10 = 0 um.
+Total number of vias = 4798.
+Up-via summary (total 4798):
+
+---------------
+ active       0
+ metal1    2460
+ metal2    2109
+ metal3     123
+ metal4      65
+ metal5      41
+ metal6       0
+ metal7       0
+ metal8       0
+ metal9       0
+---------------
+       4798
+
+
+[INFO DRT-0195] Start 2nd optimization iteration.
+    Completing 10% with 33 violations.
+    elapsed time = 00:00:00, memory = 182.68 (MB).
+    Completing 20% with 33 violations.
+    elapsed time = 00:00:01, memory = 182.68 (MB).
+    Completing 30% with 30 violations.
+    elapsed time = 00:00:01, memory = 182.68 (MB).
+    Completing 40% with 30 violations.
+    elapsed time = 00:00:01, memory = 182.68 (MB).
+    Completing 50% with 30 violations.
+    elapsed time = 00:00:06, memory = 182.68 (MB).
+    Completing 60% with 30 violations.
+    elapsed time = 00:00:06, memory = 182.68 (MB).
+    Completing 70% with 30 violations.
+    elapsed time = 00:00:07, memory = 182.68 (MB).
+    Completing 80% with 38 violations.
+    elapsed time = 00:00:07, memory = 182.68 (MB).
+    Completing 90% with 38 violations.
+    elapsed time = 00:00:07, memory = 182.68 (MB).
+    Completing 100% with 43 violations.
+    elapsed time = 00:00:11, memory = 176.68 (MB).
+[INFO DRT-0199]   Number of violations = 43.
+Viol/Layer      metal2 metal3
+Metal Spacing        5      1
+Short               34      3
+[INFO DRT-0267] cpu time = 00:00:10, elapsed time = 00:00:11, memory = 180.68 (MB), peak = 562.19 (MB)
+Total wire length = 5921 um.
+Total wire length on LAYER metal1 = 0 um.
+Total wire length on LAYER metal2 = 2698 um.
+Total wire length on LAYER metal3 = 2799 um.
+Total wire length on LAYER metal4 = 238 um.
+Total wire length on LAYER metal5 = 73 um.
+Total wire length on LAYER metal6 = 111 um.
+Total wire length on LAYER metal7 = 0 um.
+Total wire length on LAYER metal8 = 0 um.
+Total wire length on LAYER metal9 = 0 um.
+Total wire length on LAYER metal10 = 0 um.
+Total number of vias = 4808.
+Up-via summary (total 4808):
+
+---------------
+ active       0
+ metal1    2462
+ metal2    2110
+ metal3     130
+ metal4      65
+ metal5      41
+ metal6       0
+ metal7       0
+ metal8       0
+ metal9       0
+---------------
+       4808
+
+
+[INFO DRT-0195] Start 3rd guides tiles iteration.
+    Completing 10% with 43 violations.
+    elapsed time = 00:00:00, memory = 180.68 (MB).
+    Completing 20% with 43 violations.
+    elapsed time = 00:00:00, memory = 180.68 (MB).
+    Completing 30% with 43 violations.
+    elapsed time = 00:00:00, memory = 180.68 (MB).
+    Completing 40% with 26 violations.
+    elapsed time = 00:00:00, memory = 180.68 (MB).
+    Completing 50% with 26 violations.
+    elapsed time = 00:00:00, memory = 180.68 (MB).
+    Completing 60% with 26 violations.
+    elapsed time = 00:00:00, memory = 180.68 (MB).
+    Completing 70% with 4 violations.
+    elapsed time = 00:00:00, memory = 178.68 (MB).
+    Completing 80% with 4 violations.
+    elapsed time = 00:00:00, memory = 178.68 (MB).
+    Completing 90% with 4 violations.
+    elapsed time = 00:00:00, memory = 178.68 (MB).
+    Completing 100% with 0 violations.
+    elapsed time = 00:00:00, memory = 178.68 (MB).
+[INFO DRT-0199]   Number of violations = 0.
+[INFO DRT-0267] cpu time = 00:00:01, elapsed time = 00:00:01, memory = 564.75 (MB), peak = 564.19 (MB)
+Total wire length = 5920 um.
+Total wire length on LAYER metal1 = 0 um.
+Total wire length on LAYER metal2 = 2624 um.
+Total wire length on LAYER metal3 = 2808 um.
+Total wire length on LAYER metal4 = 303 um.
+Total wire length on LAYER metal5 = 73 um.
+Total wire length on LAYER metal6 = 111 um.
+Total wire length on LAYER metal7 = 0 um.
+Total wire length on LAYER metal8 = 0 um.
+Total wire length on LAYER metal9 = 0 um.
+Total wire length on LAYER metal10 = 0 um.
+Total number of vias = 4853.
+Up-via summary (total 4853):
+
+---------------
+ active       0
+ metal1    2463
+ metal2    2138
+ metal3     146
+ metal4      65
+ metal5      41
+ metal6       0
+ metal7       0
+ metal8       0
+ metal9       0
+---------------
+       4853
+
+
+[INFO DRT-0198] Complete detail routing.
+Total wire length = 5920 um.
+Total wire length on LAYER metal1 = 0 um.
+Total wire length on LAYER metal2 = 2624 um.
+Total wire length on LAYER metal3 = 2808 um.
+Total wire length on LAYER metal4 = 303 um.
+Total wire length on LAYER metal5 = 73 um.
+Total wire length on LAYER metal6 = 111 um.
+Total wire length on LAYER metal7 = 0 um.
+Total wire length on LAYER metal8 = 0 um.
+Total wire length on LAYER metal9 = 0 um.
+Total wire length on LAYER metal10 = 0 um.
+Total number of vias = 4853.
+Up-via summary (total 4853):
+
+---------------
+ active       0
+ metal1    2463
+ metal2    2138
+ metal3     146
+ metal4      65
+ metal5      41
+ metal6       0
+ metal7       0
+ metal8       0
+ metal9       0
+---------------
+       4853
+
+
+[INFO DRT-0267] cpu time = 00:00:33, elapsed time = 00:00:31, memory = 564.81 (MB), peak = 564.19 (MB)
+
+[INFO DRT-0180] Post processing.
+[INFO DRT-0501] Runtime: 38.98s
+Took 39 seconds: detailed_route -output_drc /home/userone/sa_proj/build/orfs/reports/nangate45/exp/cpa_hc_t1p5/5_route_drc.rpt -output_maze /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_hc_t1p5/maze.log -droute_end_iter 64 -verbose 1 -drc_report_iter_step 5
+[WARNING GRT-0246] No diode with LEF class CORE ANTENNACELL found.
+[INFO ANT-0002] Found 0 net violations.
+[INFO ANT-0001] Found 0 pin violations.
+[INFO ANT-0002] Found 0 net violations.
+[INFO ANT-0001] Found 0 pin violations.
+Design area 1209 um^2 42% utilization.
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_hc_t1p5/5_2_route.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_hc_t1p5/5_2_route.odb
+Elapsed time: 0:40.35[h:]min:sec. CPU time: user 43.28 sys 6.09 (122%). Peak memory: 581188KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+5_2_route              .odb         40       49     1.22      567 24d339b29f
+5_2_route              .sdc                                       e00691e946

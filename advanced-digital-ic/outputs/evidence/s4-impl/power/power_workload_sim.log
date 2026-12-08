@@ -1,0 +1,22 @@
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.12.4 interpreter at /opt/eda-open/python-env-20261204/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 12345
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /opt/eda-open/python-env-20261204/lib64/python3.12/site-packages/cocotb
+     0.00ns WARNING  py.warnings                        /opt/eda-open/python-env-20261204/lib64/python3.12/site-packages/cocotb/_init.py:102: DeprecationWarning: COCOTB_TESTCASE is deprecated in favor of COCOTB_TEST_FILTER
+                                                          _setup_regression_manager()
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_sa_top.p1_power_workload (1/1)
+                                                            Power workload: 40 random full-range signed 8x16x8 tiles back to back (K >= 2N-1,
+   838.80ns INFO     cocotb.sa_top                      power workload: 40 tiles x K=16 = 640 busy cycles; streaming 3.0..772.2 ns, end 838.8 ns (clock 1.20 ns)
+   838.80ns INFO     cocotb.sa_top                      p1_power_workload: tiles=40 results=2560/2560 value_errors=0 timing_errors=0 stall_cycles=0
+   838.80ns INFO     cocotb.regression                  test_sa_top.p1_power_workload passed
+   838.80ns INFO     cocotb.regression                  ***************************************************************************************
+                                                        ** TEST                           STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***************************************************************************************
+                                                        ** test_sa_top.p1_power_workload   PASS         838.80          89.45          9.38  **
+                                                        ***************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                 838.80          89.45          9.38  **
+                                                        ***************************************************************************************
+FST info: dumpfile /home/userone/sa_proj/build/sim/sa_top_gl/sa_top.fst opened for output.
+[run.py] bench=sa_top_gl sim=icarus tests=7 failed=0

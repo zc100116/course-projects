@@ -1,0 +1,83 @@
+[2026-12-07 17:01:29.737] [miter_logger] [info] MiterStrategy::run starting
+[2026-12-07 17:01:29.737] [miter_logger] [info] Collecting POs for design 0: exp_mulr
+
+[2026-12-07 17:01:29.744] [miter_logger] [info] Collected 92 PIs for design 0
+
+[2026-12-07 17:01:29.744] [miter_logger] [info] Collected 90 POs for design 0
+
+[2026-12-07 17:01:29.744] [miter_logger] [info] design 0 PI summary by model/term (92 total terminals, 8 unique rows):
+| Model     | Term     | Count |
+|-----------|----------|-------|
+| DFF_X1    | Q        |    36 |
+| DFF_X1    | QN       |    36 |
+| exp_mulr  | a        |     8 |
+| exp_mulr  | b        |     8 |
+| LOGIC0_X1 | Z        |     1 |
+| exp_mulr  | a_signed |     1 |
+| exp_mulr  | b_signed |     1 |
+| exp_mulr  | clk      |     1 |
+
+[2026-12-07 17:01:29.744] [miter_logger] [info] design 0 PO summary by model/term (90 total terminals, 3 unique rows):
+| Model    | Term  | Count |
+|----------|-------|-------|
+| DFF_X1   | CK    |    36 |
+| DFF_X1   | D     |    36 |
+| exp_mulr | p_out |    18 |
+
+[2026-12-07 17:01:29.744] [miter_logger] [info] Collecting POs for design 1: exp_mulr
+
+[2026-12-07 17:01:29.748] [miter_logger] [info] size of common inputs: 91
+[2026-12-07 17:01:29.748] [miter_logger] [info] size of diff0 inputs: 0
+[2026-12-07 17:01:29.748] [miter_logger] [info] size of diff1 inputs: 0
+[2026-12-07 17:01:29.748] [miter_logger] [info] Collected 98 PIs for design 1
+
+[2026-12-07 17:01:29.748] [miter_logger] [info] Collected 90 POs for design 1
+
+[2026-12-07 17:01:29.748] [miter_logger] [info] design 1 PI summary by model/term (98 total terminals, 10 unique rows):
+| Model     | Term     | Count |
+|-----------|----------|-------|
+| DFF_X1    | Q        |    35 |
+| DFF_X1    | QN       |    35 |
+| exp_mulr  | a        |     8 |
+| exp_mulr  | b        |     8 |
+| LOGIC0_X1 | Z        |     7 |
+| DFF_X2    | Q        |     1 |
+| DFF_X2    | QN       |     1 |
+| exp_mulr  | a_signed |     1 |
+| exp_mulr  | b_signed |     1 |
+| exp_mulr  | clk      |     1 |
+
+[2026-12-07 17:01:29.748] [miter_logger] [info] design 1 PO summary by model/term (90 total terminals, 5 unique rows):
+| Model    | Term  | Count |
+|----------|-------|-------|
+| DFF_X1   | CK    |    35 |
+| DFF_X1   | D     |    35 |
+| exp_mulr | p_out |    18 |
+| DFF_X2   | CK    |     1 |
+| DFF_X2   | D     |     1 |
+
+[2026-12-07 17:01:29.748] [miter_logger] [info] normalizeInputs: starting
+[2026-12-07 17:01:29.748] [miter_logger] [info] diff0 input: 699.79.0.
+[2026-12-07 17:01:29.748] [miter_logger] [info] diff1 input: 901.79.0.
+[2026-12-07 17:01:29.748] [miter_logger] [info] diff1 input: 905.79.0.
+[2026-12-07 17:01:29.748] [miter_logger] [info] diff1 input: 902.79.0.
+[2026-12-07 17:01:29.748] [miter_logger] [info] diff1 input: 904.79.0.
+[2026-12-07 17:01:29.748] [miter_logger] [info] diff1 input: 907.79.0.
+[2026-12-07 17:01:29.748] [miter_logger] [info] diff1 input: 903.79.0.
+[2026-12-07 17:01:29.748] [miter_logger] [info] diff1 input: 906.79.0.
+[2026-12-07 17:01:29.748] [miter_logger] [info] size of common inputs: 91
+[2026-12-07 17:01:29.748] [miter_logger] [info] size of diff0 inputs: 1
+[2026-12-07 17:01:29.748] [miter_logger] [info] size of diff1 inputs: 7
+[2026-12-07 17:01:29.748] [miter_logger] [info] normalizeOutputs: starting
+[2026-12-07 17:01:29.748] [miter_logger] [info] size of common outputs: 90
+[2026-12-07 17:01:29.748] [miter_logger] [info] size of diff0 outputs: 0
+[2026-12-07 17:01:29.748] [miter_logger] [info] size of diff1 outputs: 0
+[2026-12-07 17:01:29.748] [miter_logger] [info] size of PIs in circuit 0: 92
+[2026-12-07 17:01:29.748] [miter_logger] [info] size of PIs in circuit 1: 98
+[2026-12-07 17:01:29.748] [miter_logger] [info] size of POs in circuit 0: 90
+[2026-12-07 17:01:29.748] [miter_logger] [info] size of POs in circuit 1: 90
+[2026-12-07 17:01:29.763] [miter_logger] [info] Building miter expression
+[2026-12-07 17:01:29.763] [miter_logger] [info] Finished building miter expression
+[2026-12-07 17:01:29.767] [miter_logger] [info] Starting solver
+[2026-12-07 17:01:30.288] [miter_logger] [info] SAT solver finished: UNSAT
+[2026-12-07 17:01:30.288] [miter_logger] [info] Circuits are IDENTICAL

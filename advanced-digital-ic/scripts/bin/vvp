@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Run oss-cad-suite's vvp with the *system* dynamic loader.
+# The stock wrapper forces oss-cad-suite's bundled libs (libcrypto, Python 3.11),
+# which breaks cocotb's embedded Python 3.12 from /opt/eda-open/python-env.
+# So we expose only the few suite libs that vvp and its VPI modules need
+# (libvvp, libbz2, and the newer libstdc++/libgcc_s, which are backward compatible)
+# and take everything else, including libcrypto, from the system.
+OSS=/opt/oss-cad-suite-20260727
+LIBDIR="${TMPDIR:-/tmp}/sa_vvp_lib.$(id -u)"
+mkdir -p "$LIBDIR"
+for l in libvvp.so.1 libbz2.so.1.0 libstdc++.so.6 libgcc_s.so.1; do
+  ln -sf "$OSS/lib/$l" "$LIBDIR/$l"
+done
+export LD_LIBRARY_PATH="$LIBDIR"
+exec "$OSS/libexec/vvp" "$@"

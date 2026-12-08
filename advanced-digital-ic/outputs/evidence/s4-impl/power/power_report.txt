@@ -1,0 +1,26 @@
+=== post-route power, nangate45 typical, clock 1.200000 ns
+=== (1) default activity
+[WARNING STA-2402] power activity propagation through registers did not converge after 50 passes.
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential           3.2485e-02 3.7158e-03 4.8166e-04 3.6683e-02  34.9%
+Combinational        2.2946e-02 2.1001e-02 1.2580e-03 4.5204e-02  43.0%
+Clock                1.0887e-02 1.2184e-02 4.6271e-05 2.3117e-02  22.0%
+Macro                0.0000e+00 0.0000e+00 0.0000e+00 0.0000e+00   0.0%
+Pad                  0.0000e+00 0.0000e+00 0.0000e+00 0.0000e+00   0.0%
+----------------------------------------------------------------
+Total                6.6318e-02 3.6901e-02 1.7860e-03 1.0500e-01 100.0%
+                          63.2%      35.1%       1.7%
+=== (2) VCD activity: gate-level simulation of the routed netlist, window 3000 .. 772200 ps (VCD time unit)
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential           3.8037e-02 8.1312e-03 4.9164e-04 4.6660e-02  34.8%
+Combinational        3.1352e-02 3.1496e-02 1.2749e-03 6.4123e-02  47.9%
+Clock                1.0887e-02 1.2184e-02 4.6271e-05 2.3117e-02  17.3%
+Macro                0.0000e+00 0.0000e+00 0.0000e+00 0.0000e+00   0.0%
+Pad                  0.0000e+00 0.0000e+00 0.0000e+00 0.0000e+00   0.0%
+----------------------------------------------------------------
+Total                8.0277e-02 5.1812e-02 1.8129e-03 1.3390e-01 100.0%
+                          60.0%      38.7%       1.4%

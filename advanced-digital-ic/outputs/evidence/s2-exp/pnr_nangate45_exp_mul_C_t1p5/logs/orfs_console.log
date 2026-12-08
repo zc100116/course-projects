@@ -1,0 +1,1956 @@
+/opt/eda-open/current/flow/scripts/synth.sh /opt/eda-open/current/flow/scripts/synth_canonicalize.tcl /home/userone/sa_proj/build/orfs/logs/nangate45/exp/mul_C_t1p5/1_1_yosys_canonicalize.log
+Using ABC speed script.
+1. Executing Liberty frontend: /opt/eda-open/current/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
+2. Executing Liberty frontend: /opt/eda-open/current/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
+3. Executing Verilog-2005 frontend: /home/userone/sa_proj/rtl/exp/exp_mac.v
+4. Executing Verilog-2005 frontend: /home/userone/sa_proj/rtl/exp/exp_variants.v
+5. Executing Verilog-2005 frontend: /home/userone/sa_proj/rtl/exp/gen/exp_cpa18.v
+6. Executing Verilog-2005 frontend: /home/userone/sa_proj/rtl/exp/gen/exp_tree_csa.v
+7. Executing Verilog-2005 frontend: /home/userone/sa_proj/rtl/exp/gen/exp_tree_mul.v
+8. Executing Verilog-2005 frontend: /home/userone/sa_proj/rtl/pe/gen/sa_cpa32.v
+9. Executing Verilog-2005 frontend: /home/userone/sa_proj/rtl/pe/gen/sa_tree_mac.v
+10. Executing Verilog-2005 frontend: /home/userone/sa_proj/rtl/pe/sa_booth9.v
+11. Executing Verilog-2005 frontend: /home/userone/sa_proj/rtl/pe/sa_cells.v
+12. Executing Verilog-2005 frontend: /home/userone/sa_proj/rtl/pe/sa_mac.v
+13. Executing Verilog-2005 frontend: /home/userone/sa_proj/rtl/pe/sa_pe.v
+14. Executing Verilog-2005 frontend: /opt/eda-open/current/flow/platforms/nangate45/cells_clkgate.v
+15. Executing AST frontend in derive mode using pre-parsed AST for module `\exp_mulr'.
+16. Executing AST frontend in derive mode using pre-parsed AST for module `\exp_mulr'.
+17. Executing HIERARCHY pass (managing design hierarchy).
+18. Executing AST frontend in derive mode using pre-parsed AST for module `\exp_mulr'.
+18.1. Analyzing design hierarchy..
+18.2. Executing AST frontend in derive mode using pre-parsed AST for module `\exp_mul'.
+18.3. Analyzing design hierarchy..
+18.4. Executing AST frontend in derive mode using pre-parsed AST for module `\exp_cpa18'.
+18.5. Executing AST frontend in derive mode using pre-parsed AST for module `\exp_tree_mul'.
+18.6. Executing AST frontend in derive mode using pre-parsed AST for module `\sa_booth9'.
+18.7. Analyzing design hierarchy..
+18.8. Executing AST frontend in derive mode using pre-parsed AST for module `\sa_ha'.
+18.9. Executing AST frontend in derive mode using pre-parsed AST for module `\sa_fa'.
+18.10. Analyzing design hierarchy..
+18.11. Analyzing design hierarchy..
+19. Executing OPT_CLEAN pass (remove unused cells and wires).
+Warning: Ignoring module sa_booth9 because it contains processes (run 'proc' command first).
+Warning: Ignoring module exp_mulr because it contains processes (run 'proc' command first).
+20. Executing RTLIL backend.
+Warnings: 2 unique messages, 2 total
+End of script. Logfile hash: 58ca8f9931, time: 0.52s, user: 0.16s, system: 0.05s, MEM: 43.62 MB peak
+Yosys 0.68+ (git sha1 a5af9d690, Release, GNU /usr/bin/c++ 11.5.0) [github.com/The-OpenROAD-Project/yosys at HEAD]
+Time spent: 55% 4x read_liberty (0 sec), 25% 24x read_verilog (0 sec), ...
+Elapsed time: 0:00.56[h:]min:sec. CPU time: user 0.42 sys 0.08 (89%). Peak memory: 46976KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+1_1_yosys_canonicalize .rtlil        0        0     0.89       45 6f2f811c3b
+/opt/eda-open/current/flow/scripts/synth.sh /opt/eda-open/current/flow/scripts/synth.tcl /home/userone/sa_proj/build/orfs/logs/nangate45/exp/mul_C_t1p5/1_2_yosys.log
+Using ABC speed script.
+1. Executing RTLIL frontend.
+2. Executing HIERARCHY pass (managing design hierarchy).
+2.1. Analyzing design hierarchy..
+2.2. Analyzing design hierarchy..
+3. Executing SYNTH pass.
+3.1. Executing HIERARCHY pass (managing design hierarchy).
+3.1.1. Analyzing design hierarchy..
+3.1.2. Analyzing design hierarchy..
+3.2. Executing PROC pass (convert processes to netlists).
+3.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+3.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+3.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+3.2.4. Executing PROC_INIT pass (extract init attributes).
+3.2.5. Executing PROC_ARST pass (detect async resets in processes).
+3.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+3.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+3.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+3.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+3.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+3.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+3.2.12. Executing OPT_EXPR pass (perform const folding).
+3.3. Executing CHECK pass (checking for obvious problems).
+3.4. Executing FLATTEN pass (flatten design).
+3.5. Executing OPT_EXPR pass (perform const folding).
+3.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+3.7. Executing CHECK pass (checking for obvious problems).
+3.8. Executing OPT pass (performing simple optimizations).
+3.8.1. Executing OPT_EXPR pass (perform const folding).
+3.8.2. Executing OPT_MERGE pass (detect identical cells).
+3.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+3.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+3.8.5. Executing OPT_MERGE pass (detect identical cells).
+3.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+3.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+3.8.8. Executing OPT_EXPR pass (perform const folding).
+3.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+3.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+3.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+3.8.12. Executing OPT_MERGE pass (detect identical cells).
+3.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+3.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+3.8.15. Executing OPT_EXPR pass (perform const folding).
+3.8.16. Finished fast OPT passes. (There is nothing left to do.)
+3.9. Executing FSM pass (extract and optimize FSM).
+3.9.1. Executing FSM_DETECT pass (finding FSMs in design).
+3.9.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+3.9.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+3.9.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+3.9.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+3.9.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+3.9.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+3.9.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+3.10. Executing OPT pass (performing simple optimizations).
+3.10.1. Executing OPT_EXPR pass (perform const folding).
+3.10.2. Executing OPT_MERGE pass (detect identical cells).
+3.10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+3.10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+3.10.5. Executing OPT_MERGE pass (detect identical cells).
+3.10.6. Executing OPT_DFF pass (perform DFF optimizations).
+3.10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+3.10.8. Executing OPT_EXPR pass (perform const folding).
+3.10.9. Finished fast OPT passes. (There is nothing left to do.)
+3.11. Executing WREDUCE pass (reducing word size of cells).
+3.12. Executing PEEPOPT pass (run peephole optimizers).
+3.13. Executing OPT_CLEAN pass (remove unused cells and wires).
+3.14. Executing ALUMACC pass (create $alu and $macc cells).
+3.15. Executing SHARE pass (SAT-based resource sharing).
+3.16. Executing OPT pass (performing simple optimizations).
+3.16.1. Executing OPT_EXPR pass (perform const folding).
+3.16.2. Executing OPT_MERGE pass (detect identical cells).
+3.16.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+3.16.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+3.16.5. Executing OPT_MERGE pass (detect identical cells).
+3.16.6. Executing OPT_DFF pass (perform DFF optimizations).
+3.16.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+3.16.8. Executing OPT_EXPR pass (perform const folding).
+3.16.9. Finished fast OPT passes. (There is nothing left to do.)
+3.17. Executing MEMORY pass.
+3.17.1. Executing OPT_MEM pass (optimize memories).
+3.17.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+3.17.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+3.17.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+3.17.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+3.17.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+3.17.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+3.17.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+3.17.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+3.17.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+3.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+4. Executing MEMORY_COLLECT pass (generating $mem cells).
+5. Executing JSON backend.
+6. Executing SYNTH pass.
+6.1. Executing OPT pass (performing simple optimizations).
+6.1.1. Executing OPT_EXPR pass (perform const folding).
+6.1.2. Executing OPT_MERGE pass (detect identical cells).
+6.1.3. Executing OPT_DFF pass (perform DFF optimizations).
+6.1.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+6.1.5. Finished fast OPT passes.
+6.2. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+6.3. Executing OPT pass (performing simple optimizations).
+6.3.1. Executing OPT_EXPR pass (perform const folding).
+6.3.2. Executing OPT_MERGE pass (detect identical cells).
+6.3.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+6.3.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+6.3.5. Executing OPT_MERGE pass (detect identical cells).
+6.3.6. Executing OPT_SHARE pass.
+6.3.7. Executing OPT_DFF pass (perform DFF optimizations).
+6.3.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+6.3.9. Executing OPT_EXPR pass (perform const folding).
+6.3.10. Finished fast OPT passes. (There is nothing left to do.)
+6.4. Executing TECHMAP pass (map to technology primitives).
+6.4.1. Executing Verilog-2005 frontend: /opt/eda-open/toolchain-20261204/yosys/bin/../share/yosys/techmap.v
+6.4.2. Executing Verilog-2005 frontend: /opt/eda-open/current/flow/platforms/common/lcu_kogge_stone.v
+6.4.3. Continuing TECHMAP pass.
+6.5. Executing OPT pass (performing simple optimizations).
+6.5.1. Executing OPT_EXPR pass (perform const folding).
+6.5.2. Executing OPT_MERGE pass (detect identical cells).
+6.5.3. Executing OPT_DFF pass (perform DFF optimizations).
+6.5.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+6.5.5. Finished fast OPT passes.
+6.6. Executing HIERARCHY pass (managing design hierarchy).
+6.6.1. Analyzing design hierarchy..
+6.6.2. Analyzing design hierarchy..
+6.7. Printing statistics.
+6.8. Executing CHECK pass (checking for obvious problems).
+7. Executing OPT pass (performing simple optimizations).
+7.1. Executing OPT_EXPR pass (perform const folding).
+7.2. Executing OPT_MERGE pass (detect identical cells).
+7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+7.5. Executing OPT_MERGE pass (detect identical cells).
+7.6. Executing OPT_DFF pass (perform DFF optimizations).
+7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+7.8. Executing OPT_EXPR pass (perform const folding).
+7.9. Rerunning OPT passes. (Maybe there is more to do..)
+7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+7.12. Executing OPT_MERGE pass (detect identical cells).
+7.13. Executing OPT_DFF pass (perform DFF optimizations).
+7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+7.15. Executing OPT_EXPR pass (perform const folding).
+7.16. Finished fast OPT passes. (There is nothing left to do.)
+8. Executing EXTRACT_FA pass (find and extract full/half adders).
+9. Executing TECHMAP pass (map to technology primitives).
+9.1. Executing Verilog-2005 frontend: /opt/eda-open/current/flow/platforms/nangate45/cells_adders.v
+9.2. Continuing TECHMAP pass.
+10. Executing TECHMAP pass (map to technology primitives).
+10.1. Executing Verilog-2005 frontend: /opt/eda-open/toolchain-20261204/yosys/bin/../share/yosys/techmap.v
+10.2. Continuing TECHMAP pass.
+11. Executing OPT pass (performing simple optimizations).
+11.1. Executing OPT_EXPR pass (perform const folding).
+11.2. Executing OPT_MERGE pass (detect identical cells).
+11.3. Executing OPT_DFF pass (perform DFF optimizations).
+11.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+11.5. Finished fast OPT passes.
+12. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+13. Executing TECHMAP pass (map to technology primitives).
+13.1. Executing Verilog-2005 frontend: /opt/eda-open/current/flow/platforms/nangate45/cells_latch.v
+13.2. Continuing TECHMAP pass.
+14. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+14.1. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+15. Executing OPT pass (performing simple optimizations).
+15.1. Executing OPT_EXPR pass (perform const folding).
+15.2. Executing OPT_MERGE pass (detect identical cells).
+15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+15.5. Executing OPT_MERGE pass (detect identical cells).
+15.6. Executing OPT_DFF pass (perform DFF optimizations).
+15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+15.8. Executing OPT_EXPR pass (perform const folding).
+15.9. Rerunning OPT passes. (Maybe there is more to do..)
+15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+15.12. Executing OPT_MERGE pass (detect identical cells).
+15.13. Executing OPT_DFF pass (perform DFF optimizations).
+15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+15.15. Executing OPT_EXPR pass (perform const folding).
+15.16. Finished fast OPT passes. (There is nothing left to do.)
+16. Executing SETUNDEF pass (replace undef values with defined constants).
+abc -script /opt/eda-open/current/flow/scripts/abc_speed.script -liberty /opt/eda-open/current/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib -dont_use TAPCELL_X1 -dont_use FILLCELL_X1 -dont_use AOI211_X1 -dont_use OAI211_X1 -constr /home/userone/sa_proj/build/orfs/objects/nangate45/exp/mul_C_t1p5/abc.constr
+17. Executing ABC pass (technology mapping using ABC).
+17.1. Extracting gate netlist of module `\exp_mulr' to `<abc-temp-dir>/input.blif'..
+17.1.1. Executed ABC.
+17.1.2. Re-integrating ABC results.
+18. Executing SPLITNETS pass (splitting up multi-bit signals).
+19. Executing OPT_CLEAN pass (remove unused cells and wires).
+20. Executing HILOMAP pass (mapping to constant drivers).
+21. Executing INSBUF pass (insert buffer cells for connected wires).
+22. Executing CHECK pass (checking for obvious problems).
+23. Printing statistics.
+24. Executing CHECK pass (checking for obvious problems).
+25. Executing Verilog backend.
+25.1. Executing BMUXMAP pass.
+25.2. Executing DEMUXMAP pass.
+End of script. Logfile hash: 4ff54c7223, time: 1.64s, user: 0.42s, system: 0.32s, MEM: 47.25 MB peak
+Yosys 0.68+ (git sha1 a5af9d690, Release, GNU /usr/bin/c++ 11.5.0) [github.com/The-OpenROAD-Project/yosys at HEAD]
+Time spent: 38% 1x abc (0 sec), 17% 19x opt_clean (0 sec), ...
+Elapsed time: 0:01.65[h:]min:sec. CPU time: user 0.95 sys 0.37 (80%). Peak memory: 49920KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+1_2_yosys              .v            1        1     0.80       48 a8db130736
+cp /home/userone/sa_proj/flow/nangate45/exp/constraint.sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/1_2_yosys.sdc
+touch -r /home/userone/sa_proj/flow/nangate45/exp/constraint.sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/1_2_yosys.sdc
+/opt/eda-open/python-env-20261204/bin/python3 /opt/eda-open/current/flow/scripts/run_command.py --log /home/userone/sa_proj/build/orfs/logs/nangate45/exp/mul_C_t1p5/write_binary_libs.tmp.log --tee -- /usr/local/bin/openroad -exit -no_init -threads 2  /opt/eda-open/current/flow/scripts/write_binary_libs.tcl
+OpenROAD 93e80ff 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+Binary liberty files: 0 written, 1 already cached
+Elapsed time: 0:00.15[h:]min:sec. CPU time: user 0.10 sys 0.05 (95%). Peak memory: 85736KB.
+mv /home/userone/sa_proj/build/orfs/logs/nangate45/exp/mul_C_t1p5/write_binary_libs.tmp.log /home/userone/sa_proj/build/orfs/logs/nangate45/exp/mul_C_t1p5/write_binary_libs.log
+OpenROAD 93e80ff 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+mkdir -p /home/userone/sa_proj/build/orfs/objects/nangate45/exp/mul_C_t1p5
+/opt/eda-open/current/flow/scripts/flow.sh 1_synth synth_odb
+Running synth_odb.tcl, stage 1_synth
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+[INFO ODB-0227] LEF file: /opt/eda-open/current/flow/platforms/nangate45/lef/NangateOpenCellLibrary.tech.lef, created 22 layers, 27 vias
+[INFO ODB-0227] LEF file: /opt/eda-open/current/flow/platforms/nangate45/lef/NangateOpenCellLibrary.macro.mod.lef, created 135 library cells
+link_design exp_mulr
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/1_2_yosys.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+eliminate_dead_logic
+Removed 0 unused instances and 0 unused nets.
+Design area 715 um^2 100% utilization.
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/1_synth.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/1_synth.odb
+Elapsed time: 0:00.70[h:]min:sec. CPU time: user 0.39 sys 0.53 (131%). Peak memory: 105836KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+1_synth                .odb          0        1     1.31      103 b8230447f8
+1_synth                .sdc                                       622bb9b3b6
+/opt/eda-open/current/flow/scripts/flow.sh 2_1_floorplan floorplan
+Running floorplan.tcl, stage 2_1_floorplan
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/1_synth.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/1_synth.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+source /opt/eda-open/current/flow/platforms/nangate45/global_connect.tcl
+global_connect
+
+==========================================================================
+Floorplan check_setup
+--------------------------------------------------------------------------
+number instances in verilog is 404
+initialize_floorplan -utilization 40 -aspect_ratio 1.0 -core_space 1.0 -site FreePDK45_38x28_10R_NP_162NW_34O
+[INFO IFP-0107] Defining die area using utilization: 40.00% and aspect ratio: 1.
+[WARNING IFP-0028] Core area lower left (1.000, 1.000) snapped to (1.140, 1.400).
+[INFO IFP-0001] Added 29 rows of 221 site FreePDK45_38x28_10R_NP_162NW_34O.
+[INFO IFP-0100] Die BBox:  (  0.000  0.000 ) ( 44.280 44.280 ) um
+[INFO IFP-0101] Core BBox: (  1.140  1.400 ) ( 43.130 42.000 ) um
+[INFO IFP-0102] Core area:                         1704.794 um^2
+[INFO IFP-0103] Total instances area:               715.008 um^2
+[INFO IFP-0104] Effective utilization:                0.419
+[INFO IFP-0105] Number of instances:                    404
+source /opt/eda-open/current/flow/platforms/nangate45/make_tracks.tcl
+source /opt/eda-open/current/flow/platforms/nangate45/fastroute.tcl
+set_dont_use "TAPCELL_X1 FILLCELL_X1 AOI211_X1 OAI211_X1"
+repair_tie_fanout -separation 0 NangateOpenCellLibrary/LOGIC0_X1/Z
+repair_tie_fanout -separation 0 NangateOpenCellLibrary/LOGIC1_X1/Z
+repair_timing -setup_margin 0 -hold_margin 0 -repair_tns 100 -setup -skip_last_gasp -sequence unbuffer,sizeup,swap,vt_swap -verbose
+[WARNING EST-0027] no estimated parasitics. Using wire load models.
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove 
+[INFO RSZ-0098] No setup violations found
+[INFO RSZ-0505] Runtime: 0.74s
+Default units for flow
+ time 1ns
+ capacitance 1fF
+ resistance 1kohm
+ voltage 1v
+ current 1mA
+ power 1nW
+ distance 1um
+   Layer   | Unit Resistance | Unit Capacitance 
+           |       (kohm/um) |          (fF/um)
+------------------------------------------------
+    metal1 |        5.43e-03 |         7.42e-02
+    metal2 |        3.57e-03 |         8.34e-02
+    metal3 |        3.57e-03 |         1.04e-01
+    metal4 |        1.50e-03 |         1.19e-01
+    metal5 |        1.50e-03 |         1.09e-01
+    metal6 |        1.50e-03 |         1.14e-01
+    metal7 |        1.88e-04 |         1.17e-01
+    metal8 |        1.88e-04 |         9.45e-02
+    metal9 |        3.75e-05 |         1.06e-01
+   metal10 |        3.75e-05 |         7.37e-01
+------------------------------------------------
+
+   Layer   | Via Resistance 
+           |         (kohm) 
+----------------------------
+      via1 |       5.00e-03 
+      via2 |       5.00e-03 
+      via3 |       5.00e-03 
+      via4 |       3.00e-03 
+      via5 |       3.00e-03 
+      via6 |       3.00e-03 
+      via7 |       1.00e-03 
+      via8 |       1.00e-03 
+      via9 |       5.00e-04 
+----------------------------
+Report metrics stage 2, floorplan final...
+
+==========================================================================
+floorplan final report_design_area
+--------------------------------------------------------------------------
+Design area 715 um^2 42% utilization.
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/2_1_floorplan.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/2_1_floorplan.odb
+Elapsed time: 0:02.32[h:]min:sec. CPU time: user 0.34 sys 2.85 (137%). Peak memory: 141512KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+2_1_floorplan          .odb          2        3     1.38      138 ebdb858d84
+2_1_floorplan          .sdc                                       622bb9b3b6
+/opt/eda-open/current/flow/scripts/flow.sh 2_2_floorplan_macro macro_place
+Running macro_place.tcl, stage 2_2_floorplan_macro
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/2_1_floorplan.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/2_1_floorplan.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+No macros found: Skipping macro_placement
+Design area 715 um^2 42% utilization.
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/2_2_floorplan_macro.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/2_2_floorplan_macro.odb
+Elapsed time: 0:01.61[h:]min:sec. CPU time: user 0.40 sys 9.44 (610%). Peak memory: 104644KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+2_2_floorplan_macro    .odb          1       10     6.11      102 ebdb858d84
+2_2_floorplan_macro    .sdc                                       622bb9b3b6
+/opt/eda-open/current/flow/scripts/flow.sh 2_3_floorplan_tapcell tapcell
+Running tapcell.tcl, stage 2_3_floorplan_tapcell
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/2_2_floorplan_macro.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/2_2_floorplan_macro.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+[INFO TAP-0004] Inserted 58 endcaps.
+[INFO TAP-0005] Inserted 0 tapcells.
+Design area 730 um^2 43% utilization.
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/2_3_floorplan_tapcell.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/2_3_floorplan_tapcell.odb
+Elapsed time: 0:00.83[h:]min:sec. CPU time: user 0.75 sys 0.44 (143%). Peak memory: 105300KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+2_3_floorplan_tapcell  .odb          0        1     1.43      102 01467a8766
+2_3_floorplan_tapcell  .sdc                                       622bb9b3b6
+/opt/eda-open/current/flow/scripts/flow.sh 2_4_floorplan_pdn pdn
+Running pdn.tcl, stage 2_4_floorplan_pdn
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/2_3_floorplan_tapcell.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/2_3_floorplan_tapcell.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+[INFO PDN-0001] Inserting grid: grid
+[INFO PDN-0500] Runtime: 0.00s
+check_placement -fixed -verbose
+Design area 730 um^2 43% utilization.
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/2_4_floorplan_pdn.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/2_4_floorplan_pdn.odb
+Elapsed time: 0:00.44[h:]min:sec. CPU time: user 0.28 sys 0.04 (72%). Peak memory: 106988KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+2_4_floorplan_pdn      .odb          0        0     0.73      104 17fc03722e
+2_4_floorplan_pdn      .sdc                                       622bb9b3b6
+cp /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/2_4_floorplan_pdn.sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/2_floorplan.sdc
+cp /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/2_4_floorplan_pdn.odb /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/2_floorplan.odb
+/opt/eda-open/current/flow/scripts/flow.sh 3_1_place_gp_skip_io global_place_skip_io
+Running global_place_skip_io.tcl, stage 3_1_place_gp_skip_io
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/2_floorplan.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/2_floorplan.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+[INFO GPL-0022] Initialize gpl and calculate uniform density.
+Placement density is 0.5699999904632569, computed from PLACE_DENSITY_LB_ADDON  0.20 and lower bound 0.44999998807907104
+global_placement -skip_io -density 0.5699999904632569 -pad_left 0 -pad_right 0
+[INFO GPL-0001] ---- Initialize GPL Main Data Structures
+[INFO GPL-0002] DBU: 2000
+[INFO GPL-0003] SiteSize: (  0.190  1.400 ) um
+[INFO GPL-0004] CoreBBox: (  1.140  1.400 ) ( 43.130 42.000 ) um
+[INFO GPL-0016] Core area:                    1704.794 um^2
+[INFO GPL-0036] Movable instances area:        715.008 um^2
+[INFO GPL-0037] Total instances area:          730.436 um^2
+[INFO GPL-0035] Pin density area adjust:        44.836 um^2
+[INFO GPL-0032] ---- Initialize Region: Top-level
+[INFO GPL-0006] Number of instances:               462
+[INFO GPL-0007] Movable instances:                 404
+[INFO GPL-0008] Fixed instances:                    58
+[INFO GPL-0009] Dummy instances:                     0
+[INFO GPL-0010] Number of nets:                    511
+[INFO GPL-0011] Number of pins:                   1466
+[INFO GPL-0012] Die BBox:       (  0.000  0.000 ) ( 44.280 44.280 ) um
+[INFO GPL-0013] Placement BBox: (  1.140  1.400 ) ( 43.130 42.000 ) um
+[INFO GPL-0014] Region name: top-level.
+[INFO GPL-0015] Region area:                  1704.794 um^2
+[INFO GPL-0017] Fixed instances area:           15.428 um^2
+[INFO GPL-0018] Movable instances area:        759.844 um^2
+[INFO GPL-0019] Utilization:                    44.978 %
+[INFO GPL-0020] Standard cells area:           759.844 um^2
+[INFO GPL-0021] Large instances area:            0.000 um^2
+[INFO GPL-0005] ---- Execute Conjugate Gradient Initial Placement.
+[INFO GPL-0051] Source of initial instance position counters:
+	Odb location = 0	Core center = 404	Region center = 0
+[INFO GPL-0033] ---- Initialize Nesterov Region: Top-level
+[INFO GPL-0023] Placement target density:       0.5700
+[INFO GPL-0024] Movable insts average area:      1.881 um^2
+[INFO GPL-0025] Ideal bin area:                  3.300 um^2
+[INFO GPL-0026] Ideal bin count:                   516
+[INFO GPL-0027] Total bin area:               1704.794 um^2
+[INFO GPL-0028] Bin count (X, Y):          16 ,     16
+[INFO GPL-0029] Bin size (W * H):       2.624 *  2.538 um
+[INFO GPL-0030] Number of bins:                    256
+[INFO GPL-0084] ---- Execute Nesterov Global Placement.
+[INFO GPL-0031] HPWL: Half-Perimeter Wirelength
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+        0 |   0.9797 |  3.498550e+02 |   +0.00% |  3.47e-14 |      
+       10 |   0.9651 |  2.247570e+02 |  -35.76% |  5.65e-14 |      
+       20 |   0.9611 |  2.163565e+02 |   -3.74% |  9.20e-14 |      
+       30 |   0.9598 |  2.156620e+02 |   -0.32% |  1.50e-13 |      
+       40 |   0.9601 |  2.153120e+02 |   -0.16% |  2.44e-13 |      
+       50 |   0.9603 |  2.154010e+02 |   +0.04% |  3.98e-13 |      
+       60 |   0.9602 |  2.157450e+02 |   +0.16% |  6.48e-13 |      
+       70 |   0.9599 |  2.158880e+02 |   +0.07% |  1.05e-12 |      
+       80 |   0.9598 |  2.167100e+02 |   +0.38% |  1.72e-12 |      
+       90 |   0.9598 |  2.180180e+02 |   +0.60% |  2.80e-12 |      
+      100 |   0.9598 |  2.199915e+02 |   +0.91% |  4.56e-12 |      
+      110 |   0.9597 |  2.226355e+02 |   +1.20% |  7.43e-12 |      
+      120 |   0.9589 |  2.271275e+02 |   +2.02% |  1.21e-11 |      
+      130 |   0.9570 |  2.429765e+02 |   +6.98% |  1.97e-11 |      
+      140 |   0.9390 |  2.965065e+02 |  +22.03% |  3.21e-11 |      
+      150 |   0.9055 |  3.847730e+02 |  +29.77% |  5.23e-11 |      
+      160 |   0.8792 |  5.059370e+02 |  +31.49% |  8.52e-11 |      
+      170 |   0.8465 |  6.239430e+02 |  +23.32% |  1.39e-10 |      
+      180 |   0.8118 |  7.272865e+02 |  +16.56% |  2.26e-10 |      
+      190 |   0.7756 |  8.409420e+02 |  +15.63% |  3.68e-10 |      
+      200 |   0.7355 |  9.814525e+02 |  +16.71% |  5.99e-10 |      
+      210 |   0.6907 |  1.106918e+03 |  +12.78% |  9.76e-10 |      
+      220 |   0.6421 |  1.221258e+03 |  +10.33% |  1.59e-09 |      
+      230 |   0.5927 |  1.364818e+03 |  +11.76% |  2.59e-09 |      
+      240 |   0.5418 |  1.477868e+03 |   +8.28% |  4.22e-09 |      
+      250 |   0.4921 |  1.606950e+03 |   +8.73% |  6.87e-09 |      
+      260 |   0.4433 |  1.744489e+03 |   +8.56% |  1.12e-08 |      
+      270 |   0.3964 |  1.873228e+03 |   +7.38% |  1.82e-08 |      
+      280 |   0.3457 |  1.977675e+03 |   +5.58% |  2.97e-08 |      
+      290 |   0.3060 |  2.051820e+03 |   +3.75% |  4.42e-08 |      
+      300 |   0.2698 |  2.125718e+03 |   +3.60% |  6.51e-08 |      
+      310 |   0.2320 |  2.188218e+03 |   +2.94% |  9.59e-08 |      
+      320 |   0.2007 |  2.230320e+03 |   +1.92% |  1.41e-07 |      
+      330 |   0.1745 |  2.264270e+03 |   +1.52% |  2.08e-07 |      
+      340 |   0.1513 |  2.298110e+03 |   +1.49% |  3.07e-07 |      
+      350 |   0.1271 |  2.324849e+03 |   +1.16% |  4.52e-07 |      
+      360 |   0.1070 |  2.345976e+03 |   +0.91% |  6.65e-07 |      
+      363 |   0.0992 |  2.351515e+03 |          |  7.77e-07 |      
+---------------------------------------------------------------
+[INFO GPL-1001] Global placement finished at iteration 363
+[INFO GPL-1002] Placed Cell Area              759.8437
+[INFO GPL-1003] Available Free Area          1689.3660
+[INFO GPL-1004] Minimum Feasible Density        0.4500 (cell_area / free_area)
+[INFO GPL-1006]   Suggested Target Densities:
+[INFO GPL-1007]     - For 90% usage of free space: 0.4998
+[INFO GPL-1008]     - For 80% usage of free space: 0.5622
+[INFO GPL-1009]     - For 50% usage of free space: 0.8996
+[INFO GPL-1014] Final placement area: 759.84 (+0.00%)
+[INFO GPL-1018] Final HPWL (um): 2372.55
+Design area 730 um^2 43% utilization.
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/3_1_place_gp_skip_io.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/3_1_place_gp_skip_io.odb
+Elapsed time: 0:01.04[h:]min:sec. CPU time: user 0.37 sys 0.15 (49%). Peak memory: 105852KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+3_1_place_gp_skip_io   .odb          1        1     0.50      103 c7a1e965cf
+3_1_place_gp_skip_io   .sdc                                       622bb9b3b6
+/opt/eda-open/current/flow/scripts/flow.sh 3_2_place_iop io_placement
+Running io_placement.tcl, stage 3_2_place_iop
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/3_1_place_gp_skip_io.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/3_1_place_gp_skip_io.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+place_pins -hor_layers metal5 -ver_layers metal6
+Found 0 macro blocks.
+Using 2 tracks default min distance between IO pins.
+[INFO PPL-0001] Number of available slots 300
+[INFO PPL-0002] Number of I/O             37
+[INFO PPL-0003] Number of I/O w/sink      37
+[INFO PPL-0004] Number of I/O w/o sink    0
+[INFO PPL-0005] Slots per section         200
+[INFO PPL-0008] Successfully assigned pins to sections.
+[INFO PPL-0012] I/O nets HPWL: 252.24 um.
+Design area 730 um^2 43% utilization.
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/3_2_place_iop.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/3_2_place_iop.odb
+Elapsed time: 0:01.43[h:]min:sec. CPU time: user 0.38 sys 0.12 (34%). Peak memory: 105244KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+3_2_place_iop          .odb          1        0     0.35      102 6b3690c9a2
+3_2_place_iop          .sdc                                       622bb9b3b6
+/opt/eda-open/current/flow/scripts/flow.sh 3_3_place_gp global_place
+Running global_place.tcl, stage 3_3_place_gp
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/3_2_place_iop.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/3_2_place_iop.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+[INFO RSZ-0026] Removed 44 buffers.
+Perform port buffering...
+[INFO RSZ-0027] Inserted 18 BUF_X1 input buffers.
+[INFO RSZ-0028] Inserted 18 BUF_X1 output buffers.
+[INFO GPL-0022] Initialize gpl and calculate uniform density.
+Placement density is 0.5619999980926513, computed from PLACE_DENSITY_LB_ADDON  0.20 and lower bound 0.4399999976158142
+global_placement -density 0.5619999980926513 -pad_left 0 -pad_right 0 -routability_driven -timing_driven -force_center_initial_place -min_phi_coef 0.95 -max_phi_coef 1.05
+[INFO GPL-0001] ---- Initialize GPL Main Data Structures
+[INFO GPL-0002] DBU: 2000
+[INFO GPL-0003] SiteSize: (  0.190  1.400 ) um
+[INFO GPL-0004] CoreBBox: (  1.140  1.400 ) ( 43.130 42.000 ) um
+[INFO GPL-0016] Core area:                    1704.794 um^2
+[INFO GPL-0036] Movable instances area:        699.314 um^2
+[INFO GPL-0037] Total instances area:          714.742 um^2
+[INFO GPL-0035] Pin density area adjust:        43.380 um^2
+[INFO GPL-0032] ---- Initialize Region: Top-level
+[INFO GPL-0006] Number of instances:               454
+[INFO GPL-0007] Movable instances:                 396
+[INFO GPL-0008] Fixed instances:                    58
+[INFO GPL-0009] Dummy instances:                     0
+[INFO GPL-0010] Number of nets:                    503
+[INFO GPL-0011] Number of pins:                   1487
+[INFO GPL-0012] Die BBox:       (  0.000  0.000 ) ( 44.280 44.280 ) um
+[INFO GPL-0013] Placement BBox: (  1.140  1.400 ) ( 43.130 42.000 ) um
+[INFO GPL-0014] Region name: top-level.
+[INFO GPL-0015] Region area:                  1704.794 um^2
+[INFO GPL-0017] Fixed instances area:           15.428 um^2
+[INFO GPL-0018] Movable instances area:        742.694 um^2
+[INFO GPL-0019] Utilization:                    43.963 %
+[INFO GPL-0020] Standard cells area:           742.694 um^2
+[INFO GPL-0021] Large instances area:            0.000 um^2
+[INFO GPL-0005] ---- Execute Conjugate Gradient Initial Placement.
+[INFO GPL-0051] Source of initial instance position counters:
+	Odb location = 0	Core center = 396	Region center = 0
+[InitialPlace]  Iter: 1 conjugate gradient residual: 0.00000008 HPWL: 7832862
+[InitialPlace]  Iter: 2 conjugate gradient residual: 0.00000002 HPWL: 5699266
+[InitialPlace]  Iter: 3 conjugate gradient residual: 0.00000001 HPWL: 5712599
+[InitialPlace]  Iter: 4 conjugate gradient residual: 0.00000001 HPWL: 5737745
+[InitialPlace]  Iter: 5 conjugate gradient residual: 0.00000001 HPWL: 5743367
+[INFO GPL-0033] ---- Initialize Nesterov Region: Top-level
+[INFO GPL-0023] Placement target density:       0.5620
+[INFO GPL-0024] Movable insts average area:      1.875 um^2
+[INFO GPL-0025] Ideal bin area:                  3.337 um^2
+[INFO GPL-0026] Ideal bin count:                   510
+[INFO GPL-0027] Total bin area:               1704.794 um^2
+[INFO GPL-0028] Bin count (X, Y):          16 ,     16
+[INFO GPL-0029] Bin size (W * H):       2.624 *  2.538 um
+[INFO GPL-0030] Number of bins:                    256
+[INFO GPL-0084] ---- Execute Nesterov Global Placement.
+[INFO GPL-0031] HPWL: Half-Perimeter Wirelength
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+        0 |   0.8440 |  1.252566e+03 |   +0.00% |  4.62e-14 |      
+       10 |   0.6488 |  1.427115e+03 |  +13.94% |  7.53e-14 |      
+[INFO GPL-0100] Timing-driven iteration 1/2, virtual: false.
+[INFO GPL-0101]    Iter: 16, overflow: 0.635, keep resizer changes at: 1, HPWL: 2883796
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |       503
+    final |     +0.0% |       0 |       0 |             0 |         0
+---------------------------------------------------------------------
+   Iter   |    Area   | Removed | Inserted |   Pins
+          |           | Buffers | Buffers  | Remaining
+-------------------------------------------------------
+        0 |     +0.0% |       0 |        0 |       484
+       48 |     +0.0% |       0 |        0 |       436
+       96 |     +0.0% |       0 |        0 |       388
+      144 |     +0.0% |       0 |        0 |       340
+      192 |     +0.0% |       0 |        0 |       292
+      240 |     +0.0% |       0 |        0 |       244
+      288 |     +0.0% |       0 |        0 |       196
+      336 |     +0.0% |       0 |        0 |       148
+      384 |     +0.0% |       0 |        0 |       100
+      432 |     +0.0% |       0 |        0 |        52
+      480 |     +0.0% |       0 |        0 |         4
+    final |     +0.0% |       0 |        0 |         0
+-------------------------------------------------------
+[INFO GPL-0106] Timing-driven: worst slack 4.3798584e-10
+[INFO GPL-0107] Timing-driven: repair_design delta area: 0.000 um^2 (+0.00%)
+[INFO GPL-0108] Timing-driven: repair_design, gpl delta gcells: 0 (+0.00%)
+[INFO GPL-0109] Timing-driven: repair_design, gcells created: 0, deleted: 0
+[INFO GPL-0110] Timing-driven: new target density: 0.562
+[INFO GPL-0111] Timing-driven: restarting Nesterov momentum.
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+       20 |   0.6364 |  1.444461e+03 |   +0.00% |  1.23e-13 |      
+       30 |   0.6396 |  1.441058e+03 |   -0.24% |  2.00e-13 |      
+       40 |   0.6416 |  1.441330e+03 |   +0.02% |  3.26e-13 |      
+       50 |   0.6424 |  1.442356e+03 |   +0.07% |  5.30e-13 |      
+       60 |   0.6435 |  1.443349e+03 |   +0.07% |  8.64e-13 |      
+       70 |   0.6445 |  1.443043e+03 |   -0.02% |  1.41e-12 |      
+       80 |   0.6454 |  1.442086e+03 |   -0.07% |  2.29e-12 |      
+       90 |   0.6461 |  1.441431e+03 |   -0.05% |  3.73e-12 |      
+      100 |   0.6458 |  1.441718e+03 |   +0.02% |  6.08e-12 |      
+      110 |   0.6452 |  1.442914e+03 |   +0.08% |  9.90e-12 |      
+      120 |   0.6443 |  1.444652e+03 |   +0.12% |  1.61e-11 |      
+      130 |   0.6434 |  1.447024e+03 |   +0.16% |  2.63e-11 |      
+      140 |   0.6421 |  1.450963e+03 |   +0.27% |  4.28e-11 |      
+      150 |   0.6398 |  1.457988e+03 |   +0.48% |  6.97e-11 |      
+      160 |   0.6354 |  1.469650e+03 |   +0.80% |  1.14e-10 |      
+      170 |   0.6280 |  1.486995e+03 |   +1.18% |  1.85e-10 |      
+      180 |   0.6154 |  1.510738e+03 |   +1.60% |  3.01e-10 |      
+      190 |   0.5993 |  1.539599e+03 |   +1.91% |  4.91e-10 |      
+[INFO GPL-0038] Routability snapshot saved at iter = 191
+      190 |   0.5993 |  1.539599e+03 |          |           |      
+      200 |   0.5818 |  1.579010e+03 |   +2.56% |  8.00e-10 |      
+      210 |   0.5523 |  1.629625e+03 |   +3.21% |  1.30e-09 |      
+      220 |   0.5297 |  1.684932e+03 |   +3.39% |  2.12e-09 |      
+      230 |   0.5021 |  1.752905e+03 |   +4.03% |  3.46e-09 |      
+      240 |   0.4615 |  1.819468e+03 |   +3.80% |  5.63e-09 |      
+      250 |   0.4224 |  1.874363e+03 |   +3.02% |  9.17e-09 |      
+      260 |   0.3841 |  1.931298e+03 |   +3.04% |  1.49e-08 |      
+      270 |   0.3417 |  2.000476e+03 |   +3.58% |  2.43e-08 |      
+      280 |   0.3108 |  2.047495e+03 |   +2.35% |  3.58e-08 |      
+[INFO GPL-0040] Routability pass 1: weighted congestion 0.5074 (target 1.0100), 0 of 130 actionable tiles overflowed (0.0%).
+[INFO GPL-0050] Weighted routing congestion is lower than target routing congestion(1.0100), end routability optimization.
+[INFO GPL-0090] Routability finished. Target routing congestion achieved succesfully.
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+      290 |   0.2796 |  2.091064e+03 |   +2.13% |  5.28e-08 |      
+      300 |   0.2468 |  2.134499e+03 |   +2.08% |  7.78e-08 |      
+      310 |   0.2184 |  2.184005e+03 |   +2.32% |  1.15e-07 |      
+      320 |   0.1992 |  2.216643e+03 |   +1.49% |  1.69e-07 |      
+[INFO GPL-0100] Timing-driven iteration 2/2, virtual: false.
+[INFO GPL-0101]    Iter: 323, overflow: 0.194, keep resizer changes at: 1, HPWL: 4446320
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |       503
+    final |     +0.0% |       0 |       0 |             0 |         0
+---------------------------------------------------------------------
+   Iter   |    Area   | Removed | Inserted |   Pins
+          |           | Buffers | Buffers  | Remaining
+-------------------------------------------------------
+        0 |     +0.0% |       0 |        0 |       484
+       48 |     +0.0% |       0 |        0 |       436
+       96 |     +0.0% |       0 |        0 |       388
+      144 |     +0.0% |       0 |        0 |       340
+      192 |     +0.0% |       0 |        0 |       292
+      240 |     +0.0% |       0 |        0 |       244
+      288 |     +0.0% |       0 |        0 |       196
+      336 |     +0.0% |       0 |        0 |       148
+      384 |     +0.0% |       0 |        0 |       100
+      432 |     +0.0% |       0 |        0 |        52
+      480 |     +0.0% |       0 |        0 |         4
+    final |     +0.0% |       0 |        0 |         0
+-------------------------------------------------------
+[INFO GPL-0106] Timing-driven: worst slack 4.33663e-10
+[INFO GPL-0107] Timing-driven: repair_design delta area: 0.000 um^2 (+0.00%)
+[INFO GPL-0108] Timing-driven: repair_design, gpl delta gcells: 0 (+0.00%)
+[INFO GPL-0109] Timing-driven: repair_design, gcells created: 0, deleted: 0
+[INFO GPL-0110] Timing-driven: new target density: 0.562
+[INFO GPL-0111] Timing-driven: restarting Nesterov momentum.
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+      330 |   0.1930 |  2.230530e+03 |   +0.00% |  2.49e-07 |      
+      340 |   0.1638 |  2.278490e+03 |   +2.15% |  3.66e-07 |      
+      350 |   0.1385 |  2.300244e+03 |   +0.95% |  5.39e-07 |      
+      360 |   0.1134 |  2.319195e+03 |   +0.82% |  7.95e-07 |      
+      367 |   0.0991 |  2.330988e+03 |          |  1.08e-06 |      
+---------------------------------------------------------------
+[INFO GPL-1001] Global placement finished at iteration 367
+[INFO GPL-1017] Routability mode iteration count: 95
+[INFO GPL-1005] Routability final weighted congestion: 0.3608
+[INFO GPL-1002] Placed Cell Area              742.6935
+[INFO GPL-1003] Available Free Area          1689.3660
+[INFO GPL-1004] Minimum Feasible Density        0.4400 (cell_area / free_area)
+[INFO GPL-1006]   Suggested Target Densities:
+[INFO GPL-1007]     - For 90% usage of free space: 0.4885
+[INFO GPL-1008]     - For 80% usage of free space: 0.5495
+[INFO GPL-1009]     - For 50% usage of free space: 0.8793
+[INFO GPL-1011] Original area (um^2): 742.69
+[INFO GPL-1012] Total routability artificial inflation: 0.00 (+0.00%)
+[INFO GPL-1013] Total timing-driven delta area: 0.00 (+0.00%)
+[INFO GPL-1014] Final placement area: 742.69 (+0.00%)
+[INFO GPL-1018] Final HPWL (um): 2345.20
+estimate_parasitics
+Report metrics stage 3, global place...
+
+==========================================================================
+global place report_design_area
+--------------------------------------------------------------------------
+Design area 715 um^2 42% utilization.
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/3_3_place_gp.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/3_3_place_gp.odb
+Elapsed time: 0:03.00[h:]min:sec. CPU time: user 1.11 sys 3.05 (138%). Peak memory: 244384KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+3_3_place_gp           .odb          3        4     1.39      238 efdf0e2c55
+3_3_place_gp           .sdc                                       622bb9b3b6
+/opt/eda-open/current/flow/scripts/flow.sh 3_4_place_resized resize
+Running resize.tcl, stage 3_4_place_resized
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/3_3_place_gp.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/3_3_place_gp.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+estimate_parasitics
+Perform buffer insertion and gate resizing...
+repair_design -verbose
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |       503
+       10 |     +0.0% |       0 |       0 |             0 |       493
+       20 |     +0.0% |       0 |       0 |             0 |       483
+       30 |     +0.0% |       0 |       0 |             0 |       473
+       40 |     +0.0% |       0 |       0 |             0 |       463
+       50 |     +0.0% |       0 |       0 |             0 |       453
+       60 |     +0.0% |       0 |       0 |             0 |       443
+       70 |     +0.0% |       0 |       0 |             0 |       433
+       80 |     +0.0% |       0 |       0 |             0 |       423
+       90 |     +0.0% |       0 |       0 |             0 |       413
+      100 |     +0.0% |       0 |       0 |             0 |       403
+      110 |     +0.0% |       0 |       0 |             0 |       393
+      120 |     +0.0% |       0 |       0 |             0 |       383
+      130 |     +0.0% |       0 |       0 |             0 |       373
+      140 |     +0.0% |       0 |       0 |             0 |       363
+      150 |     +0.0% |       0 |       0 |             0 |       353
+      160 |     +0.0% |       0 |       0 |             0 |       343
+      170 |     +0.0% |       0 |       0 |             0 |       333
+      180 |     +0.0% |       0 |       0 |             0 |       323
+      190 |     +0.0% |       0 |       0 |             0 |       313
+      200 |     +0.0% |       0 |       0 |             0 |       303
+      210 |     +0.0% |       0 |       0 |             0 |       293
+      220 |     +0.0% |       0 |       0 |             0 |       283
+      230 |     +0.0% |       0 |       0 |             0 |       273
+      240 |     +0.0% |       0 |       0 |             0 |       263
+      250 |     +0.0% |       0 |       0 |             0 |       253
+      260 |     +0.0% |       0 |       0 |             0 |       243
+      270 |     +0.0% |       0 |       0 |             0 |       233
+      280 |     +0.0% |       0 |       0 |             0 |       223
+      290 |     +0.0% |       0 |       0 |             0 |       213
+      300 |     +0.0% |       0 |       0 |             0 |       203
+      310 |     +0.0% |       0 |       0 |             0 |       193
+      320 |     +0.0% |       0 |       0 |             0 |       183
+      330 |     +0.0% |       0 |       0 |             0 |       173
+      340 |     +0.0% |       0 |       0 |             0 |       163
+      350 |     +0.0% |       0 |       0 |             0 |       153
+      360 |     +0.0% |       0 |       0 |             0 |       143
+      370 |     +0.0% |       0 |       0 |             0 |       133
+      380 |     +0.0% |       0 |       0 |             0 |       123
+      390 |     +0.0% |       0 |       0 |             0 |       113
+      400 |     +0.0% |       0 |       0 |             0 |       103
+      410 |     +0.0% |       0 |       0 |             0 |        93
+      420 |     +0.0% |       0 |       0 |             0 |        83
+      430 |     +0.0% |       0 |       0 |             0 |        73
+      440 |     +0.0% |       0 |       0 |             0 |        63
+      450 |     +0.0% |       0 |       0 |             0 |        53
+      460 |     +0.0% |       0 |       0 |             0 |        43
+      470 |     +0.0% |       0 |       0 |             0 |        33
+      480 |     +0.0% |       0 |       0 |             0 |        23
+      490 |     +0.0% |       0 |       0 |             0 |        13
+      500 |     +0.0% |       0 |       0 |             0 |         3
+    final |     +0.0% |       0 |       0 |             0 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0504] Runtime: 0.13s
+Floating nets: 
+Report metrics stage 3, resizer...
+
+==========================================================================
+resizer report_design_area
+--------------------------------------------------------------------------
+Design area 715 um^2 42% utilization.
+Instance count before 454, after 454
+Pin count before 1450, after 1450
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/3_4_place_resized.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/3_4_place_resized.odb
+Elapsed time: 0:04.45[h:]min:sec. CPU time: user 0.73 sys 0.95 (37%). Peak memory: 233292KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+3_4_place_resized      .odb          4        2     0.38      227 efdf0e2c55
+3_4_place_resized      .sdc                                       622bb9b3b6
+/opt/eda-open/current/flow/scripts/flow.sh 3_5_place_dp detail_place
+Running detail_place.tcl, stage 3_5_place_dp
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/3_4_place_resized.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/3_4_place_resized.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+detailed_placement
+[INFO DPL-0006] Core area: 1704.79 um^2
+[INFO DPL-0007] Movable instances area: 699.31 um^2
+[INFO DPL-0008] Fixed instances area within core: 15.43 um^2
+[INFO DPL-0009] Utilization: 41.9%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (1 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 454 cells
+          |      Total |  Illegal |  Illegal
+Iteration | Violations |    Cells |    Sites
+---------------------------------------------
+        0 |        112 |        40 |        72
+        1 |          0 |         0 |         0
+Negotiation phase 1 converged at iteration 1.
+[INFO DPL-0500] Runtime: 0.00s
+Detailed Placement Analysis
+---------------------------------
+legalizer            negotiation
+total moves                 413
+total displacement        483.3 u
+average displacement        1.1 u
+max displacement            4.2 u
+original HPWL            2345.2 u
+legalized HPWL           2565.1 u
+delta HPWL                    9 %
+
+improve_placement -max_displacement "5 1"
+Detailed placement improvement.
+[INFO DPL-0401] Setting random seed to 1.
+[INFO DPL-0402] Setting maximum displacement 5 1 to 14000 2800 units.
+[INFO DPL-0320] Collected 95 fixed cells.
+[INFO DPL-0318] Collected 396 single height cells.
+[INFO DPL-0321] Collected 0 wide cells.
+[INFO DPL-0322] Image (2280, 2800) - (86260, 84000)
+[INFO DPL-0310] Assigned 396 cells into segments.  Movement in X-direction is 0.000000, movement in Y-direction is 0.000000.
+[INFO DPL-0313] Found 0 cells in wrong regions.
+[INFO DPL-0315] Found 0 row alignment problems.
+[INFO DPL-0314] Found 0 site alignment problems.
+[INFO DPL-0311] Found 0 overlaps between adjacent cells.
+[INFO DPL-0312] Found 0 edge spacing violations and 0 padding violations.
+[INFO DPL-0303] Running algorithm for independent set matching.
+[INFO DPL-0300] Set matching objective is wirelength.
+[INFO DPL-0301] Pass   1 of matching; objective is 5.112015e+06.
+[INFO DPL-0302] End of matching; objective is 5.112015e+06, improvement is 0.00 percent.
+[INFO DPL-0303] Running algorithm for global swaps.
+[INFO DPL-0306] Pass   1 of global swaps; hpwl is 4.959415e+06.
+[INFO DPL-0306] Pass   2 of global swaps; hpwl is 4.922345e+06.
+[INFO DPL-0307] End of global swaps; objective is 4.922345e+06, improvement is 3.71 percent.
+[INFO DPL-0303] Running algorithm for vertical swaps.
+[INFO DPL-0308] Pass   1 of vertical swaps; hpwl is 4.894730e+06.
+[INFO DPL-0309] End of vertical swaps; objective is 4.894730e+06, improvement is 0.56 percent.
+[INFO DPL-0303] Running algorithm for reordering.
+[INFO DPL-0304] Pass   1 of reordering; objective is 4.874035e+06.
+[INFO DPL-0305] End of reordering; objective is 4.874035e+06, improvement is 0.42 percent.
+[INFO DPL-0303] Running algorithm for random improvement.
+[INFO DPL-0324] Random improver is using random generator.
+[INFO DPL-0325] Random improver is using hpwl objective.
+[INFO DPL-0326] Random improver cost string is (a).
+[INFO DPL-0332] End of pass, Generator random called 7920 times.
+[INFO DPL-0335] Generator random, Cumulative attempts 7920, swaps 1100, moves  2657 since last reset.
+[INFO DPL-0333] End of pass, Objective hpwl, Initial cost 4.874035e+06, Scratch cost 4.778045e+06, Incremental cost 4.778045e+06, Mismatch? N
+[INFO DPL-0338] End of pass, Total cost is 4.778045e+06.
+[INFO DPL-0327] Pass   1 of random improver; improvement in cost is 1.97 percent.
+[INFO DPL-0332] End of pass, Generator random called 7920 times.
+[INFO DPL-0335] Generator random, Cumulative attempts 15840, swaps 2213, moves  5375 since last reset.
+[INFO DPL-0333] End of pass, Objective hpwl, Initial cost 4.778045e+06, Scratch cost 4.732340e+06, Incremental cost 4.732340e+06, Mismatch? N
+[INFO DPL-0338] End of pass, Total cost is 4.732340e+06.
+[INFO DPL-0327] Pass   2 of random improver; improvement in cost is 0.96 percent.
+[INFO DPL-0328] End of random improver; improvement is 2.907140 percent.
+[INFO DPL-0380] Cell flipping.
+[INFO DPL-0382] Changed 0 cell orientations for row compatibility.
+[INFO DPL-0383] Performed 68 cell flips.
+[INFO DPL-0384] End of flipping; objective is 4.666375e+06, improvement is 1.39 percent.
+[INFO DPL-0313] Found 0 cells in wrong regions.
+[INFO DPL-0315] Found 0 row alignment problems.
+[INFO DPL-0314] Found 0 site alignment problems.
+[INFO DPL-0311] Found 0 overlaps between adjacent cells.
+[INFO DPL-0312] Found 0 edge spacing violations and 0 padding violations.
+Place Optimization Analysis
+---------------------------------
+total attempts            23760
+relocated cells             259
+total displacement        448.4 u
+average displacement        1.7 u
+max displacement            8.1 u
+original HPWL            2565.1 u
+improved HPWL            2344.3 u
+delta HPWL                   -9 %
+
+optimize_mirroring
+[INFO DPL-0020] Mirrored 15 instances
+[INFO DPL-0021] HPWL before            2344.3 u
+[INFO DPL-0022] HPWL after             2342.1 u
+[INFO DPL-0023] HPWL delta               -0.1 %
+[INFO FLW-0012] Placement violations .
+estimate_parasitics
+Report metrics stage 3, detailed place...
+
+==========================================================================
+detailed place report_design_area
+--------------------------------------------------------------------------
+Design area 715 um^2 42% utilization.
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/3_5_place_dp.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/3_5_place_dp.odb
+Elapsed time: 0:02.67[h:]min:sec. CPU time: user 0.97 sys 3.49 (167%). Peak memory: 231128KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+3_5_place_dp           .odb          2        4     1.67      225 56c385eeb5
+3_5_place_dp           .sdc                                       622bb9b3b6
+cp /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/3_5_place_dp.sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/3_place.sdc
+cp /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/3_5_place_dp.odb /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/3_place.odb
+/opt/eda-open/current/flow/scripts/flow.sh 4_1_cts cts
+Running cts.tcl, stage 4_1_cts
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/3_place.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/3_place.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+clock_tree_synthesis -sink_clustering_enable -repair_clock_nets
+[INFO CTS-0050] Root buffer is CLKBUF_X3.
+[INFO CTS-0051] Sink buffer is CLKBUF_X3.
+[INFO CTS-0052] The following clock buffers will be used for CTS:
+                    CLKBUF_X3
+[INFO CTS-0049] Characterization buffer is CLKBUF_X3.
+[INFO CTS-0007] Net "clk" found for clock "core_clock".
+[INFO CTS-0010]  Clock net "clk" has 36 sinks.
+[INFO CTS-0008] TritonCTS found 1 clock nets.
+[INFO CTS-0097] Characterization used 1 buffer(s) types.
+[INFO CTS-0201] 0 blockages from hard placement blockages and placed macros will be used.
+[INFO CTS-0027] Generating H-Tree topology for net clk.
+[INFO CTS-0028]  Total number of sinks: 36.
+[INFO CTS-0090]  Sinks will be clustered based on buffer max cap.
+[INFO CTS-0030]  Number of static layers: 0.
+[INFO CTS-0020]  Wire segment unit: 14000  dbu (7 um).
+[INFO CTS-0023]  Original sink region: [(9690, 4030), (78470, 79970)].
+[INFO CTS-0024]  Normalized sink region: [(0.692143, 0.287857), (5.605, 5.71214)].
+[INFO CTS-0025]     Width:  4.9129.
+[INFO CTS-0026]     Height: 5.4243.
+ Level 1
+    Direction: Vertical
+    Sinks per sub-region: 18
+    Sub-region size: 4.9129 X 2.7121
+[INFO CTS-0034]     Segment length (rounded): 1.
+ Level 2
+    Direction: Horizontal
+    Sinks per sub-region: 9
+    Sub-region size: 2.4564 X 2.7121
+[INFO CTS-0034]     Segment length (rounded): 1.
+[INFO CTS-0038]  Stop criterion found. Sink region hpwl is smaller than max wirelength (591.189 um) and max number of sinks is 15.
+[INFO CTS-0035]  Number of sinks covered: 36.
+[INFO CTS-0018]     Created 5 clock buffers.
+[INFO CTS-0012]     Minimum number of buffers in the clock path: 2.
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 2.
+[INFO CTS-0015]     Created 5 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 9:4..
+[INFO CTS-0017]     Max level of the clock tree: 2.
+[INFO CTS-0098] Clock net "clk"
+[INFO CTS-0099]  Sinks 36
+[INFO CTS-0100]  Leaf buffers 0
+[INFO CTS-0101]  Average sink wire length 66.92 um
+[INFO CTS-0102]  Path depth 2 - 2
+[INFO CTS-0207]  Dummy loads inserted 0
+[INFO CTS-0500] Runtime: 2.00s
+detailed_placement -quiet
+[INFO DPL-0009] Utilization: 42.3%
+[INFO DPL-0501] Legalized with 116 moves: displacement total 93.1 u, max 3.2 u; HPWL 2447.9 -> 2484.7 u (+1.5 %).
+[INFO DPL-0500] Runtime: 0.00s
+estimate_parasitics
+repair_timing -setup_margin 0 -hold_margin 0 -repair_tns 100 -verbose
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
+[INFO RSZ-0098] No setup violations found
+[INFO RSZ-0505] Runtime: 0.98s
+[INFO RSZ-0033] No hold violations found.
+[INFO RSZ-0506] Runtime: 0.00s
+Elapsed time: 0:00.30[h:]min:sec. CPU time: user 0.26 sys 0.04 (97%). Peak memory: 22892KB.
+Repair timing output passed lec test
+detailed_placement -quiet
+[INFO DPL-0009] Utilization: 42.3%
+[INFO DPL-0501] Legalized with 0 moves: displacement total 0.0 u, max 0.0 u; HPWL 2484.7 -> 2484.7 u (+0.0 %).
+[INFO DPL-0500] Runtime: 0.00s
+check_placement -placeable -verbose
+estimate_parasitics
+Report metrics stage 4, cts final...
+
+==========================================================================
+cts final report_design_area
+--------------------------------------------------------------------------
+Design area 721 um^2 42% utilization.
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/4_1_cts.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/4_1_cts.odb
+Elapsed time: 0:07.62[h:]min:sec. CPU time: user 3.70 sys 1.12 (63%). Peak memory: 250040KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+4_1_cts                .odb          0        0     1.00       22 a6eecb211b
+4_1_cts                .sdc                                       c9471edc82
+cp /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/4_1_cts.sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/4_cts.sdc
+cp /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/4_1_cts.odb /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/4_cts.odb
+/opt/eda-open/current/flow/scripts/flow.sh 5_1_grt global_route
+Running global_route.tcl, stage 5_1_grt
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/4_cts.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/4_cts.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+pin_access
+[INFO DRT-0149] Reading tech and libs.
+
+Units:                2000
+Number of layers:     21
+Number of macros:     135
+Number of vias:       33
+Number of viarulegen: 19
+
+[INFO DRT-0150] Reading design.
+
+Design:                   exp_mulr
+Die area:                 ( 0 0 ) ( 88560 88560 )
+Number of track patterns: 20
+Number of DEF vias:       0
+Number of components:     459
+Number of terminals:      37
+Number of snets:          2
+Number of nets:           508
+
+[INFO DRT-0167] List of default vias:
+  Layer via2
+    default via: via2_5
+  Layer via3
+    default via: via3_2
+  Layer via4
+    default via: via4_0
+  Layer via5
+    default via: via5_0
+  Layer via6
+    default via: via6_0
+  Layer via7
+    default via: via7_0
+  Layer via8
+    default via: via8_0
+  Layer via9
+    default via: via9_0
+[INFO DRT-0162] Library cell analysis.
+[INFO DRT-0163] Instance analysis.
+[INFO DRT-0164] Number of unique instances = 61.
+[INFO DRT-0168] Init region query.
+[INFO DRT-0024]   Complete active.
+[INFO DRT-0024]   Complete Fr_VIA.
+[INFO DRT-0024]   Complete metal1.
+[INFO DRT-0024]   Complete via1.
+[INFO DRT-0024]   Complete metal2.
+[INFO DRT-0024]   Complete via2.
+[INFO DRT-0024]   Complete metal3.
+[INFO DRT-0024]   Complete via3.
+[INFO DRT-0024]   Complete metal4.
+[INFO DRT-0024]   Complete via4.
+[INFO DRT-0024]   Complete metal5.
+[INFO DRT-0024]   Complete via5.
+[INFO DRT-0024]   Complete metal6.
+[INFO DRT-0024]   Complete via6.
+[INFO DRT-0024]   Complete metal7.
+[INFO DRT-0024]   Complete via7.
+[INFO DRT-0024]   Complete metal8.
+[INFO DRT-0024]   Complete via8.
+[INFO DRT-0024]   Complete metal9.
+[INFO DRT-0024]   Complete via9.
+[INFO DRT-0024]   Complete metal10.
+[INFO DRT-0033] active shape region query size = 0.
+[INFO DRT-0033] FR_VIA shape region query size = 0.
+[INFO DRT-0033] metal1 shape region query size = 8263.
+[INFO DRT-0033] via1 shape region query size = 135.
+[INFO DRT-0033] metal2 shape region query size = 90.
+[INFO DRT-0033] via2 shape region query size = 135.
+[INFO DRT-0033] metal3 shape region query size = 90.
+[INFO DRT-0033] via3 shape region query size = 135.
+[INFO DRT-0033] metal4 shape region query size = 54.
+[INFO DRT-0033] via4 shape region query size = 60.
+[INFO DRT-0033] metal5 shape region query size = 34.
+[INFO DRT-0033] via5 shape region query size = 60.
+[INFO DRT-0033] metal6 shape region query size = 27.
+[INFO DRT-0033] via6 shape region query size = 24.
+[INFO DRT-0033] metal7 shape region query size = 9.
+[INFO DRT-0033] via7 shape region query size = 0.
+[INFO DRT-0033] metal8 shape region query size = 0.
+[INFO DRT-0033] via8 shape region query size = 0.
+[INFO DRT-0033] metal9 shape region query size = 0.
+[INFO DRT-0033] via9 shape region query size = 0.
+[INFO DRT-0033] metal10 shape region query size = 0.
+[INFO DRT-0165] Start pin access.
+[INFO DRT-0078]   Complete 344 pins.
+[INFO DRT-0081]   Complete 61 unique inst patterns.
+[INFO DRT-0084]   Complete 239 groups.
+#scanned instances     = 459
+#unique  instances     = 61
+#stdCellGenAp          = 1761
+#stdCellValidPlanarAp  = 0
+#stdCellValidViaAp     = 1273
+#stdCellPinNoAp        = 0
+#stdCellPinCnt         = 1460
+#instTermValidViaApCnt = 0
+#macroGenAp            = 0
+#macroValidPlanarAp    = 0
+#macroValidViaAp       = 0
+#macroNoAp             = 0
+[INFO DRT-0166] Complete pin access.
+[INFO DRT-0267] cpu time = 00:00:08, elapsed time = 00:00:04, memory = 104.86 (MB), peak = 104.48 (MB)
+Took 5 seconds: pin_access
+set_global_routing_layer_adjustment metal2 0.25
+set_global_routing_layer_adjustment metal3 0.25
+set_global_routing_layer_adjustment metal4 0.125
+set_global_routing_layer_adjustment metal5 0.125
+set_global_routing_layer_adjustment metal6 0.125
+set_global_routing_layer_adjustment metal7 0.125
+set_global_routing_layer_adjustment metal8 0.125
+set_global_routing_layer_adjustment metal9 0.125
+set_global_routing_layer_adjustment metal10 0.125
+global_route -congestion_report_file /home/userone/sa_proj/build/orfs/reports/nangate45/exp/mul_C_t1p5/congestion.rpt -congestion_iterations 10 -congestion_report_iter_step 5 -verbose -use_cugr
+[INFO GRT-0020] Min routing layer: metal2
+[INFO GRT-0021] Max routing layer: metal10
+[INFO GRT-0022] Global adjustment: 0%
+[INFO GRT-0023] Grid origin: (0, 0)
+[INFO GRT-0088] Layer metal1  Track-Pitch = 0.1400  line-2-Via Pitch: 0.1350
+[INFO GRT-0088] Layer metal2  Track-Pitch = 0.1900  line-2-Via Pitch: 0.1400
+[INFO GRT-0088] Layer metal3  Track-Pitch = 0.1400  line-2-Via Pitch: 0.1400
+[INFO GRT-0088] Layer metal4  Track-Pitch = 0.2800  line-2-Via Pitch: 0.2800
+[INFO GRT-0088] Layer metal5  Track-Pitch = 0.2800  line-2-Via Pitch: 0.2800
+[INFO GRT-0088] Layer metal6  Track-Pitch = 0.2800  line-2-Via Pitch: 0.2800
+[INFO GRT-0088] Layer metal7  Track-Pitch = 0.8000  line-2-Via Pitch: 0.8000
+[INFO GRT-0088] Layer metal8  Track-Pitch = 0.8000  line-2-Via Pitch: 0.8000
+[INFO GRT-0088] Layer metal9  Track-Pitch = 1.6000  line-2-Via Pitch: 1.6000
+[INFO GRT-0088] Layer metal10 Track-Pitch = 1.6000  line-2-Via Pitch: 1.6000
+[INFO GRT-0003] Macros: 0
+[INFO GRT-0004] Blockages: 0
+[INFO GRT-0019] Found 6 clock nets.
+[INFO GRT-0001] Minimum degree: 2
+[INFO GRT-0002] Maximum degree: 23
+Design statistics
+Nets:                471
+Special nets:        2
+Routing layers:      10
+
+[INFO GRT-0053] Routing resources analysis:
+          Routing      Original      Derated      Resource
+Layer     Direction    Resources     Resources    Reduction (%)
+---------------------------------------------------------------
+metal1     Horizontal          0             0          0.00%
+metal2     Vertical         3221          2416          24.99%
+metal3     Horizontal       4350          3262          25.01%
+metal4     Vertical         2044          1789          12.48%
+metal5     Horizontal       2182          1910          12.47%
+metal6     Vertical         2196          1922          12.48%
+metal7     Horizontal        623           548          12.04%
+metal8     Vertical          756           662          12.43%
+metal9     Horizontal        378           338          10.58%
+metal10    Vertical          378           338          10.58%
+---------------------------------------------------------------
+
+Stage 1: Pattern routing.
+Routing statistics
+Wire length:           15798
+Total via count:       1909
+Total congestion:      0.00
+Min resource:          0.00
+Bottleneck:            (6, 1, 6)
+[INFO GRT-0130] CUGR congestion report:
+Layer   Dir     Resource     Wire Dmd      Via Dmd    Total Dmd  Usage (%)
+--------------------------------------------------------------------------
+metal1    H         0.00         0.00         0.00         0.00       0.00
+metal2    V      2415.56       501.00       108.44       609.44      25.23
+metal3    H      3262.22       482.00        71.13       553.13      16.96
+metal4    V      1788.50        34.50         7.81        42.31       2.37
+metal5    H      1909.68        25.50         5.08        30.58       1.60
+metal6    V      1921.92        20.50         2.03        22.53       1.17
+metal7    H       547.84         0.00         0.00         0.00       0.00
+metal8    V       661.50         0.00         0.00         0.00       0.00
+metal9    H       337.75         0.00         0.00         0.00       0.00
+metal10   V       337.75         0.00         0.00         0.00       0.00
+--------------------------------------------------------------------------
+Total           13182.72      1063.50       194.49      1257.99       9.54
+[INFO GRT-0018] Total wirelength: 5320 um
+[INFO GRT-0014] Routed nets: 471
+[INFO GRT-0303] Global routing runtime = 00:00:00
+estimate_parasitics
+Perform buffer insertion and gate resizing...
+repair_design -verbose
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |       508
+       10 |     +0.0% |       0 |       0 |             0 |       498
+       20 |     +0.0% |       0 |       0 |             0 |       488
+       30 |     +0.0% |       0 |       0 |             0 |       478
+       40 |     +0.0% |       0 |       0 |             0 |       468
+       50 |     +0.0% |       0 |       0 |             0 |       458
+       60 |     +0.0% |       0 |       0 |             0 |       448
+       70 |     +0.0% |       0 |       0 |             0 |       438
+       80 |     +0.0% |       0 |       0 |             0 |       428
+       90 |     +0.0% |       0 |       0 |             0 |       418
+      100 |     +0.0% |       0 |       0 |             0 |       408
+      110 |     +0.0% |       0 |       0 |             0 |       398
+      120 |     +0.0% |       0 |       0 |             0 |       388
+      130 |     +0.0% |       0 |       0 |             0 |       378
+      140 |     +0.0% |       0 |       0 |             0 |       368
+      150 |     +0.0% |       0 |       0 |             0 |       358
+      160 |     +0.0% |       0 |       0 |             0 |       348
+      170 |     +0.0% |       0 |       0 |             0 |       338
+      180 |     +0.0% |       0 |       0 |             0 |       328
+      190 |     +0.0% |       0 |       0 |             0 |       318
+      200 |     +0.0% |       0 |       0 |             0 |       308
+      210 |     +0.0% |       0 |       0 |             0 |       298
+      220 |     +0.0% |       0 |       0 |             0 |       288
+      230 |     +0.0% |       0 |       0 |             0 |       278
+      240 |     +0.0% |       0 |       0 |             0 |       268
+      250 |     +0.0% |       0 |       0 |             0 |       258
+      260 |     +0.0% |       0 |       0 |             0 |       248
+      270 |     +0.0% |       0 |       0 |             0 |       238
+      280 |     +0.0% |       0 |       0 |             0 |       228
+      290 |     +0.0% |       0 |       0 |             0 |       218
+[WARNING RSZ-0104] Net _297_ only has one pin. Check if it is intended to be dangling.
+      300 |     +0.0% |       0 |       0 |             0 |       208
+      310 |     +0.0% |       0 |       0 |             0 |       198
+      320 |     +0.0% |       0 |       0 |             0 |       188
+      330 |     +0.0% |       0 |       0 |             0 |       178
+      340 |     +0.0% |       0 |       0 |             0 |       168
+      350 |     +0.0% |       0 |       0 |             0 |       158
+      360 |     +0.0% |       0 |       0 |             0 |       148
+[WARNING RSZ-0104] Net _296_ only has one pin. Check if it is intended to be dangling.
+      370 |     +0.0% |       0 |       0 |             0 |       138
+      380 |     +0.0% |       0 |       0 |             0 |       128
+      390 |     +0.0% |       0 |       0 |             0 |       118
+[WARNING RSZ-0104] Net _289_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _291_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _292_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _293_ only has one pin. Check if it is intended to be dangling.
+      400 |     +0.0% |       0 |       0 |             0 |       108
+[WARNING RSZ-0104] Net _259_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _290_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _284_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _283_ only has one pin. Check if it is intended to be dangling.
+      410 |     +0.0% |       0 |       0 |             0 |        98
+[WARNING RSZ-0104] Net _288_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _282_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _281_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _272_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _271_ only has one pin. Check if it is intended to be dangling.
+      420 |     +0.0% |       0 |       0 |             0 |        88
+[WARNING RSZ-0104] Net _269_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _268_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _277_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _275_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _260_ only has one pin. Check if it is intended to be dangling.
+      430 |     +0.0% |       0 |       0 |             0 |        78
+[WARNING RSZ-0104] Net _276_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _267_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _270_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _286_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _285_ only has one pin. Check if it is intended to be dangling.
+      440 |     +0.0% |       0 |       0 |             0 |        68
+[WARNING RSZ-0104] Net _265_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _278_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _264_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _287_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _274_ only has one pin. Check if it is intended to be dangling.
+      450 |     +0.0% |       0 |       0 |             0 |        58
+[WARNING RSZ-0104] Net _273_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _261_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _266_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _262_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _280_ only has one pin. Check if it is intended to be dangling.
+      460 |     +0.0% |       0 |       0 |             0 |        48
+[WARNING RSZ-0104] Net _263_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _279_ only has one pin. Check if it is intended to be dangling.
+      470 |     +0.0% |       0 |       0 |             0 |        38
+      480 |     +0.0% |       0 |       0 |             0 |        28
+      490 |     +0.0% |       0 |       0 |             0 |        18
+      500 |     +0.0% |       0 |       0 |             0 |         8
+    final |     +0.0% |       0 |       0 |             0 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0504] Runtime: 0.09s
+global_route -start_incremental
+detailed_placement -quiet
+[INFO DPL-0009] Utilization: 42.3%
+[INFO DPL-0501] Legalized with 0 moves: displacement total 0.0 u, max 0.0 u; HPWL 2484.7 -> 2484.7 u (+0.0 %).
+[INFO DPL-0500] Runtime: 0.00s
+global_route -end_incremental -congestion_report_file /home/userone/sa_proj/build/orfs/reports/nangate45/exp/mul_C_t1p5/congestion_post_repair_design.rpt
+Repair setup and hold violations...
+estimate_parasitics
+repair_timing -setup_margin 0 -hold_margin 0 -repair_tns 100 -verbose
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
+[INFO RSZ-0098] No setup violations found
+[INFO RSZ-0505] Runtime: 0.09s
+[INFO RSZ-0033] No hold violations found.
+[INFO RSZ-0506] Runtime: 0.00s
+global_route -start_incremental
+detailed_placement -quiet
+[INFO DPL-0009] Utilization: 42.3%
+[INFO DPL-0501] Legalized with 0 moves: displacement total 0.0 u, max 0.0 u; HPWL 2484.7 -> 2484.7 u (+0.0 %).
+[INFO DPL-0500] Runtime: 0.00s
+check_placement -placeable -verbose
+global_route -end_incremental -congestion_report_file /home/userone/sa_proj/build/orfs/reports/nangate45/exp/mul_C_t1p5/congestion_post_repair_timing.rpt
+estimate_parasitics
+Repair antennas...
+[WARNING GRT-0246] No diode with LEF class CORE ANTENNACELL found.
+check_placement -placeable -verbose
+[INFO ANT-0002] Found 0 net violations.
+[INFO ANT-0001] Found 0 pin violations.
+Estimate parasitics...
+estimate_parasitics
+Report metrics stage 5, global route...
+
+==========================================================================
+global route report_design_area
+--------------------------------------------------------------------------
+Design area 721 um^2 42% utilization.
+[INFO FLW-0007] clock core_clock period 1.500000
+[INFO FLW-0008] Clock core_clock period 1.038
+[INFO FLW-0009] Clock core_clock slack 0.407
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/updated_clks.sdc
+[INFO FLW-0011] Path endpoint path count 91
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/5_1_grt.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/5_1_grt.odb
+Elapsed time: 0:08.10[h:]min:sec. CPU time: user 7.52 sys 10.73 (225%). Peak memory: 155856KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+5_1_grt                .odb          8       18     2.25      152 9de549697c
+5_1_grt                .sdc                                       c9471edc82
+/opt/eda-open/current/flow/scripts/flow.sh 5_2_route detail_route
+Running detail_route.tcl, stage 5_2_route
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/5_1_grt.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/5_1_grt.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+detailed_route -output_drc /home/userone/sa_proj/build/orfs/reports/nangate45/exp/mul_C_t1p5/5_route_drc.rpt -output_maze /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/maze.log -droute_end_iter 64 -verbose 1 -drc_report_iter_step 5
+[INFO DRT-0149] Reading tech and libs.
+
+Units:                2000
+Number of layers:     21
+Number of macros:     135
+Number of vias:       33
+Number of viarulegen: 19
+
+[INFO DRT-0150] Reading design.
+
+Design:                   exp_mulr
+Die area:                 ( 0 0 ) ( 88560 88560 )
+Number of track patterns: 20
+Number of DEF vias:       0
+Number of components:     459
+Number of terminals:      37
+Number of snets:          2
+Number of nets:           508
+
+[INFO DRT-0167] List of default vias:
+  Layer via2
+    default via: via2_5
+  Layer via3
+    default via: via3_2
+  Layer via4
+    default via: via4_0
+  Layer via5
+    default via: via5_0
+  Layer via6
+    default via: via6_0
+  Layer via7
+    default via: via7_0
+  Layer via8
+    default via: via8_0
+  Layer via9
+    default via: via9_0
+[INFO DRT-0162] Library cell analysis.
+[INFO DRT-0163] Instance analysis.
+[INFO DRT-0164] Number of unique instances = 61.
+[INFO DRT-0168] Init region query.
+[INFO DRT-0024]   Complete active.
+[INFO DRT-0024]   Complete Fr_VIA.
+[INFO DRT-0024]   Complete metal1.
+[INFO DRT-0024]   Complete via1.
+[INFO DRT-0024]   Complete metal2.
+[INFO DRT-0024]   Complete via2.
+[INFO DRT-0024]   Complete metal3.
+[INFO DRT-0024]   Complete via3.
+[INFO DRT-0024]   Complete metal4.
+[INFO DRT-0024]   Complete via4.
+[INFO DRT-0024]   Complete metal5.
+[INFO DRT-0024]   Complete via5.
+[INFO DRT-0024]   Complete metal6.
+[INFO DRT-0024]   Complete via6.
+[INFO DRT-0024]   Complete metal7.
+[INFO DRT-0024]   Complete via7.
+[INFO DRT-0024]   Complete metal8.
+[INFO DRT-0024]   Complete via8.
+[INFO DRT-0024]   Complete metal9.
+[INFO DRT-0024]   Complete via9.
+[INFO DRT-0024]   Complete metal10.
+[INFO DRT-0033] active shape region query size = 0.
+[INFO DRT-0033] FR_VIA shape region query size = 0.
+[INFO DRT-0033] metal1 shape region query size = 8263.
+[INFO DRT-0033] via1 shape region query size = 135.
+[INFO DRT-0033] metal2 shape region query size = 90.
+[INFO DRT-0033] via2 shape region query size = 135.
+[INFO DRT-0033] metal3 shape region query size = 90.
+[INFO DRT-0033] via3 shape region query size = 135.
+[INFO DRT-0033] metal4 shape region query size = 54.
+[INFO DRT-0033] via4 shape region query size = 60.
+[INFO DRT-0033] metal5 shape region query size = 34.
+[INFO DRT-0033] via5 shape region query size = 60.
+[INFO DRT-0033] metal6 shape region query size = 27.
+[INFO DRT-0033] via6 shape region query size = 24.
+[INFO DRT-0033] metal7 shape region query size = 9.
+[INFO DRT-0033] via7 shape region query size = 0.
+[INFO DRT-0033] metal8 shape region query size = 0.
+[INFO DRT-0033] via8 shape region query size = 0.
+[INFO DRT-0033] metal9 shape region query size = 0.
+[INFO DRT-0033] via9 shape region query size = 0.
+[INFO DRT-0033] metal10 shape region query size = 0.
+[INFO DRT-0165] Start pin access.
+[INFO DRT-0078]   Complete 344 pins.
+[INFO DRT-0081]   Complete 61 unique inst patterns.
+[INFO DRT-0084]   Complete 239 groups.
+#scanned instances     = 459
+#unique  instances     = 61
+#stdCellGenAp          = 1761
+#stdCellValidPlanarAp  = 0
+#stdCellValidViaAp     = 1273
+#stdCellPinNoAp        = 0
+#stdCellPinCnt         = 1460
+#instTermValidViaApCnt = 0
+#macroGenAp            = 0
+#macroValidPlanarAp    = 0
+#macroValidViaAp       = 0
+#macroNoAp             = 0
+[INFO DRT-0166] Complete pin access.
+[INFO DRT-0267] cpu time = 00:00:06, elapsed time = 00:00:03, memory = 104.62 (MB), peak = 104.27 (MB)
+
+[INFO DRT-0157] Number of guides:     3045
+
+[INFO DRT-0169] Post process guides.
+[INFO DRT-0176] GCELLGRID X 0 DO 15 STEP 5700 ;
+[INFO DRT-0177] GCELLGRID Y 0 DO 15 STEP 5700 ;
+[INFO DRT-0028]   Complete active.
+[INFO DRT-0028]   Complete Fr_VIA.
+[INFO DRT-0028]   Complete metal1.
+[INFO DRT-0028]   Complete via1.
+[INFO DRT-0028]   Complete metal2.
+[INFO DRT-0028]   Complete via2.
+[INFO DRT-0028]   Complete metal3.
+[INFO DRT-0028]   Complete via3.
+[INFO DRT-0028]   Complete metal4.
+[INFO DRT-0028]   Complete via4.
+[INFO DRT-0028]   Complete metal5.
+[INFO DRT-0028]   Complete via5.
+[INFO DRT-0028]   Complete metal6.
+[INFO DRT-0028]   Complete via6.
+[INFO DRT-0028]   Complete metal7.
+[INFO DRT-0028]   Complete via7.
+[INFO DRT-0028]   Complete metal8.
+[INFO DRT-0028]   Complete via8.
+[INFO DRT-0028]   Complete metal9.
+[INFO DRT-0028]   Complete via9.
+[INFO DRT-0028]   Complete metal10.
+[INFO DRT-0178] Init guide query.
+[INFO DRT-0035]   Complete active (guide).
+[INFO DRT-0035]   Complete Fr_VIA (guide).
+[INFO DRT-0035]   Complete metal1 (guide).
+[INFO DRT-0035]   Complete via1 (guide).
+[INFO DRT-0035]   Complete metal2 (guide).
+[INFO DRT-0035]   Complete via2 (guide).
+[INFO DRT-0035]   Complete metal3 (guide).
+[INFO DRT-0035]   Complete via3 (guide).
+[INFO DRT-0035]   Complete metal4 (guide).
+[INFO DRT-0035]   Complete via4 (guide).
+[INFO DRT-0035]   Complete metal5 (guide).
+[INFO DRT-0035]   Complete via5 (guide).
+[INFO DRT-0035]   Complete metal6 (guide).
+[INFO DRT-0035]   Complete via6 (guide).
+[INFO DRT-0035]   Complete metal7 (guide).
+[INFO DRT-0035]   Complete via7 (guide).
+[INFO DRT-0035]   Complete metal8 (guide).
+[INFO DRT-0035]   Complete via8 (guide).
+[INFO DRT-0035]   Complete metal9 (guide).
+[INFO DRT-0035]   Complete via9 (guide).
+[INFO DRT-0035]   Complete metal10 (guide).
+[INFO DRT-0036] active guide region query size = 0.
+[INFO DRT-0036] FR_VIA guide region query size = 0.
+[INFO DRT-0036] metal1 guide region query size = 1096.
+[INFO DRT-0036] via1 guide region query size = 0.
+[INFO DRT-0036] metal2 guide region query size = 857.
+[INFO DRT-0036] via2 guide region query size = 0.
+[INFO DRT-0036] metal3 guide region query size = 401.
+[INFO DRT-0036] via3 guide region query size = 0.
+[INFO DRT-0036] metal4 guide region query size = 55.
+[INFO DRT-0036] via4 guide region query size = 0.
+[INFO DRT-0036] metal5 guide region query size = 44.
+[INFO DRT-0036] via5 guide region query size = 0.
+[INFO DRT-0036] metal6 guide region query size = 17.
+[INFO DRT-0036] via6 guide region query size = 0.
+[INFO DRT-0036] metal7 guide region query size = 0.
+[INFO DRT-0036] via7 guide region query size = 0.
+[INFO DRT-0036] metal8 guide region query size = 0.
+[INFO DRT-0036] via8 guide region query size = 0.
+[INFO DRT-0036] metal9 guide region query size = 0.
+[INFO DRT-0036] via9 guide region query size = 0.
+[INFO DRT-0036] metal10 guide region query size = 0.
+[INFO DRT-0179] Init gr pin query.
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 106.88 (MB), peak = 106.52 (MB)
+[INFO DRT-0245] skipped writing guide updates to database.
+[INFO DRT-0181] Start track assignment.
+[INFO DRT-0184] Done with 929 vertical wires in 1 frboxes and 1541 horizontal wires in 1 frboxes.
+[INFO DRT-0186] Done with 227 vertical wires in 1 frboxes and 249 horizontal wires in 1 frboxes.
+[INFO DRT-0182] Complete track assignment.
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 109.51 (MB), peak = 109.16 (MB)
+[INFO DRT-0187] Start routing data preparation.
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 109.57 (MB), peak = 109.16 (MB)
+[INFO DRT-0194] Start detail routing.
+[INFO DRT-0195] Start 0th optimization iteration.
+    Completing 10% with 0 violations.
+    elapsed time = 00:00:00, memory = 111.95 (MB).
+    Completing 20% with 0 violations.
+    elapsed time = 00:00:00, memory = 111.95 (MB).
+    Completing 30% with 0 violations.
+    elapsed time = 00:00:00, memory = 125.95 (MB).
+    Completing 40% with 0 violations.
+    elapsed time = 00:00:00, memory = 129.95 (MB).
+    Completing 50% with 4 violations.
+    elapsed time = 00:00:00, memory = 146.01 (MB).
+    Completing 60% with 4 violations.
+    elapsed time = 00:00:03, memory = 140.01 (MB).
+    Completing 70% with 18 violations.
+    elapsed time = 00:00:03, memory = 140.01 (MB).
+    Completing 80% with 18 violations.
+    elapsed time = 00:00:03, memory = 140.01 (MB).
+    Completing 100% with 32 violations.
+    elapsed time = 00:00:04, memory = 142.01 (MB).
+[INFO DRT-0199]   Number of violations = 71.
+Viol/Layer      metal2 metal3 metal4 metal5 metal6
+Metal Spacing        1      0      0      0      0
+Recheck             13     18      3      3      2
+Short               21     10      0      0      0
+[INFO DRT-0267] cpu time = 00:00:04, elapsed time = 00:00:05, memory = 154.66 (MB), peak = 550.31 (MB)
+Total wire length = 3057 um.
+Total wire length on LAYER metal1 = 0 um.
+Total wire length on LAYER metal2 = 1426 um.
+Total wire length on LAYER metal3 = 1435 um.
+Total wire length on LAYER metal4 = 79 um.
+Total wire length on LAYER metal5 = 61 um.
+Total wire length on LAYER metal6 = 54 um.
+Total wire length on LAYER metal7 = 0 um.
+Total wire length on LAYER metal8 = 0 um.
+Total wire length on LAYER metal9 = 0 um.
+Total wire length on LAYER metal10 = 0 um.
+Total number of vias = 2781.
+Up-via summary (total 2781):
+
+---------------
+ active       0
+ metal1    1429
+ metal2    1229
+ metal3      65
+ metal4      43
+ metal5      15
+ metal6       0
+ metal7       0
+ metal8       0
+ metal9       0
+---------------
+       2781
+
+
+[INFO DRT-0195] Start 1st optimization iteration.
+    Completing 10% with 71 violations.
+    elapsed time = 00:00:00, memory = 154.66 (MB).
+    Completing 20% with 71 violations.
+    elapsed time = 00:00:00, memory = 154.66 (MB).
+    Completing 30% with 71 violations.
+    elapsed time = 00:00:00, memory = 154.66 (MB).
+    Completing 40% with 71 violations.
+    elapsed time = 00:00:00, memory = 154.66 (MB).
+    Completing 50% with 71 violations.
+    elapsed time = 00:00:00, memory = 154.66 (MB).
+    Completing 60% with 71 violations.
+    elapsed time = 00:00:00, memory = 154.66 (MB).
+    Completing 70% with 62 violations.
+    elapsed time = 00:00:00, memory = 154.66 (MB).
+    Completing 80% with 62 violations.
+    elapsed time = 00:00:01, memory = 154.66 (MB).
+    Completing 100% with 12 violations.
+    elapsed time = 00:00:03, memory = 158.66 (MB).
+[INFO DRT-0199]   Number of violations = 12.
+Viol/Layer      metal2
+Metal Spacing        2
+Short               10
+[INFO DRT-0267] cpu time = 00:00:05, elapsed time = 00:00:05, memory = 164.73 (MB), peak = 554.38 (MB)
+Total wire length = 3008 um.
+Total wire length on LAYER metal1 = 0 um.
+Total wire length on LAYER metal2 = 1416 um.
+Total wire length on LAYER metal3 = 1407 um.
+Total wire length on LAYER metal4 = 71 um.
+Total wire length on LAYER metal5 = 58 um.
+Total wire length on LAYER metal6 = 54 um.
+Total wire length on LAYER metal7 = 0 um.
+Total wire length on LAYER metal8 = 0 um.
+Total wire length on LAYER metal9 = 0 um.
+Total wire length on LAYER metal10 = 0 um.
+Total number of vias = 2736.
+Up-via summary (total 2736):
+
+---------------
+ active       0
+ metal1    1428
+ metal2    1190
+ metal3      60
+ metal4      43
+ metal5      15
+ metal6       0
+ metal7       0
+ metal8       0
+ metal9       0
+---------------
+       2736
+
+
+[INFO DRT-0195] Start 2nd optimization iteration.
+    Completing 10% with 12 violations.
+    elapsed time = 00:00:00, memory = 164.73 (MB).
+    Completing 20% with 12 violations.
+    elapsed time = 00:00:00, memory = 164.73 (MB).
+    Completing 30% with 12 violations.
+    elapsed time = 00:00:00, memory = 164.73 (MB).
+    Completing 40% with 12 violations.
+    elapsed time = 00:00:00, memory = 164.73 (MB).
+    Completing 50% with 13 violations.
+    elapsed time = 00:00:00, memory = 164.73 (MB).
+    Completing 60% with 13 violations.
+    elapsed time = 00:00:01, memory = 164.73 (MB).
+    Completing 70% with 14 violations.
+    elapsed time = 00:00:01, memory = 164.73 (MB).
+    Completing 80% with 14 violations.
+    elapsed time = 00:00:01, memory = 164.73 (MB).
+    Completing 100% with 10 violations.
+    elapsed time = 00:00:03, memory = 160.73 (MB).
+[INFO DRT-0199]   Number of violations = 10.
+Viol/Layer      metal2
+Metal Spacing        1
+Short                9
+[INFO DRT-0267] cpu time = 00:00:03, elapsed time = 00:00:04, memory = 162.73 (MB), peak = 554.38 (MB)
+Total wire length = 3011 um.
+Total wire length on LAYER metal1 = 0 um.
+Total wire length on LAYER metal2 = 1416 um.
+Total wire length on LAYER metal3 = 1414 um.
+Total wire length on LAYER metal4 = 68 um.
+Total wire length on LAYER metal5 = 57 um.
+Total wire length on LAYER metal6 = 54 um.
+Total wire length on LAYER metal7 = 0 um.
+Total wire length on LAYER metal8 = 0 um.
+Total wire length on LAYER metal9 = 0 um.
+Total wire length on LAYER metal10 = 0 um.
+Total number of vias = 2751.
+Up-via summary (total 2751):
+
+---------------
+ active       0
+ metal1    1431
+ metal2    1202
+ metal3      60
+ metal4      43
+ metal5      15
+ metal6       0
+ metal7       0
+ metal8       0
+ metal9       0
+---------------
+       2751
+
+
+[INFO DRT-0195] Start 3rd guides tiles iteration.
+    Completing 10% with 10 violations.
+    elapsed time = 00:00:00, memory = 162.73 (MB).
+    Completing 30% with 10 violations.
+    elapsed time = 00:00:00, memory = 162.73 (MB).
+    Completing 50% with 10 violations.
+    elapsed time = 00:00:00, memory = 162.73 (MB).
+    Completing 60% with 0 violations.
+    elapsed time = 00:00:00, memory = 162.73 (MB).
+    Completing 80% with 0 violations.
+    elapsed time = 00:00:00, memory = 162.73 (MB).
+    Completing 100% with 0 violations.
+    elapsed time = 00:00:00, memory = 162.73 (MB).
+[INFO DRT-0199]   Number of violations = 0.
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 554.73 (MB), peak = 554.38 (MB)
+Total wire length = 3012 um.
+Total wire length on LAYER metal1 = 0 um.
+Total wire length on LAYER metal2 = 1407 um.
+Total wire length on LAYER metal3 = 1419 um.
+Total wire length on LAYER metal4 = 73 um.
+Total wire length on LAYER metal5 = 57 um.
+Total wire length on LAYER metal6 = 54 um.
+Total wire length on LAYER metal7 = 0 um.
+Total wire length on LAYER metal8 = 0 um.
+Total wire length on LAYER metal9 = 0 um.
+Total wire length on LAYER metal10 = 0 um.
+Total number of vias = 2766.
+Up-via summary (total 2766):
+
+---------------
+ active       0
+ metal1    1430
+ metal2    1216
+ metal3      62
+ metal4      43
+ metal5      15
+ metal6       0
+ metal7       0
+ metal8       0
+ metal9       0
+---------------
+       2766
+
+
+[INFO DRT-0198] Complete detail routing.
+Total wire length = 3012 um.
+Total wire length on LAYER metal1 = 0 um.
+Total wire length on LAYER metal2 = 1407 um.
+Total wire length on LAYER metal3 = 1419 um.
+Total wire length on LAYER metal4 = 73 um.
+Total wire length on LAYER metal5 = 57 um.
+Total wire length on LAYER metal6 = 54 um.
+Total wire length on LAYER metal7 = 0 um.
+Total wire length on LAYER metal8 = 0 um.
+Total wire length on LAYER metal9 = 0 um.
+Total wire length on LAYER metal10 = 0 um.
+Total number of vias = 2766.
+Up-via summary (total 2766):
+
+---------------
+ active       0
+ metal1    1430
+ metal2    1216
+ metal3      62
+ metal4      43
+ metal5      15
+ metal6       0
+ metal7       0
+ metal8       0
+ metal9       0
+---------------
+       2766
+
+
+[INFO DRT-0267] cpu time = 00:00:14, elapsed time = 00:00:15, memory = 554.79 (MB), peak = 554.51 (MB)
+
+[INFO DRT-0180] Post processing.
+[INFO DRT-0501] Runtime: 19.61s
+Took 20 seconds: detailed_route -output_drc /home/userone/sa_proj/build/orfs/reports/nangate45/exp/mul_C_t1p5/5_route_drc.rpt -output_maze /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/maze.log -droute_end_iter 64 -verbose 1 -drc_report_iter_step 5
+[WARNING GRT-0246] No diode with LEF class CORE ANTENNACELL found.
+[INFO ANT-0002] Found 0 net violations.
+[INFO ANT-0001] Found 0 pin violations.
+[INFO ANT-0002] Found 0 net violations.
+[INFO ANT-0001] Found 0 pin violations.
+Design area 721 um^2 42% utilization.
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/5_2_route.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/5_2_route.odb
+Elapsed time: 0:20.51[h:]min:sec. CPU time: user 17.18 sys 4.86 (107%). Peak memory: 571016KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+5_2_route              .odb         20       22     1.07      557 b6968bf055
+5_2_route              .sdc                                       c9471edc82
+/opt/eda-open/current/flow/scripts/flow.sh 5_3_fillcell fillcell
+Running fillcell.tcl, stage 5_3_fillcell
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/5_2_route.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/5_2_route.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+filler_placement "FILLCELL_X1 FILLCELL_X2 FILLCELL_X4 FILLCELL_X8 FILLCELL_X16 FILLCELL_X32"
+[INFO DPL-0001] Placed 539 filler instances.
+Design area 721 um^2 42% utilization.
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/5_3_fillcell.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/5_3_fillcell.odb
+Elapsed time: 0:00.43[h:]min:sec. CPU time: user 0.32 sys 0.08 (91%). Peak memory: 105552KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+5_3_fillcell           .odb          0        0     0.93      103 737b79c8f3
+5_3_fillcell           .sdc                                       c9471edc82
+cp /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/5_3_fillcell.sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/5_route.sdc
+cp /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/5_3_fillcell.odb /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/5_route.odb
+/opt/eda-open/current/flow/scripts/flow.sh 6_1_fill density_fill
+Running density_fill.tcl, stage 6_1_fill
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/5_route.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/5_route.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+exec cp /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/5_route.sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/6_1_fill.sdc
+exec cp /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/5_route.odb /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/6_1_fill.odb
+Elapsed time: 0:00.53[h:]min:sec. CPU time: user 0.36 sys 0.14 (94%). Peak memory: 104056KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+6_1_fill               .odb          0        0     0.94      101 737b79c8f3
+6_1_fill               .sdc                                       c9471edc82
+/opt/eda-open/current/flow/scripts/flow.sh 6_report final_report
+Running final_report.tcl, stage 6_report
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/6_1_fill.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/6_1_fill.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/6_final.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/6_final.odb
+Deleted 0 routing obstructions
+Elapsed time: 0:00.24[h:]min:sec. CPU time: user 0.22 sys 0.02 (98%). Peak memory: 23076KB.
+Global output passed lec test
+[INFO RCX-0431] Defined process_corner X with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner X
+[INFO RCX-0435] Reading extraction model file /opt/eda-open/current/flow/platforms/nangate45/rcx_patterns.rules ...
+[INFO RCX-0436] RC segment generation exp_mulr (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 1536 rc segments
+[INFO RCX-0439] Coupling Cap extraction exp_mulr ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 49% of 2508 wires extracted
+[INFO RCX-0442] 100% of 2508 wires extracted
+[INFO RCX-0045] Extract 508 nets, 2007 rsegs, 2007 caps, 3285 ccs
+[INFO RCX-0443] 508 nets finished
+[INFO PSM-0040] All shapes on net VDD are connected.
+[INFO PSM-0073] Using bump pattern on metal4 with x-pitch 140.0000um, y-pitch 140.0000um, and size 70.0000um with a reduction factor of 3x.
+########## IR report #################
+Net              : VDD
+Corner           : default
+Total power      : 5.93e-04 W
+Supply voltage   : 1.10e+00 V
+Worstcase voltage: 1.10e+00 V
+Average voltage  : 1.10e+00 V
+Average IR drop  : 3.73e-04 V
+Worstcase IR drop: 9.85e-04 V
+Percentage drop  : 0.09 %
+######################################
+[INFO PSM-0040] All shapes on net VSS are connected.
+[INFO PSM-0073] Using bump pattern on metal7 with x-pitch 140.0000um, y-pitch 140.0000um, and size 70.0000um with a reduction factor of 3x.
+########## IR report #################
+Net              : VSS
+Corner           : default
+Total power      : 5.93e-04 W
+Supply voltage   : 0.00e+00 V
+Worstcase voltage: 5.40e-04 V
+Average voltage  : 3.41e-04 V
+Average IR drop  : 3.41e-04 V
+Worstcase IR drop: 5.40e-04 V
+Percentage drop  : 0.05 %
+######################################
+Cell type report:                       Count       Area
+  Fill cell                               539     983.40
+  Tap cell                                 58      15.43
+  Clock buffer                              5       6.65
+  Timing Repair Buffer                     36      28.73
+  Inverter                                 41      21.81
+  Sequential cell                          36     162.79
+  Multi-Input combinational cell          283     485.98
+  Total                                   998    1704.79
+Report metrics stage 6, finish...
+
+==========================================================================
+finish report_design_area
+--------------------------------------------------------------------------
+Design area 721 um^2 42% utilization.
+Elapsed time: 0:06.43[h:]min:sec. CPU time: user 3.44 sys 1.85 (82%). Peak memory: 189408KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+6_report                             0        0     1.00       22 N/A
+cp /opt/eda-open/current/flow/platforms/nangate45/lef/NangateOpenCellLibrary.tech.lef /home/userone/sa_proj/build/orfs/objects/nangate45/exp/mul_C_t1p5/klayout_tech.lef
+/opt/eda-open/python-env-20261204/bin/python3 /opt/eda-open/current/flow/util/generate_klayout_tech.py \
+	--template /opt/eda-open/current/flow/platforms/nangate45/FreePDK45.lyt \
+	--output /home/userone/sa_proj/build/orfs/objects/nangate45/exp/mul_C_t1p5/klayout.lyt \
+	--lef-files /home/userone/sa_proj/build/orfs/objects/nangate45/exp/mul_C_t1p5/klayout_tech.lef /opt/eda-open/current/flow/platforms/nangate45/lef/NangateOpenCellLibrary.macro.mod.lef   \
+	--map-files  \
+	
+/opt/eda-open/python-env-20261204/bin/python3 /opt/eda-open/current/flow/scripts/run_command.py --log /home/userone/sa_proj/build/orfs/logs/nangate45/exp/mul_C_t1p5/6_1_merge.log --tee -- \
+        /opt/eda-open/python-env-20261204/bin/python3 /opt/eda-open/current/flow/util/def2stream.py \
+        --design-name=exp_mulr \
+        --in-def=/home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/6_final.def \
+        --in-files="/opt/eda-open/current/flow/platforms/nangate45/gds/NangateOpenCellLibrary.gds  " \
+        --seal-file="" \
+        --out-file=/home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/6_1_merged.gds \
+        --tech-file=/home/userone/sa_proj/build/orfs/objects/nangate45/exp/mul_C_t1p5/klayout.lyt \
+        --layer-map=
+Warning: DEF UNITS does not match reader DBU (DEF UNITS is 2000 and corresponds to a DBU of 0.0005, but reader DBU is set to 0.0001) (line=5, cell=, file=6_final.def)
+[INFO] Reporting cells prior to loading DEF ...
+	/opt/eda-open/current/flow/platforms/nangate45/gds/NangateOpenCellLibrary.gds
+[INFO] GDS_ALLOW_EMPTY=fakeram.*
+[INFO] All LEF cells have matching GDS/OAS cells
+[INFO] No orphan cells in the final layout
+Elapsed time: 0:00.28[h:]min:sec. CPU time: user 0.23 sys 0.05 (98%). Peak memory: 95552KB.
+cp /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/6_1_merged.gds /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/6_final.gds
+/home/userone/sa_proj/build/orfs/logs/nangate45/exp/mul_C_t1p5
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+1_1_yosys_canonicalize .rtlil        0        0     0.89       45 6f2f811c3b
+1_2_yosys              .v            1        1     0.80       48 a8db130736
+1_2_yosys              .sdc                                       847506dd39
+1_synth                .odb          0        1     1.31      103 b8230447f8
+1_synth                .sdc                                       622bb9b3b6
+2_1_floorplan          .odb          2        3     1.38      138 ebdb858d84
+2_1_floorplan          .sdc                                       622bb9b3b6
+2_2_floorplan_macro    .odb          1       10     6.11      102 ebdb858d84
+2_2_floorplan_macro    .sdc                                       622bb9b3b6
+2_3_floorplan_tapcell  .odb          0        1     1.43      102 01467a8766
+2_3_floorplan_tapcell  .sdc                                       622bb9b3b6
+2_4_floorplan_pdn      .odb          0        0     0.73      104 17fc03722e
+2_4_floorplan_pdn      .sdc                                       622bb9b3b6
+3_1_place_gp_skip_io   .odb          1        1     0.50      103 c7a1e965cf
+3_1_place_gp_skip_io   .sdc                                       622bb9b3b6
+3_2_place_iop          .odb          1        0     0.35      102 6b3690c9a2
+3_2_place_iop          .sdc                                       622bb9b3b6
+3_3_place_gp           .odb          3        4     1.39      238 efdf0e2c55
+3_3_place_gp           .sdc                                       622bb9b3b6
+3_4_place_resized      .odb          4        2     0.38      227 efdf0e2c55
+3_4_place_resized      .sdc                                       622bb9b3b6
+3_5_place_dp           .odb          2        4     1.67      225 56c385eeb5
+3_5_place_dp           .sdc                                       622bb9b3b6
+4_1_cts                .odb          0        0     1.00       22 a6eecb211b
+4_1_cts                .sdc                                       c9471edc82
+4_rsz_lec                            0        0     1.00       22 N/A
+5_1_grt                .odb          8       18     2.25      152 9de549697c
+5_1_grt                .sdc                                       c9471edc82
+5_2_route              .odb         20       22     1.07      557 b6968bf055
+5_2_route              .sdc                                       c9471edc82
+5_3_fillcell           .odb          0        0     0.93      103 737b79c8f3
+5_3_fillcell           .sdc                                       c9471edc82
+6_1_fill               .odb          0        0     0.94      101 737b79c8f3
+6_1_fill               .sdc                                       c9471edc82
+6_1_merge                            0        0     1.00       93 N/A
+6_final_lec            .v            0        0     1.00       22 ca48762b14
+6_report                             0        0     1.00       22 N/A
+write_binary_libs                    0        0     1.00       83 N/A
+Total                               43       71     1.38      557

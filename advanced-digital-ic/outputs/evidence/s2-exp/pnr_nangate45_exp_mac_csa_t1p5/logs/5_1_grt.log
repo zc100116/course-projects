@@ -1,0 +1,484 @@
+OpenROAD 93e80ff 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mac_csa_t1p5/4_cts.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/mac_csa_t1p5/4_cts.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+pin_access
+[INFO DRT-0149] Reading tech and libs.
+
+Units:                2000
+Number of layers:     21
+Number of macros:     135
+Number of vias:       33
+Number of viarulegen: 19
+
+[INFO DRT-0150] Reading design.
+
+Design:                   exp_mac
+Die area:                 ( 0 0 ) ( 139000 139000 )
+Number of track patterns: 20
+Number of DEF vias:       0
+Number of components:     1091
+Number of terminals:      54
+Number of snets:          2
+Number of nets:           1251
+
+[INFO DRT-0167] List of default vias:
+  Layer via2
+    default via: via2_5
+  Layer via3
+    default via: via3_2
+  Layer via4
+    default via: via4_0
+  Layer via5
+    default via: via5_0
+  Layer via6
+    default via: via6_0
+  Layer via7
+    default via: via7_0
+  Layer via8
+    default via: via8_0
+  Layer via9
+    default via: via9_0
+[INFO DRT-0162] Library cell analysis.
+[INFO DRT-0163] Instance analysis.
+[INFO DRT-0164] Number of unique instances = 75.
+[INFO DRT-0168] Init region query.
+[INFO DRT-0024]   Complete active.
+[INFO DRT-0024]   Complete Fr_VIA.
+[INFO DRT-0024]   Complete metal1.
+[INFO DRT-0024]   Complete via1.
+[INFO DRT-0024]   Complete metal2.
+[INFO DRT-0024]   Complete via2.
+[INFO DRT-0024]   Complete metal3.
+[INFO DRT-0024]   Complete via3.
+[INFO DRT-0024]   Complete metal4.
+[INFO DRT-0024]   Complete via4.
+[INFO DRT-0024]   Complete metal5.
+[INFO DRT-0024]   Complete via5.
+[INFO DRT-0024]   Complete metal6.
+[INFO DRT-0024]   Complete via6.
+[INFO DRT-0024]   Complete metal7.
+[INFO DRT-0024]   Complete via7.
+[INFO DRT-0024]   Complete metal8.
+[INFO DRT-0024]   Complete via8.
+[INFO DRT-0024]   Complete metal9.
+[INFO DRT-0024]   Complete via9.
+[INFO DRT-0024]   Complete metal10.
+[INFO DRT-0033] active shape region query size = 0.
+[INFO DRT-0033] FR_VIA shape region query size = 0.
+[INFO DRT-0033] metal1 shape region query size = 21156.
+[INFO DRT-0033] via1 shape region query size = 360.
+[INFO DRT-0033] metal2 shape region query size = 240.
+[INFO DRT-0033] via2 shape region query size = 360.
+[INFO DRT-0033] metal3 shape region query size = 240.
+[INFO DRT-0033] via3 shape region query size = 360.
+[INFO DRT-0033] metal4 shape region query size = 148.
+[INFO DRT-0033] via4 shape region query size = 230.
+[INFO DRT-0033] metal5 shape region query size = 81.
+[INFO DRT-0033] via5 shape region query size = 230.
+[INFO DRT-0033] metal6 shape region query size = 65.
+[INFO DRT-0033] via6 shape region query size = 92.
+[INFO DRT-0033] metal7 shape region query size = 32.
+[INFO DRT-0033] via7 shape region query size = 0.
+[INFO DRT-0033] metal8 shape region query size = 0.
+[INFO DRT-0033] via8 shape region query size = 0.
+[INFO DRT-0033] metal9 shape region query size = 0.
+[INFO DRT-0033] via9 shape region query size = 0.
+[INFO DRT-0033] metal10 shape region query size = 0.
+[INFO DRT-0165] Start pin access.
+[INFO DRT-0078]   Complete 435 pins.
+[INFO DRT-0081]   Complete 75 unique inst patterns.
+[INFO DRT-0084]   Complete 615 groups.
+#scanned instances     = 1091
+#unique  instances     = 75
+#stdCellGenAp          = 2227
+#stdCellValidPlanarAp  = 0
+#stdCellValidViaAp     = 1630
+#stdCellPinNoAp        = 0
+#stdCellPinCnt         = 3584
+#instTermValidViaApCnt = 0
+#macroGenAp            = 0
+#macroValidPlanarAp    = 0
+#macroValidViaAp       = 0
+#macroNoAp             = 0
+[INFO DRT-0166] Complete pin access.
+[INFO DRT-0267] cpu time = 00:00:13, elapsed time = 00:00:07, memory = 106.84 (MB), peak = 106.27 (MB)
+Took 8 seconds: pin_access
+set_global_routing_layer_adjustment metal2 0.25
+set_global_routing_layer_adjustment metal3 0.25
+set_global_routing_layer_adjustment metal4 0.125
+set_global_routing_layer_adjustment metal5 0.125
+set_global_routing_layer_adjustment metal6 0.125
+set_global_routing_layer_adjustment metal7 0.125
+set_global_routing_layer_adjustment metal8 0.125
+set_global_routing_layer_adjustment metal9 0.125
+set_global_routing_layer_adjustment metal10 0.125
+global_route -congestion_report_file /home/userone/sa_proj/build/orfs/reports/nangate45/exp/mac_csa_t1p5/congestion.rpt -congestion_iterations 10 -congestion_report_iter_step 5 -verbose -use_cugr
+[INFO GRT-0020] Min routing layer: metal2
+[INFO GRT-0021] Max routing layer: metal10
+[INFO GRT-0022] Global adjustment: 0%
+[INFO GRT-0023] Grid origin: (0, 0)
+[INFO GRT-0088] Layer metal1  Track-Pitch = 0.1400  line-2-Via Pitch: 0.1350
+[INFO GRT-0088] Layer metal2  Track-Pitch = 0.1900  line-2-Via Pitch: 0.1400
+[INFO GRT-0088] Layer metal3  Track-Pitch = 0.1400  line-2-Via Pitch: 0.1400
+[INFO GRT-0088] Layer metal4  Track-Pitch = 0.2800  line-2-Via Pitch: 0.2800
+[INFO GRT-0088] Layer metal5  Track-Pitch = 0.2800  line-2-Via Pitch: 0.2800
+[INFO GRT-0088] Layer metal6  Track-Pitch = 0.2800  line-2-Via Pitch: 0.2800
+[INFO GRT-0088] Layer metal7  Track-Pitch = 0.8000  line-2-Via Pitch: 0.8000
+[INFO GRT-0088] Layer metal8  Track-Pitch = 0.8000  line-2-Via Pitch: 0.8000
+[INFO GRT-0088] Layer metal9  Track-Pitch = 1.6000  line-2-Via Pitch: 1.6000
+[INFO GRT-0088] Layer metal10 Track-Pitch = 1.6000  line-2-Via Pitch: 1.6000
+[INFO GRT-0003] Macros: 0
+[INFO GRT-0004] Blockages: 0
+[INFO GRT-0019] Found 18 clock nets.
+[INFO GRT-0001] Minimum degree: 2
+[INFO GRT-0002] Maximum degree: 46
+Design statistics
+Nets:                1135
+Special nets:        2
+Routing layers:      10
+
+[INFO GRT-0053] Routing resources analysis:
+          Routing      Original      Derated      Resource
+Layer     Direction    Resources     Resources    Reduction (%)
+---------------------------------------------------------------
+metal1     Horizontal          0             0          0.00%
+metal2     Vertical         8306          6230          24.99%
+metal3     Horizontal      11253          8440          25.00%
+metal4     Vertical         5244          4589          12.49%
+metal5     Horizontal       5612          4911          12.49%
+metal6     Vertical         5639          4934          12.50%
+metal7     Horizontal       1335          1175          11.99%
+metal8     Vertical         1978          1731          12.49%
+metal9     Horizontal        989           883          10.72%
+metal10    Vertical          989           883          10.72%
+---------------------------------------------------------------
+
+Stage 1: Pattern routing.
+Routing statistics
+Wire length:           44366
+Total via count:       4733
+Total congestion:      0.00
+Min resource:          0.00
+Bottleneck:            (6, 1, 6)
+[INFO GRT-0130] CUGR congestion report:
+Layer   Dir     Resource     Wire Dmd      Via Dmd    Total Dmd  Usage (%)
+--------------------------------------------------------------------------
+metal1    H         0.00         0.00         0.00         0.00       0.00
+metal2    V      6229.62      1349.00       273.17      1622.17      26.04
+metal3    H      8439.73      1443.00       186.04      1629.04      19.30
+metal4    V      4588.50        94.00        15.04       109.04       2.38
+metal5    H      4910.77        77.50         9.55        87.05       1.77
+metal6    V      4934.40        24.50         3.60        28.10       0.57
+metal7    H      1175.01         0.00         0.00         0.00       0.00
+metal8    V      1730.75         0.00         0.00         0.00       0.00
+metal9    H       882.62         0.00         0.00         0.00       0.00
+metal10   V       882.62         0.00         0.00         0.00       0.00
+--------------------------------------------------------------------------
+Total           33774.03      2988.00       487.40      3475.40      10.29
+[INFO GRT-0018] Total wirelength: 14480 um
+[INFO GRT-0014] Routed nets: 1135
+[INFO GRT-0303] Global routing runtime = 00:00:00
+estimate_parasitics
+Perform buffer insertion and gate resizing...
+repair_design -verbose
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |      1266
+       10 |     +0.0% |       0 |       0 |             0 |      1256
+       20 |     +0.0% |       0 |       0 |             0 |      1246
+       30 |     +0.0% |       0 |       0 |             0 |      1236
+       40 |     +0.0% |       0 |       0 |             0 |      1226
+       50 |     +0.0% |       0 |       0 |             0 |      1216
+       60 |     +0.0% |       0 |       0 |             0 |      1206
+       70 |     +0.0% |       0 |       0 |             0 |      1196
+       80 |     +0.0% |       0 |       0 |             0 |      1186
+       90 |     +0.0% |       0 |       0 |             0 |      1176
+      100 |     +0.0% |       0 |       0 |             0 |      1166
+      110 |     +0.0% |       0 |       0 |             0 |      1156
+      120 |     +0.0% |       0 |       0 |             0 |      1146
+      130 |     +0.0% |       0 |       0 |             0 |      1136
+      140 |     +0.0% |       0 |       0 |             0 |      1126
+      150 |     +0.0% |       0 |       0 |             0 |      1116
+      160 |     +0.0% |       0 |       0 |             0 |      1106
+      170 |     +0.0% |       0 |       0 |             0 |      1096
+      180 |     +0.0% |       0 |       0 |             0 |      1086
+      190 |     +0.0% |       0 |       0 |             0 |      1076
+      200 |     +0.0% |       0 |       0 |             0 |      1066
+      210 |     +0.0% |       0 |       0 |             0 |      1056
+      220 |     +0.0% |       0 |       0 |             0 |      1046
+      230 |     +0.0% |       0 |       0 |             0 |      1036
+      240 |     +0.0% |       0 |       0 |             0 |      1026
+      250 |     +0.0% |       0 |       0 |             0 |      1016
+      260 |     +0.0% |       0 |       0 |             0 |      1006
+      270 |     +0.0% |       0 |       0 |             0 |       996
+      280 |     +0.0% |       0 |       0 |             0 |       986
+      290 |     +0.0% |       0 |       0 |             0 |       976
+      300 |     +0.0% |       0 |       0 |             0 |       966
+      310 |     +0.0% |       0 |       0 |             0 |       956
+      320 |     +0.0% |       0 |       0 |             0 |       946
+      330 |     +0.0% |       0 |       0 |             0 |       936
+      340 |     +0.0% |       0 |       0 |             0 |       926
+      350 |     +0.0% |       0 |       0 |             0 |       916
+      360 |     +0.0% |       0 |       0 |             0 |       906
+      370 |     +0.0% |       0 |       0 |             0 |       896
+      380 |     +0.0% |       0 |       0 |             0 |       886
+      390 |     +0.0% |       0 |       0 |             0 |       876
+      400 |     +0.0% |       0 |       0 |             0 |       866
+      410 |     +0.0% |       0 |       0 |             0 |       856
+      420 |     +0.0% |       0 |       0 |             0 |       846
+      430 |     +0.0% |       0 |       0 |             0 |       836
+      440 |     +0.0% |       0 |       0 |             0 |       826
+      450 |     +0.0% |       0 |       0 |             0 |       816
+      460 |     +0.0% |       0 |       0 |             0 |       806
+      470 |     +0.0% |       0 |       0 |             0 |       796
+      480 |     +0.0% |       0 |       0 |             0 |       786
+      490 |     +0.0% |       0 |       0 |             0 |       776
+      500 |     +0.0% |       0 |       0 |             0 |       766
+      510 |     +0.0% |       0 |       0 |             0 |       756
+      520 |     +0.0% |       0 |       0 |             0 |       746
+      530 |     +0.0% |       0 |       0 |             0 |       736
+      540 |     +0.0% |       0 |       0 |             0 |       726
+      550 |     +0.0% |       0 |       0 |             0 |       716
+      560 |     +0.0% |       0 |       0 |             0 |       706
+      570 |     +0.0% |       0 |       0 |             0 |       696
+      580 |     +0.0% |       0 |       0 |             0 |       686
+      590 |     +0.0% |       0 |       0 |             0 |       676
+      600 |     +0.0% |       0 |       0 |             0 |       666
+      610 |     +0.0% |       0 |       0 |             0 |       656
+      620 |     +0.0% |       0 |       0 |             0 |       646
+      630 |     +0.0% |       0 |       0 |             0 |       636
+      640 |     +0.0% |       0 |       0 |             0 |       626
+[WARNING RSZ-0104] Net _0770_ only has one pin. Check if it is intended to be dangling.
+      650 |     +0.0% |       0 |       0 |             0 |       616
+      660 |     +0.0% |       0 |       0 |             0 |       606
+      670 |     +0.0% |       0 |       0 |             0 |       596
+      680 |     +0.0% |       0 |       0 |             0 |       586
+      690 |     +0.0% |       0 |       0 |             0 |       576
+      700 |     +0.0% |       0 |       0 |             0 |       566
+      710 |     +0.0% |       0 |       0 |             0 |       556
+      720 |     +0.0% |       0 |       0 |             0 |       546
+      730 |     +0.0% |       0 |       0 |             0 |       536
+      740 |     +0.0% |       0 |       0 |             0 |       526
+      750 |     +0.0% |       0 |       0 |             0 |       516
+      760 |     +0.0% |       0 |       0 |             0 |       506
+      770 |     +0.0% |       0 |       0 |             0 |       496
+      780 |     +0.0% |       0 |       0 |             0 |       486
+      790 |     +0.0% |       0 |       0 |             0 |       476
+      800 |     +0.0% |       0 |       0 |             0 |       466
+      810 |     +0.0% |       0 |       0 |             0 |       456
+      820 |     +0.0% |       0 |       0 |             0 |       446
+      830 |     +0.0% |       0 |       0 |             0 |       436
+      840 |     +0.0% |       0 |       0 |             0 |       426
+      850 |     +0.0% |       0 |       0 |             0 |       416
+      860 |     +0.0% |       0 |       0 |             0 |       406
+      870 |     +0.0% |       0 |       0 |             0 |       396
+      880 |     +0.0% |       0 |       0 |             0 |       386
+      890 |     +0.0% |       0 |       0 |             0 |       376
+      900 |     +0.0% |       0 |       0 |             0 |       366
+      910 |     +0.0% |       0 |       0 |             0 |       356
+      920 |     +0.0% |       0 |       0 |             0 |       346
+      930 |     +0.0% |       0 |       0 |             0 |       336
+      940 |     +0.0% |       0 |       0 |             0 |       326
+      950 |     +0.0% |       0 |       0 |             0 |       316
+[WARNING RSZ-0104] Net _0755_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0756_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0754_ only has one pin. Check if it is intended to be dangling.
+      960 |     +0.0% |       0 |       0 |             0 |       306
+[WARNING RSZ-0104] Net _0758_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0759_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0760_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0761_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0762_ only has one pin. Check if it is intended to be dangling.
+      970 |     +0.0% |       0 |       0 |             0 |       296
+[WARNING RSZ-0104] Net _0763_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0649_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0753_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0744_ only has one pin. Check if it is intended to be dangling.
+      980 |     +0.0% |       0 |       0 |             0 |       286
+[WARNING RSZ-0104] Net _0742_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0741_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0740_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0739_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0738_ only has one pin. Check if it is intended to be dangling.
+      990 |     +0.0% |       0 |       0 |             0 |       276
+[WARNING RSZ-0104] Net _0737_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0714_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0671_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0672_ only has one pin. Check if it is intended to be dangling.
+     1000 |     +0.0% |       0 |       0 |             0 |       266
+[WARNING RSZ-0104] Net _0673_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0674_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0675_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0676_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0677_ only has one pin. Check if it is intended to be dangling.
+     1010 |     +0.0% |       0 |       0 |             0 |       256
+[WARNING RSZ-0104] Net _0757_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0751_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0678_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0651_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0652_ only has one pin. Check if it is intended to be dangling.
+     1020 |     +0.0% |       0 |       0 |             0 |       246
+[WARNING RSZ-0104] Net _0653_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0654_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0655_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0656_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0657_ only has one pin. Check if it is intended to be dangling.
+     1030 |     +0.0% |       0 |       0 |             0 |       236
+[WARNING RSZ-0104] Net _0658_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0750_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0660_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0679_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0661_ only has one pin. Check if it is intended to be dangling.
+     1040 |     +0.0% |       0 |       0 |             0 |       226
+[WARNING RSZ-0104] Net _0662_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0663_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0664_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0665_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0748_ only has one pin. Check if it is intended to be dangling.
+     1050 |     +0.0% |       0 |       0 |             0 |       216
+[WARNING RSZ-0104] Net _0667_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0668_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0669_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0670_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0680_ only has one pin. Check if it is intended to be dangling.
+     1060 |     +0.0% |       0 |       0 |             0 |       206
+[WARNING RSZ-0104] Net _0728_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0727_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0726_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0729_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0730_ only has one pin. Check if it is intended to be dangling.
+     1070 |     +0.0% |       0 |       0 |             0 |       196
+[WARNING RSZ-0104] Net _0731_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0732_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0752_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0713_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0734_ only has one pin. Check if it is intended to be dangling.
+     1080 |     +0.0% |       0 |       0 |             0 |       186
+[WARNING RSZ-0104] Net _0718_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0716_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0715_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0749_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0666_ only has one pin. Check if it is intended to be dangling.
+     1090 |     +0.0% |       0 |       0 |             0 |       176
+[WARNING RSZ-0104] Net _0724_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0712_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0711_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0659_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0707_ only has one pin. Check if it is intended to be dangling.
+     1100 |     +0.0% |       0 |       0 |             0 |       166
+[WARNING RSZ-0104] Net _0735_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0717_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0736_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0743_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0745_ only has one pin. Check if it is intended to be dangling.
+     1110 |     +0.0% |       0 |       0 |             0 |       156
+[WARNING RSZ-0104] Net _0719_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0720_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0721_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0723_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0722_ only has one pin. Check if it is intended to be dangling.
+     1120 |     +0.0% |       0 |       0 |             0 |       146
+[WARNING RSZ-0104] Net _0725_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0733_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0702_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0703_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0704_ only has one pin. Check if it is intended to be dangling.
+     1130 |     +0.0% |       0 |       0 |             0 |       136
+[WARNING RSZ-0104] Net _0705_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0706_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0747_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0708_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0650_ only has one pin. Check if it is intended to be dangling.
+     1140 |     +0.0% |       0 |       0 |             0 |       126
+[WARNING RSZ-0104] Net _0681_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0709_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0682_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0683_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0684_ only has one pin. Check if it is intended to be dangling.
+     1150 |     +0.0% |       0 |       0 |             0 |       116
+[WARNING RSZ-0104] Net _0685_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0686_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0687_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0688_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0689_ only has one pin. Check if it is intended to be dangling.
+     1160 |     +0.0% |       0 |       0 |             0 |       106
+[WARNING RSZ-0104] Net _0690_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0691_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0710_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0692_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0693_ only has one pin. Check if it is intended to be dangling.
+     1170 |     +0.0% |       0 |       0 |             0 |        96
+[WARNING RSZ-0104] Net _0694_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0695_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0696_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0697_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0698_ only has one pin. Check if it is intended to be dangling.
+     1180 |     +0.0% |       0 |       0 |             0 |        86
+[WARNING RSZ-0104] Net _0699_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0700_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0701_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0746_ only has one pin. Check if it is intended to be dangling.
+     1190 |     +0.0% |       0 |       0 |             0 |        76
+     1200 |     +0.0% |       0 |       0 |             0 |        66
+     1210 |     +0.0% |       0 |       0 |             0 |        56
+     1220 |     +0.0% |       0 |       0 |             0 |        46
+     1230 |     +0.0% |       0 |       0 |             0 |        36
+     1240 |     +0.0% |       0 |       0 |             0 |        26
+     1250 |     +0.0% |       0 |       0 |             0 |        16
+     1260 |     +0.0% |       0 |       0 |             0 |         6
+    final |     +0.0% |       0 |       0 |             0 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0504] Runtime: 0.31s
+global_route -start_incremental
+detailed_placement -quiet
+[INFO DPL-0009] Utilization: 42.1%
+[INFO DPL-0501] Legalized with 0 moves: displacement total 0.0 u, max 0.0 u; HPWL 7036.0 -> 7036.0 u (+0.0 %).
+[INFO DPL-0500] Runtime: 0.01s
+global_route -end_incremental -congestion_report_file /home/userone/sa_proj/build/orfs/reports/nangate45/exp/mac_csa_t1p5/congestion_post_repair_design.rpt
+Repair setup and hold violations...
+estimate_parasitics
+repair_timing -setup_margin 0 -hold_margin 0 -repair_tns 100 -verbose
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
+[INFO RSZ-0098] No setup violations found
+[INFO RSZ-0505] Runtime: 0.12s
+[INFO RSZ-0033] No hold violations found.
+[INFO RSZ-0506] Runtime: 0.00s
+global_route -start_incremental
+detailed_placement -quiet
+[INFO DPL-0009] Utilization: 42.1%
+[INFO DPL-0501] Legalized with 0 moves: displacement total 0.0 u, max 0.0 u; HPWL 7036.0 -> 7036.0 u (+0.0 %).
+[INFO DPL-0500] Runtime: 0.01s
+check_placement -placeable -verbose
+global_route -end_incremental -congestion_report_file /home/userone/sa_proj/build/orfs/reports/nangate45/exp/mac_csa_t1p5/congestion_post_repair_timing.rpt
+estimate_parasitics
+Repair antennas...
+[WARNING GRT-0246] No diode with LEF class CORE ANTENNACELL found.
+check_placement -placeable -verbose
+[INFO ANT-0002] Found 0 net violations.
+[INFO ANT-0001] Found 0 pin violations.
+Estimate parasitics...
+estimate_parasitics
+Report metrics stage 5, global route...
+
+==========================================================================
+global route report_design_area
+--------------------------------------------------------------------------
+Design area 1864 um^2 42% utilization.
+[INFO FLW-0007] clock core_clock period 1.500000
+[INFO FLW-0008] Clock core_clock period 0.869
+[INFO FLW-0009] Clock core_clock slack 0.585
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/mac_csa_t1p5/updated_clks.sdc
+[INFO FLW-0011] Path endpoint path count 345
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/mac_csa_t1p5/5_1_grt.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mac_csa_t1p5/5_1_grt.odb
+Elapsed time: 0:10.07[h:]min:sec. CPU time: user 14.28 sys 4.89 (190%). Peak memory: 166080KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+5_1_grt                .odb         10       19     1.90      162 6ecd9fd0b3
+5_1_grt                .sdc                                       e00691e946

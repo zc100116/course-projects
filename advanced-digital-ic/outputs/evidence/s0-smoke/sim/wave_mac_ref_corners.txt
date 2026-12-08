@@ -1,0 +1,2 @@
+GTKWave screenshot of mac_ref.fst, 25-350 ns
+corner operands in UU/US/SU/SS modes

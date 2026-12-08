@@ -1,0 +1,16 @@
+OpenROAD 93e80ff 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/5_route.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/5_route.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+exec cp /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/5_route.sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/6_1_fill.sdc
+exec cp /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/5_route.odb /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_C_t1p5/6_1_fill.odb
+Elapsed time: 0:00.53[h:]min:sec. CPU time: user 0.36 sys 0.14 (94%). Peak memory: 104056KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+6_1_fill               .odb          0        0     0.94      101 737b79c8f3
+6_1_fill               .sdc                                       c9471edc82

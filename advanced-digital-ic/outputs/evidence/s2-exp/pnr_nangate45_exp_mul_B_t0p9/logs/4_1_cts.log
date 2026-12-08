@@ -1,0 +1,145 @@
+OpenROAD 93e80ff 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db -hier /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_B_t0p9/3_place.odb
+[WARNING ORD-0012] Hierarchical flow (-hier) is currently in development and may cause multiple issues. Do not use in production environments.
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_B_t0p9/3_place.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+clock_tree_synthesis -sink_clustering_enable -repair_clock_nets
+[INFO CTS-0050] Root buffer is CLKBUF_X3.
+[INFO CTS-0051] Sink buffer is CLKBUF_X3.
+[INFO CTS-0052] The following clock buffers will be used for CTS:
+                    CLKBUF_X3
+[INFO CTS-0049] Characterization buffer is CLKBUF_X3.
+[INFO CTS-0007] Net "clk" found for clock "core_clock".
+[INFO CTS-0010]  Clock net "clk" has 36 sinks.
+[INFO CTS-0008] TritonCTS found 1 clock nets.
+[INFO CTS-0097] Characterization used 1 buffer(s) types.
+[INFO CTS-0201] 0 blockages from hard placement blockages and placed macros will be used.
+[INFO CTS-0027] Generating H-Tree topology for net clk.
+[INFO CTS-0028]  Total number of sinks: 36.
+[INFO CTS-0090]  Sinks will be clustered based on buffer max cap.
+[INFO CTS-0030]  Number of static layers: 0.
+[INFO CTS-0020]  Wire segment unit: 14000  dbu (7 um).
+[INFO CTS-0023]  Original sink region: [(7410, 9630), (86830, 88030)].
+[INFO CTS-0024]  Normalized sink region: [(0.529286, 0.687857), (6.20214, 6.28786)].
+[INFO CTS-0025]     Width:  5.6729.
+[INFO CTS-0026]     Height: 5.6000.
+ Level 1
+    Direction: Horizontal
+    Sinks per sub-region: 18
+    Sub-region size: 2.8364 X 5.6000
+[INFO CTS-0034]     Segment length (rounded): 1.
+ Level 2
+    Direction: Vertical
+    Sinks per sub-region: 9
+    Sub-region size: 2.8364 X 2.8000
+[INFO CTS-0034]     Segment length (rounded): 1.
+[INFO CTS-0038]  Stop criterion found. Sink region hpwl is smaller than max wirelength (591.189 um) and max number of sinks is 15.
+[INFO CTS-0035]  Number of sinks covered: 36.
+[INFO CTS-0018]     Created 5 clock buffers.
+[INFO CTS-0012]     Minimum number of buffers in the clock path: 2.
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 2.
+[INFO CTS-0015]     Created 5 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 8:2, 10:2..
+[INFO CTS-0017]     Max level of the clock tree: 2.
+[INFO CTS-0098] Clock net "clk"
+[INFO CTS-0099]  Sinks 38
+[INFO CTS-0100]  Leaf buffers 0
+[INFO CTS-0101]  Average sink wire length 70.60 um
+[INFO CTS-0102]  Path depth 2 - 2
+[INFO CTS-0207]  Dummy loads inserted 2
+[INFO CTS-0500] Runtime: 2.72s
+detailed_placement -quiet
+[INFO DPL-0009] Utilization: 50.5%
+[INFO DPL-0501] Legalized with 206 moves: displacement total 184.6 u, max 3.2 u; HPWL 3006.3 -> 3126.5 u (+4.0 %).
+[INFO DPL-0500] Runtime: 0.00s
+estimate_parasitics
+repair_timing -setup_margin 0 -hold_margin 0 -repair_tns 100 -verbose
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
+[INFO RSZ-0094] Found 11 endpoints with setup violations.
+[INFO RSZ-0099] Repairing 11 out of 11 (100.00%) violating endpoints...
+   Iter   | Removed | Resized | Inserted | Cloned |  Pin  |   Area   |    WNS   |    TNS     |  Viol  |  Worst
+          | Buffers |  Gates  | Buffers  |  Gates | Swaps |          |          |            | Endpts | Endpoint
+------------------------------------------------------------------------------------------------------------------------------
+       0* |       0 |       0 |        0 |      0 |     0 |    +0.0% |   -0.121 |       -1.0 |     11 | p_out\[17\]$_DFF_P_/D
+      10* |       0 |       0 |        2 |      0 |     7 |    +0.3% |   -0.126 |       -1.0 |     11 | p_out\[17\]$_DFF_P_/D
+      11* |       0 |       0 |        0 |      0 |     0 |    +0.0% |   -0.121 |       -1.0 |     11 | p_out\[17\]$_DFF_P_/D
+      20* |       0 |       5 |        2 |      0 |     1 |    +0.7% |   -0.123 |       -1.0 |     11 | p_out\[17\]$_DFF_P_/D
+      29* |       0 |       0 |        1 |      0 |     0 |    +0.1% |   -0.121 |       -1.0 |     11 | p_out\[17\]$_DFF_P_/D
+      30* |       0 |       0 |        1 |      0 |     0 |    +0.1% |   -0.121 |       -1.0 |     11 | p_out\[17\]$_DFF_P_/D
+      40* |       0 |       5 |        3 |      0 |     3 |    +0.6% |   -0.131 |       -1.0 |     11 | p_out\[17\]$_DFF_P_/D
+      50* |       0 |      11 |        5 |      0 |     5 |    +1.2% |   -0.131 |       -1.0 |     11 | p_out\[17\]$_DFF_P_/D
+      60* |       0 |      18 |        7 |      0 |     6 |    +2.0% |   -0.131 |       -1.0 |     11 | p_out\[17\]$_DFF_P_/D
+      60* |       0 |       0 |        1 |      0 |     0 |    +0.1% |   -0.121 |       -1.0 |     11 | p_out\[17\]$_DFF_P_/D
+      70* |       0 |       6 |        2 |      0 |     2 |    +0.8% |   -0.125 |       -1.0 |     11 | p_out\[17\]$_DFF_P_/D
+      77* |       0 |       1 |        1 |      0 |     0 |    +0.2% |   -0.121 |       -1.0 |     11 | p_out\[17\]$_DFF_P_/D
+      80* |       0 |       3 |        1 |      0 |     0 |    +0.4% |   -0.122 |       -1.0 |     11 | p_out\[17\]$_DFF_P_/D
+      89* |       0 |       2 |        1 |      0 |     0 |    +0.2% |   -0.121 |       -1.0 |     11 | p_out\[17\]$_DFF_P_/D
+      90* |       0 |       2 |        1 |      0 |     0 |    +0.2% |   -0.121 |       -1.0 |     11 | p_out\[17\]$_DFF_P_/D
+     100* |       0 |      10 |        4 |      0 |     0 |    +1.3% |   -0.130 |       -1.0 |     11 | p_out\[17\]$_DFF_P_/D
+     109* |       0 |       2 |        1 |      0 |     0 |    +0.2% |   -0.121 |       -1.0 |     11 | p_out\[17\]$_DFF_P_/D
+     110* |       0 |       2 |        1 |      0 |     0 |    +0.2% |   -0.121 |       -1.0 |     11 | p_out\[17\]$_DFF_P_/D
+     120* |       0 |      10 |        4 |      0 |     0 |    +1.0% |   -0.124 |       -1.0 |     11 | p_out\[14\]$_DFF_P_/D
+     130* |       0 |      19 |        4 |      0 |     1 |    +2.2% |   -0.126 |       -1.0 |     11 | p_out\[15\]$_DFF_P_/D
+     137* |       0 |       8 |        2 |      0 |     0 |    +0.6% |   -0.121 |       -1.0 |     11 | p_out\[17\]$_DFF_P_/D
+     140* |       0 |      10 |        2 |      0 |     0 |    +0.8% |   -0.121 |       -1.0 |     11 | p_out\[17\]$_DFF_P_/D
+     144* |       0 |      13 |        3 |      0 |     0 |    +1.2% |   -0.121 |       -1.0 |     11 | p_out\[17\]$_DFF_P_/D
+     150* |       0 |      17 |        3 |      0 |     1 |    +1.5% |   -0.123 |       -1.0 |     11 | p_out\[15\]$_DFF_P_/D
+     150* |       0 |      16 |        3 |      0 |     1 |    +1.4% |   -0.121 |       -1.0 |     11 | p_out\[17\]$_DFF_P_/D
+     160* |       0 |      22 |        3 |      0 |     4 |    +1.8% |   -0.121 |       -0.9 |     11 | p_out\[17\]$_DFF_P_/D
+     170* |       0 |      25 |        4 |      0 |    10 |    +2.0% |   -0.121 |       -0.9 |     11 | p_out\[17\]$_DFF_P_/D
+     180* |       0 |      33 |        4 |      0 |    12 |    +2.6% |   -0.121 |       -0.9 |     11 | p_out\[17\]$_DFF_P_/D
+     190* |       0 |      40 |        7 |      0 |    12 |    +3.3% |   -0.121 |       -1.0 |     11 | p_out\[17\]$_DFF_P_/D
+     193* |       0 |      33 |        4 |      0 |    12 |    +2.6% |   -0.121 |       -0.9 |     11 | p_out\[17\]$_DFF_P_/D
+     200* |       0 |      37 |        6 |      0 |    12 |    +3.3% |   -0.121 |       -0.9 |     11 | p_out\[17\]$_DFF_P_/D
+     210* |       0 |      44 |        8 |      0 |    13 |    +3.7% |   -0.121 |       -1.0 |     11 | p_out\[17\]$_DFF_P_/D
+     220* |       0 |      51 |        9 |      0 |    15 |    +4.5% |   -0.121 |       -1.0 |     11 | p_out\[17\]$_DFF_P_/D
+     221* |       0 |      37 |        4 |      0 |    12 |    +3.1% |   -0.121 |       -0.9 |     11 | p_out\[17\]$_DFF_P_/D
+     221* |       0 |      37 |        4 |      0 |    12 |    +3.1% |   -0.121 |       -0.9 |     11 | p_out\[17\]$_DFF_P_/D
+     222+ |       0 |      37 |        4 |      0 |    12 |    +3.1% |   -0.121 |       -0.9 |     11 | p_out\[17\]$_DFF_P_/D
+     223+ |       0 |      37 |        4 |      0 |    12 |    +3.1% |   -0.121 |       -0.9 |     11 | p_out\[17\]$_DFF_P_/D
+     227+ |       0 |      40 |        4 |      0 |    12 |    +3.4% |   -0.121 |       -0.9 |     11 | p_out\[17\]$_DFF_P_/D
+     229+ |       0 |      41 |        4 |      0 |    12 |    +3.4% |   -0.121 |       -0.9 |     11 | p_out\[17\]$_DFF_P_/D
+     230+ |       0 |      41 |        4 |      0 |    12 |    +3.4% |   -0.121 |       -0.9 |     11 | p_out\[17\]$_DFF_P_/D
+     230+ |       0 |      41 |        4 |      0 |    12 |    +3.4% |   -0.121 |       -0.9 |     11 | p_out\[17\]$_DFF_P_/D
+     231+ |       0 |      41 |        4 |      0 |    12 |    +3.4% |   -0.121 |       -0.9 |     11 | p_out\[17\]$_DFF_P_/D
+     232+ |       0 |      41 |        4 |      0 |    12 |    +3.4% |   -0.121 |       -0.9 |     11 | p_out\[17\]$_DFF_P_/D
+     233+ |       0 |      41 |        4 |      0 |    12 |    +3.4% |   -0.121 |       -0.9 |     11 | p_out\[17\]$_DFF_P_/D
+     234+ |       0 |      41 |        4 |      0 |    12 |    +3.4% |   -0.121 |       -0.9 |     11 | p_out\[17\]$_DFF_P_/D
+     240+ |       0 |      46 |        4 |      0 |    12 |    +3.7% |   -0.121 |       -0.8 |     11 | p_out\[17\]$_DFF_P_/D
+     241+ |       0 |      47 |        4 |      0 |    12 |    +3.8% |   -0.121 |       -0.8 |     11 | p_out\[17\]$_DFF_P_/D
+     242+ |       0 |      47 |        4 |      0 |    12 |    +3.8% |   -0.121 |       -0.8 |     11 | p_out\[17\]$_DFF_P_/D
+    final |       0 |      47 |        4 |      0 |    12 |    +3.8% |   -0.121 |       -0.8 |     10 | p_out\[17\]$_DFF_P_/D
+------------------------------------------------------------------------------------------------------------------------------
+[INFO RSZ-0040] Inserted 4 buffers.
+[INFO RSZ-0051] Resized 47 instances: 47 up, 0 up match, 0 down, 0 VT
+[INFO RSZ-0043] Swapped pins on 12 instances.
+[WARNING RSZ-0062] Unable to repair all setup violations.
+[INFO RSZ-0505] Runtime: 3.18s
+[INFO RSZ-0033] No hold violations found.
+[INFO RSZ-0506] Runtime: 0.00s
+Elapsed time: 0:00.29[h:]min:sec. CPU time: user 0.26 sys 0.03 (99%). Peak memory: 24736KB.
+Repair timing output passed lec test
+detailed_placement -quiet
+[INFO DPL-0009] Utilization: 52.4%
+[INFO DPL-0501] Legalized with 297 moves: displacement total 46.6 u, max 4.1 u; HPWL 3124.0 -> 3188.1 u (+2.1 %).
+[INFO DPL-0500] Runtime: 0.00s
+check_placement -placeable -verbose
+estimate_parasitics
+Report metrics stage 4, cts final...
+
+==========================================================================
+cts final report_design_area
+--------------------------------------------------------------------------
+Design area 1002 um^2 52% utilization.
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_B_t0p9/4_1_cts.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mul_B_t0p9/4_1_cts.odb
+Elapsed time: 0:07.61[h:]min:sec. CPU time: user 2.77 sys 8.46 (147%). Peak memory: 248464KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+4_1_cts                .odb          0        0     1.00       24 83677a4003
+4_1_cts                .sdc                                       cd5739d017

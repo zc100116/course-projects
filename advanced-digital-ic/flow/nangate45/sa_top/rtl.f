@@ -1,0 +1,9 @@
+rtl/pe/sa_cells.v
+rtl/pe/sa_booth9.v
+rtl/pe/gen/sa_tree_mac.v
+rtl/pe/gen/sa_cpa32.v
+rtl/pe/sa_mac.v
+rtl/pe/sa_pe.v
+rtl/array/sa_in.v
+rtl/array/sa_array.v
+rtl/array/sa_top.v

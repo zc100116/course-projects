@@ -1,0 +1,54 @@
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.12.4 interpreter at /opt/eda-open/python-env-20261204/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 12345
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /opt/eda-open/python-env-20261204/lib64/python3.12/site-packages/cocotb
+     0.00ns WARNING  py.warnings                        /opt/eda-open/python-env-20261204/lib64/python3.12/site-packages/cocotb/_init.py:102: DeprecationWarning: COCOTB_TESTCASE is deprecated in favor of COCOTB_TEST_FILTER
+                                                          _setup_regression_manager()
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_sa_top.t1_directed_single_tile (1/6)
+                                                            One 8x8x8 tile, small values, no bubbles: values and output timing.
+   670.00ns INFO     cocotb.sa_top                      C[0][:] = [44, 47, 30, 48, 41, 44, 47, 30] (matches numpy)
+   670.00ns INFO     cocotb.sa_top                      t1_directed_single_tile: tiles=1 results=64/64 value_errors=0 timing_errors=0 stall_cycles=0
+   670.00ns INFO     cocotb.regression                  test_sa_top.t1_directed_single_tile passed
+   670.00ns INFO     cocotb.regression                  running test_sa_top.t2_modes_and_corners (2/6)
+                                                            All four signed/unsigned modes with extreme operands, K = 16.
+  3830.00ns INFO     cocotb.sa_top                      mode UU, all operands 0x80, K=16 -> C[0][0] = 262144
+  3830.00ns INFO     cocotb.sa_top                      mode US, all operands 0x80, K=16 -> C[0][0] = -262144
+  3830.00ns INFO     cocotb.sa_top                      mode SU, all operands 0x80, K=16 -> C[0][0] = -262144
+  3830.00ns INFO     cocotb.sa_top                      mode SS, all operands 0x80, K=16 -> C[0][0] = 262144
+  3830.00ns INFO     cocotb.sa_top                      t2_modes_and_corners: tiles=16 results=1024/1024 value_errors=0 timing_errors=0 stall_cycles=0
+  3830.00ns INFO     cocotb.regression                  test_sa_top.t2_modes_and_corners passed
+  3830.00ns INFO     cocotb.regression                  running test_sa_top.t3_random_stream (3/6)
+                                                            150 back-to-back tiles, random K in [1, 48], random modes, 20% input bubbles.
+ 48660.00ns INFO     cocotb.sa_top                      min distance between last beats: 15 cycles (P_MIN = 15)
+ 48660.00ns INFO     cocotb.sa_top                      t3_random_stream: tiles=150 results=9600/9600 value_errors=0 timing_errors=0 stall_cycles=289
+ 48660.00ns INFO     cocotb.regression                  test_sa_top.t3_random_stream passed
+ 48660.00ns INFO     cocotb.regression                  running test_sa_top.t4_backpressure (4/6)
+                                                            Short tiles (K = 1..4) back to back: in_ready must enforce P_MIN = 2N-1 exactly.
+ 51520.00ns INFO     cocotb.sa_top                      distances between last beats: [15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15] (expected all = P_MIN = 15)
+ 51520.00ns INFO     cocotb.sa_top                      t4_backpressure: tiles=16 results=1024/1024 value_errors=0 timing_errors=0 stall_cycles=186
+ 51520.00ns INFO     cocotb.regression                  test_sa_top.t4_backpressure passed
+ 51520.00ns INFO     cocotb.regression                  running test_sa_top.t5_tiled_gemm (5/6)
+                                                            A full 40 x 24 @ 24 x 56 signed GEMM computed tile by tile (5 x 7 tiles).
+ 60520.00ns INFO     cocotb.sa_top                      GEMM 40x24 @ 24x56 = 40x56 via 35 tiles: all 2240 results match numpy; C[0][:4] = [26607, 29259, 19965, 21185]
+ 60520.00ns INFO     cocotb.sa_top                      t5_tiled_gemm: tiles=35 results=2240/2240 value_errors=0 timing_errors=0 stall_cycles=0
+ 60520.00ns INFO     cocotb.regression                  test_sa_top.t5_tiled_gemm passed
+ 60520.00ns INFO     cocotb.regression                  running test_sa_top.t6_long_accumulation (6/6)
+                                                            K = 33025, UU 255*255: the largest K that cannot overflow (spec 3.2 rule 6).
+391370.01ns INFO     cocotb.sa_top                      K=33025: C[0][0] = 2147450625 = 65025*K (2^31-1 = 2147483647)
+391370.01ns INFO     cocotb.sa_top                      t6_long_accumulation: tiles=1 results=64/64 value_errors=0 timing_errors=0 stall_cycles=0
+391370.01ns INFO     cocotb.regression                  test_sa_top.t6_long_accumulation passed
+391370.01ns INFO     cocotb.regression                  *********************************************************************************************
+                                                        ** TEST                                 STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *********************************************************************************************
+                                                        ** test_sa_top.t1_directed_single_tile   PASS         670.00           0.77        873.77  **
+                                                        ** test_sa_top.t2_modes_and_corners      PASS        3160.00           6.00        527.04  **
+                                                        ** test_sa_top.t3_random_stream          PASS       44830.00         177.88        252.02  **
+                                                        ** test_sa_top.t4_backpressure           PASS        2860.00           4.23        675.95  **
+                                                        ** test_sa_top.t5_tiled_gemm             PASS        9000.00          45.11        199.50  **
+                                                        ** test_sa_top.t6_long_accumulation      PASS      330850.00         475.27        696.13  **
+                                                        *********************************************************************************************
+                                                        ** TESTS=6 PASS=6 FAIL=0 SKIP=0                    391370.01         709.31        551.76  **
+                                                        *********************************************************************************************
+[run.py] bench=sa_top_gl sim=icarus tests=7 failed=0

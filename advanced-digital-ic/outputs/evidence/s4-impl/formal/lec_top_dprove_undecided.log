@@ -1,0 +1,26 @@
+LEC  gold = RTL (flow/nangate45/sa_top/rtl.f), gate = build/lec_top/1_2_yosys.v, top = sa_top
+     engine: Yosys miter + ABC dprove (register correspondence, SAT sweeping, induction, PDR)
+======== ABC command line "read /tmp/tmp.OyTaLCe6oN/miter.aig; strash; print_stats; dprove -v"
+/tmp/tmp.OyTaLCe6oN/miter     : i/o =  134/    1  lat =10192  and = 172904  lev = 44
+Running "bmc2". AIG:  PI/PO/Reg = 134/1/10192.  Node = 172904. Lev =    44.
+Params: FramesMax = 20. NodesDelta = 2000. ConfMaxOne = 2000. ConfMaxAll = 0.
+   0 : F =    5. O =   0.  And =    5968. Var =    1548. Conf =   2069.    4 MB     0.06 sec
+No output failed in 0 frames.  Time =     0.06 sec
+Reached local conflict limit (2000).
+Original miter:       Latches = 10192. Nodes = 172904.
+Sequential cleanup:   Latches = 10192. Nodes = 172904. Time =     0.03 sec
+Forward retiming:     Latches = 75773. Nodes = 170854. Time =     0.74 sec
+Latch-corr (I= 23):   Latches = 48697. Nodes = 152830. Time =    19.22 sec
+Fraiging:             Latches = 48697. Nodes = 138510. Time =    16.37 sec
+Min-reg retiming:     Latches =  8906. Nodes = 138206. Time =   100.87 sec
+K-step (K= 1,I= 37):  Latches =  7287. Nodes =  99776. Time =  1202.47 sec
+Min-reg retiming:     Latches =  7206. Nodes =  99723. Time =    48.39 sec
+Rewriting:            Latches =  7206. Nodes =  88043. Time =     2.83 sec
+Seq simulation  :     Latches =  7206. Nodes =  88043. Time =     0.37 sec
+K-step (K= 2,I= 27):  Latches =  6710. Nodes =  76738. Time =  3027.01 sec
+Min-reg retiming:     Latches =  6239. Nodes =  76720. Time =    24.68 sec
+Rewriting:            Latches =  6239. Nodes =  74076. Time =     2.06 sec
+Seq simulation  :     Latches =  6239. Nodes =  74076. Time =     0.80 sec
+Global conflict limit (5000000) exceeded.
+Networks are UNDECIDED.   Time =  4445.92 sec
+runtime: 4490.6 s

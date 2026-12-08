@@ -1,0 +1,97 @@
+[2026-12-07 17:02:20.107] [miter_logger] [info] MiterStrategy::run starting
+[2026-12-07 17:02:20.107] [miter_logger] [info] Collecting POs for design 0: exp_mac
+
+[2026-12-07 17:02:20.111] [miter_logger] [info] Collected 127 PIs for design 0
+
+[2026-12-07 17:02:20.112] [miter_logger] [info] Collected 170 POs for design 0
+
+[2026-12-07 17:02:20.112] [miter_logger] [info] design 0 PI summary by model/term (127 total terminals, 13 unique rows):
+| Model     | Term     | Count |
+|-----------|----------|-------|
+| DFFR_X1   | Q        |    34 |
+| DFFR_X1   | QN       |    34 |
+| DFF_X1    | Q        |    18 |
+| DFF_X1    | QN       |    18 |
+| exp_mac   | a        |     8 |
+| exp_mac   | b        |     8 |
+| LOGIC0_X1 | Z        |     1 |
+| exp_mac   | a_signed |     1 |
+| exp_mac   | b_signed |     1 |
+| exp_mac   | clk      |     1 |
+| exp_mac   | clr      |     1 |
+| exp_mac   | en       |     1 |
+| exp_mac   | rst_n    |     1 |
+
+[2026-12-07 17:02:20.112] [miter_logger] [info] design 0 PO summary by model/term (170 total terminals, 6 unique rows):
+| Model   | Term    | Count |
+|---------|---------|-------|
+| DFFR_X1 | CK      |    34 |
+| DFFR_X1 | D       |    34 |
+| DFFR_X1 | RN      |    34 |
+| exp_mac | acc_out |    32 |
+| DFF_X1  | CK      |    18 |
+| DFF_X1  | D       |    18 |
+
+[2026-12-07 17:02:20.112] [miter_logger] [info] Collecting POs for design 1: exp_mac
+
+[2026-12-07 17:02:20.130] [miter_logger] [info] size of common inputs: 126
+[2026-12-07 17:02:20.130] [miter_logger] [info] size of diff0 inputs: 0
+[2026-12-07 17:02:20.130] [miter_logger] [info] size of diff1 inputs: 0
+[2026-12-07 17:02:20.130] [miter_logger] [info] Collected 135 PIs for design 1
+
+[2026-12-07 17:02:20.130] [miter_logger] [info] Collected 170 POs for design 1
+
+[2026-12-07 17:02:20.131] [miter_logger] [info] design 1 PI summary by model/term (135 total terminals, 13 unique rows):
+| Model     | Term     | Count |
+|-----------|----------|-------|
+| DFFR_X1   | Q        |    34 |
+| DFFR_X1   | QN       |    34 |
+| DFF_X1    | Q        |    18 |
+| DFF_X1    | QN       |    18 |
+| LOGIC0_X1 | Z        |     9 |
+| exp_mac   | a        |     8 |
+| exp_mac   | b        |     8 |
+| exp_mac   | a_signed |     1 |
+| exp_mac   | b_signed |     1 |
+| exp_mac   | clk      |     1 |
+| exp_mac   | clr      |     1 |
+| exp_mac   | en       |     1 |
+| exp_mac   | rst_n    |     1 |
+
+[2026-12-07 17:02:20.131] [miter_logger] [info] design 1 PO summary by model/term (170 total terminals, 6 unique rows):
+| Model   | Term    | Count |
+|---------|---------|-------|
+| DFFR_X1 | CK      |    34 |
+| DFFR_X1 | D       |    34 |
+| DFFR_X1 | RN      |    34 |
+| exp_mac | acc_out |    32 |
+| DFF_X1  | CK      |    18 |
+| DFF_X1  | D       |    18 |
+
+[2026-12-07 17:02:20.131] [miter_logger] [info] normalizeInputs: starting
+[2026-12-07 17:02:20.131] [miter_logger] [info] diff0 input: 849.79.0.
+[2026-12-07 17:02:20.131] [miter_logger] [info] diff1 input: 1212.79.0.
+[2026-12-07 17:02:20.131] [miter_logger] [info] diff1 input: 1196.79.0.
+[2026-12-07 17:02:20.131] [miter_logger] [info] diff1 input: 1211.79.0.
+[2026-12-07 17:02:20.131] [miter_logger] [info] diff1 input: 1201.79.0.
+[2026-12-07 17:02:20.131] [miter_logger] [info] diff1 input: 1200.79.0.
+[2026-12-07 17:02:20.131] [miter_logger] [info] diff1 input: 1199.79.0.
+[2026-12-07 17:02:20.131] [miter_logger] [info] diff1 input: 1198.79.0.
+[2026-12-07 17:02:20.131] [miter_logger] [info] diff1 input: 1197.79.0.
+[2026-12-07 17:02:20.131] [miter_logger] [info] diff1 input: 1202.79.0.
+[2026-12-07 17:02:20.131] [miter_logger] [info] size of common inputs: 126
+[2026-12-07 17:02:20.131] [miter_logger] [info] size of diff0 inputs: 1
+[2026-12-07 17:02:20.131] [miter_logger] [info] size of diff1 inputs: 9
+[2026-12-07 17:02:20.131] [miter_logger] [info] normalizeOutputs: starting
+[2026-12-07 17:02:20.131] [miter_logger] [info] size of common outputs: 170
+[2026-12-07 17:02:20.131] [miter_logger] [info] size of diff0 outputs: 0
+[2026-12-07 17:02:20.131] [miter_logger] [info] size of diff1 outputs: 0
+[2026-12-07 17:02:20.131] [miter_logger] [info] size of PIs in circuit 0: 127
+[2026-12-07 17:02:20.131] [miter_logger] [info] size of PIs in circuit 1: 135
+[2026-12-07 17:02:20.131] [miter_logger] [info] size of POs in circuit 0: 170
+[2026-12-07 17:02:20.131] [miter_logger] [info] size of POs in circuit 1: 170
+[2026-12-07 17:02:20.154] [miter_logger] [info] Building miter expression
+[2026-12-07 17:02:20.154] [miter_logger] [info] Finished building miter expression
+[2026-12-07 17:02:20.159] [miter_logger] [info] Starting solver
+[2026-12-07 17:02:20.990] [miter_logger] [info] SAT solver finished: UNSAT
+[2026-12-07 17:02:20.990] [miter_logger] [info] Circuits are IDENTICAL

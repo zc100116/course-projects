@@ -1,0 +1,4 @@
+74c74
+<                 acc <= l_q ? 32'd0 : sum;
+---
+>                 acc <= l_q ? 32'd1 : sum;   // INJECTED BUG

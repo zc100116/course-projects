@@ -1,0 +1,21 @@
+OpenROAD 93e80ff 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+[INFO ODB-0227] LEF file: /opt/eda-open/current/flow/platforms/nangate45/lef/NangateOpenCellLibrary.tech.lef, created 22 layers, 27 vias
+[INFO ODB-0227] LEF file: /opt/eda-open/current/flow/platforms/nangate45/lef/NangateOpenCellLibrary.macro.mod.lef, created 135 library cells
+link_design exp_mac
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/mac_A_t1p5/1_2_yosys.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+eliminate_dead_logic
+Removed 0 unused instances and 0 unused nets.
+Design area 1298 um^2 100% utilization.
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/mac_A_t1p5/1_synth.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mac_A_t1p5/1_synth.odb
+Elapsed time: 0:00.79[h:]min:sec. CPU time: user 0.50 sys 0.21 (89%). Peak memory: 106084KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+1_synth                .odb          0        1     0.90      103 6c9024d433
+1_synth                .sdc                                       cc4b2d0b0a

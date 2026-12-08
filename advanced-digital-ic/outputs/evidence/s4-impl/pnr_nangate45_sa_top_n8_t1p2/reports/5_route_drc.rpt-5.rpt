@@ -1,0 +1,3 @@
+violation type: Metal Spacing
+	srcs: net:u_array.a_o\[414\] net:net6976
+	bbox = (85.5350, 99.6800) - (85.5600, 99.7150) on Layer metal2

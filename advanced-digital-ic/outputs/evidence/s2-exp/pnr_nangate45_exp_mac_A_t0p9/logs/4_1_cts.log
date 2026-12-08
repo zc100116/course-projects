@@ -1,0 +1,231 @@
+OpenROAD 93e80ff 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mac_A_t0p9/3_place.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/mac_A_t0p9/3_place.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+clock_tree_synthesis -sink_clustering_enable -repair_clock_nets
+[INFO CTS-0050] Root buffer is CLKBUF_X3.
+[INFO CTS-0051] Sink buffer is CLKBUF_X3.
+[INFO CTS-0052] The following clock buffers will be used for CTS:
+                    CLKBUF_X3
+[INFO CTS-0049] Characterization buffer is CLKBUF_X3.
+[INFO CTS-0007] Net "clk" found for clock "core_clock".
+[INFO CTS-0010]  Clock net "clk" has 52 sinks.
+[INFO CTS-0008] TritonCTS found 1 clock nets.
+[INFO CTS-0097] Characterization used 1 buffer(s) types.
+[INFO CTS-0201] 0 blockages from hard placement blockages and placed macros will be used.
+[INFO CTS-0027] Generating H-Tree topology for net clk.
+[INFO CTS-0028]  Total number of sinks: 52.
+[INFO CTS-0090]  Sinks will be clustered based on buffer max cap.
+[INFO CTS-0030]  Number of static layers: 0.
+[INFO CTS-0020]  Wire segment unit: 14000  dbu (7 um).
+[INFO CTS-0023]  Original sink region: [(7410, 7170), (112745, 113820)].
+[INFO CTS-0024]  Normalized sink region: [(0.529286, 0.512143), (8.05321, 8.13)].
+[INFO CTS-0025]     Width:  7.5239.
+[INFO CTS-0026]     Height: 7.6179.
+ Level 1
+    Direction: Vertical
+    Sinks per sub-region: 26
+    Sub-region size: 7.5239 X 3.8089
+[INFO CTS-0034]     Segment length (rounded): 2.
+ Level 2
+    Direction: Horizontal
+    Sinks per sub-region: 13
+    Sub-region size: 3.7620 X 3.8089
+[INFO CTS-0034]     Segment length (rounded): 2.
+[INFO CTS-0038]  Stop criterion found. Sink region hpwl is smaller than max wirelength (591.189 um) and max number of sinks is 15.
+[INFO CTS-0035]  Number of sinks covered: 52.
+[INFO CTS-0018]     Created 5 clock buffers.
+[INFO CTS-0012]     Minimum number of buffers in the clock path: 2.
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 2.
+[INFO CTS-0015]     Created 5 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 10:1, 12:1, 14:1, 16:1..
+[INFO CTS-0017]     Max level of the clock tree: 2.
+[INFO CTS-0098] Clock net "clk"
+[INFO CTS-0099]  Sinks 55
+[INFO CTS-0100]  Leaf buffers 0
+[INFO CTS-0101]  Average sink wire length 91.95 um
+[INFO CTS-0102]  Path depth 2 - 2
+[INFO CTS-0207]  Dummy loads inserted 3
+[INFO CTS-0500] Runtime: 2.80s
+detailed_placement -quiet
+[INFO DPL-0009] Utilization: 49.6%
+[INFO DPL-0501] Legalized with 317 moves: displacement total 317.8 u, max 3.8 u; HPWL 5048.9 -> 5233.4 u (+3.7 %).
+[INFO DPL-0500] Runtime: 0.01s
+estimate_parasitics
+repair_timing -setup_margin 0 -hold_margin 0 -repair_tns 100 -verbose
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
+[INFO RSZ-0094] Found 27 endpoints with setup violations.
+[INFO RSZ-0099] Repairing 27 out of 27 (100.00%) violating endpoints...
+   Iter   | Removed | Resized | Inserted | Cloned |  Pin  |   Area   |    WNS   |    TNS     |  Viol  |  Worst
+          | Buffers |  Gates  | Buffers  |  Gates | Swaps |          |          |            | Endpts | Endpoint
+------------------------------------------------------------------------------------------------------------------------------
+       0* |       0 |       0 |        0 |      0 |     0 |    +0.0% |   -0.593 |      -11.7 |     27 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      10* |       0 |       4 |        0 |      0 |     5 |    +0.1% |   -0.587 |      -11.7 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+      20* |       0 |       7 |        0 |      0 |    12 |    +0.2% |   -0.608 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+      30* |       0 |      13 |        3 |      0 |    14 |    +0.6% |   -0.598 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+      40* |       0 |      19 |        6 |      0 |    15 |    +1.2% |   -0.601 |      -11.8 |     27 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      50* |       0 |      24 |        7 |      0 |    19 |    +1.6% |   -0.591 |      -11.7 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+      60* |       0 |      25 |        8 |      0 |    27 |    +1.7% |   -0.596 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+      70* |       0 |      33 |        9 |      0 |    28 |    +2.0% |   -0.583 |      -11.7 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+      80* |       0 |      41 |        9 |      0 |    30 |    +2.6% |   -0.594 |      -11.7 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+      87* |       0 |      38 |        9 |      0 |    28 |    +2.4% |   -0.582 |      -11.7 |     27 | g_cpa.acc\[26\]$_DFFE_PN0P_/D
+      89* |       0 |      38 |        9 |      0 |    28 |    +2.4% |   -0.582 |      -11.7 |     27 | g_cpa.acc\[26\]$_DFFE_PN0P_/D
+      90* |       0 |      38 |        9 |      0 |    28 |    +2.4% |   -0.582 |      -11.7 |     27 | g_cpa.acc\[26\]$_DFFE_PN0P_/D
+     100* |       0 |      46 |        9 |      0 |    30 |    +2.9% |   -0.600 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     110* |       0 |      51 |       11 |      0 |    33 |    +3.6% |   -0.600 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     111* |       0 |      38 |        9 |      0 |    28 |    +2.4% |   -0.582 |      -11.7 |     27 | g_cpa.acc\[26\]$_DFFE_PN0P_/D
+     120* |       0 |      46 |        9 |      0 |    28 |    +3.0% |   -0.602 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     120* |       0 |      38 |        9 |      0 |    28 |    +2.4% |   -0.582 |      -11.7 |     27 | g_cpa.acc\[26\]$_DFFE_PN0P_/D
+     130* |       0 |      46 |       10 |      0 |    28 |    +3.0% |   -0.590 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     140* |       0 |      54 |       10 |      0 |    30 |    +3.5% |   -0.593 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     142* |       0 |      39 |        9 |      0 |    28 |    +2.5% |   -0.581 |      -11.7 |     27 | g_cpa.acc\[26\]$_DFFE_PN0P_/D
+     150* |       0 |      44 |       10 |      0 |    29 |    +2.8% |   -0.583 |      -11.7 |     27 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     155* |       0 |      40 |        9 |      0 |    29 |    +2.5% |   -0.581 |      -11.7 |     27 | g_cpa.acc\[26\]$_DFFE_PN0P_/D
+     160* |       0 |      44 |        9 |      0 |    29 |    +2.8% |   -0.583 |      -11.7 |     27 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     162* |       0 |      40 |        9 |      0 |    29 |    +2.5% |   -0.581 |      -11.7 |     27 | g_cpa.acc\[26\]$_DFFE_PN0P_/D
+     170* |       0 |      45 |       10 |      0 |    30 |    +2.8% |   -0.583 |      -11.7 |     27 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     170* |       0 |      40 |        9 |      0 |    29 |    +2.5% |   -0.581 |      -11.7 |     27 | g_cpa.acc\[26\]$_DFFE_PN0P_/D
+     180* |       0 |      46 |       11 |      0 |    30 |    +2.7% |   -0.582 |      -11.7 |     27 | g_cpa.acc\[26\]$_DFFE_PN0P_/D
+     190* |       0 |      54 |       12 |      0 |    31 |    +3.2% |   -0.581 |      -11.7 |     27 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     200* |       0 |      61 |       13 |      0 |    33 |    +3.7% |   -0.582 |      -11.8 |     27 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     205* |       0 |      51 |       12 |      0 |    31 |    +3.1% |   -0.581 |      -11.7 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     210* |       0 |      55 |       12 |      0 |    31 |    +3.3% |   -0.592 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     220* |       0 |      59 |       15 |      0 |    34 |    +3.8% |   -0.592 |      -11.9 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     230* |       0 |      67 |       17 |      0 |    34 |    +4.2% |   -0.593 |      -11.9 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     237* |       0 |      51 |       12 |      0 |    31 |    +3.1% |   -0.581 |      -11.7 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     240* |       0 |      52 |       13 |      0 |    31 |    +3.2% |   -0.581 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     250* |       0 |      60 |       15 |      0 |    31 |    +3.8% |   -0.582 |      -11.8 |     27 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     255* |       0 |      51 |       12 |      0 |    31 |    +3.1% |   -0.581 |      -11.7 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     260* |       0 |      55 |       12 |      0 |    31 |    +3.4% |   -0.589 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     270* |       0 |      61 |       16 |      0 |    31 |    +3.8% |   -0.590 |      -12.0 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     278* |       0 |      51 |       12 |      0 |    31 |    +3.1% |   -0.581 |      -11.7 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     280* |       0 |      52 |       12 |      0 |    31 |    +3.1% |   -0.581 |      -11.7 |     27 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     290* |       0 |      61 |       13 |      0 |    31 |    +3.6% |   -0.582 |      -11.7 |     27 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     295* |       0 |      51 |       12 |      0 |    31 |    +3.1% |   -0.581 |      -11.7 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     300* |       0 |      54 |       12 |      0 |    32 |    +3.2% |   -0.585 |      -11.7 |     27 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     310* |       0 |      62 |       13 |      0 |    33 |    +3.6% |   -0.585 |      -11.7 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     311* |       0 |      51 |       12 |      0 |    31 |    +3.1% |   -0.581 |      -11.7 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     317* |       0 |      51 |       12 |      0 |    31 |    +3.1% |   -0.581 |      -11.7 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     320* |       0 |      53 |       12 |      0 |    31 |    +3.1% |   -0.581 |      -11.7 |     27 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     330* |       0 |      61 |       14 |      0 |    31 |    +3.6% |   -0.582 |      -11.8 |     27 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     336* |       0 |      51 |       12 |      0 |    31 |    +3.1% |   -0.581 |      -11.7 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     340* |       0 |      52 |       13 |      0 |    32 |    +3.1% |   -0.581 |      -11.7 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     350* |       0 |      56 |       16 |      0 |    35 |    +3.5% |   -0.581 |      -11.7 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     360* |       0 |      63 |       18 |      0 |    36 |    +3.9% |   -0.584 |      -12.0 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     370* |       0 |      70 |       20 |      0 |    37 |    +4.1% |   -0.584 |      -12.3 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     380* |       0 |      78 |       21 |      0 |    38 |    +4.5% |   -0.584 |      -12.2 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     387* |       0 |      53 |       16 |      0 |    35 |    +3.3% |   -0.581 |      -11.7 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     390* |       0 |      55 |       16 |      0 |    35 |    +3.4% |   -0.581 |      -11.7 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     400* |       0 |      62 |       19 |      0 |    35 |    +3.8% |   -0.583 |      -12.1 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     410* |       0 |      71 |       20 |      0 |    35 |    +4.1% |   -0.584 |      -12.3 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     420* |       0 |      81 |       20 |      0 |    35 |    +4.6% |   -0.584 |      -12.2 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     430* |       0 |      90 |       20 |      0 |    36 |    +5.2% |   -0.584 |      -12.2 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     430* |       0 |      54 |       16 |      0 |    35 |    +3.4% |   -0.581 |      -11.7 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     440* |       1 |      58 |       20 |      0 |    36 |    +3.7% |   -0.584 |      -11.8 |     27 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     450* |       1 |      65 |       23 |      0 |    36 |    +4.1% |   -0.584 |      -11.8 |     27 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     460* |       1 |      73 |       24 |      0 |    37 |    +4.5% |   -0.590 |      -11.9 |     27 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     468* |       0 |      55 |       17 |      0 |    36 |    +3.5% |   -0.581 |      -11.7 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     470* |       0 |      56 |       17 |      0 |    36 |    +3.5% |   -0.581 |      -11.7 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     480* |       0 |      63 |       20 |      0 |    36 |    +3.8% |   -0.583 |      -12.1 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     490* |       0 |      72 |       21 |      0 |    36 |    +4.1% |   -0.583 |      -12.3 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     500* |       0 |      80 |       23 |      0 |    36 |    +4.5% |   -0.584 |      -12.3 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     510* |       0 |      90 |       23 |      0 |    36 |    +5.0% |   -0.584 |      -12.2 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     515* |       0 |      55 |       17 |      0 |    36 |    +3.5% |   -0.581 |      -11.7 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     520* |       0 |      57 |       17 |      0 |    38 |    +3.5% |   -0.582 |      -11.7 |     27 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     530* |       0 |      65 |       18 |      0 |    39 |    +3.9% |   -0.584 |      -11.8 |     27 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     532* |       0 |      56 |       17 |      0 |    36 |    +3.5% |   -0.581 |      -11.7 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     540* |       0 |      62 |       18 |      0 |    36 |    +3.7% |   -0.582 |      -11.8 |     27 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     548* |       0 |      56 |       17 |      0 |    36 |    +3.5% |   -0.581 |      -11.7 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     550* |       0 |      57 |       17 |      0 |    36 |    +3.5% |   -0.581 |      -11.7 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     560* |       0 |      65 |       19 |      0 |    36 |    +3.8% |   -0.583 |      -11.8 |     27 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     570* |       0 |      70 |       24 |      0 |    36 |    +4.2% |   -0.583 |      -12.4 |     27 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     580* |       0 |      79 |       24 |      0 |    37 |    +4.5% |   -0.585 |      -12.3 |     27 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     590* |       0 |      83 |       26 |      0 |    41 |    +4.9% |   -0.585 |      -12.4 |     27 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     600* |       0 |      91 |       27 |      0 |    42 |    +5.2% |   -0.585 |      -12.4 |     27 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     601* |       0 |      58 |       17 |      0 |    36 |    +3.5% |   -0.581 |      -11.7 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     610* |       0 |      65 |       18 |      0 |    36 |    +3.8% |   -0.583 |      -11.8 |     27 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     618* |       0 |      61 |       18 |      0 |    36 |    +3.6% |   -0.581 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     620* |       0 |      62 |       18 |      0 |    36 |    +3.7% |   -0.581 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     630* |       0 |      68 |       22 |      0 |    36 |    +4.0% |   -0.581 |      -12.3 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     640* |       0 |      77 |       23 |      0 |    36 |    +4.3% |   -0.581 |      -12.3 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     650* |       0 |      86 |       24 |      0 |    36 |    +4.8% |   -0.581 |      -12.3 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     660* |       0 |      91 |       29 |      0 |    36 |    +5.1% |   -0.581 |      -12.5 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     670* |       0 |      96 |       34 |      0 |    36 |    +5.4% |   -0.581 |      -12.7 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     670* |       0 |      62 |       18 |      0 |    36 |    +3.7% |   -0.581 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     680* |       0 |      69 |       19 |      0 |    37 |    +3.9% |   -0.581 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     690* |       0 |      77 |       20 |      0 |    38 |    +4.2% |   -0.581 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     698* |       0 |      72 |       19 |      0 |    38 |    +4.0% |   -0.581 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     700* |       0 |      72 |       19 |      0 |    39 |    +4.0% |   -0.581 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     710* |       0 |      81 |       20 |      0 |    39 |    +4.4% |   -0.581 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     720* |       0 |      87 |       24 |      0 |    39 |    +4.8% |   -0.581 |      -11.9 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     730* |       0 |      92 |       29 |      0 |    39 |    +5.1% |   -0.581 |      -12.0 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     740* |       0 |      99 |       32 |      0 |    39 |    +5.5% |   -0.581 |      -12.0 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     750* |       0 |     108 |       33 |      0 |    39 |    +6.0% |   -0.581 |      -12.1 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     754* |       0 |      77 |       19 |      0 |    39 |    +4.1% |   -0.581 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     754* |       0 |      77 |       19 |      0 |    39 |    +4.1% |   -0.581 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     755+ |       0 |      77 |       19 |      0 |    39 |    +4.1% |   -0.581 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     756+ |       0 |      77 |       19 |      0 |    39 |    +4.1% |   -0.581 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     757+ |       0 |      77 |       19 |      0 |    39 |    +4.1% |   -0.581 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     758+ |       0 |      77 |       19 |      0 |    39 |    +4.1% |   -0.581 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     759+ |       0 |      77 |       19 |      0 |    39 |    +4.1% |   -0.581 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     760+ |       0 |      77 |       19 |      0 |    39 |    +4.1% |   -0.581 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     760+ |       0 |      77 |       19 |      0 |    39 |    +4.1% |   -0.581 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     761+ |       0 |      77 |       19 |      0 |    39 |    +4.1% |   -0.581 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     762+ |       0 |      77 |       19 |      0 |    39 |    +4.1% |   -0.581 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     763+ |       0 |      77 |       19 |      0 |    39 |    +4.1% |   -0.581 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     764+ |       0 |      77 |       19 |      0 |    39 |    +4.1% |   -0.581 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     765+ |       0 |      77 |       19 |      0 |    39 |    +4.1% |   -0.581 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     766+ |       0 |      77 |       19 |      0 |    39 |    +4.1% |   -0.581 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     767+ |       0 |      77 |       19 |      0 |    39 |    +4.1% |   -0.581 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     768+ |       0 |      77 |       19 |      0 |    39 |    +4.1% |   -0.581 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     769+ |       0 |      77 |       19 |      0 |    39 |    +4.1% |   -0.581 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     770+ |       0 |      77 |       19 |      0 |    39 |    +4.1% |   -0.581 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     770+ |       0 |      77 |       19 |      0 |    39 |    +4.1% |   -0.581 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     771+ |       0 |      77 |       19 |      0 |    39 |    +4.1% |   -0.581 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     772+ |       0 |      77 |       19 |      0 |    39 |    +4.1% |   -0.581 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     774+ |       0 |      78 |       19 |      0 |    39 |    +4.2% |   -0.581 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     775+ |       0 |      78 |       19 |      0 |    39 |    +4.2% |   -0.581 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     776+ |       0 |      78 |       19 |      0 |    39 |    +4.2% |   -0.581 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     777+ |       0 |      78 |       19 |      0 |    39 |    +4.2% |   -0.581 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     778+ |       0 |      78 |       19 |      0 |    39 |    +4.2% |   -0.581 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     779+ |       0 |      78 |       19 |      0 |    39 |    +4.2% |   -0.581 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     780+ |       0 |      78 |       19 |      0 |    39 |    +4.2% |   -0.581 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     782+ |       0 |      80 |       19 |      0 |    39 |    +4.2% |   -0.581 |      -11.8 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     787+ |       0 |      84 |       19 |      0 |    39 |    +4.5% |   -0.581 |      -11.7 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+     788+ |       0 |      84 |       19 |      0 |    39 |    +4.5% |   -0.581 |      -11.7 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+    final |       0 |      84 |       19 |      0 |    39 |    +4.5% |   -0.581 |      -11.7 |     27 | g_cpa.acc\[30\]$_DFFE_PN0P_/D
+------------------------------------------------------------------------------------------------------------------------------
+[INFO RSZ-0040] Inserted 19 buffers.
+[INFO RSZ-0051] Resized 84 instances: 84 up, 0 up match, 0 down, 0 VT
+[INFO RSZ-0043] Swapped pins on 39 instances.
+[WARNING RSZ-0062] Unable to repair all setup violations.
+[INFO RSZ-0505] Runtime: 48.68s
+[INFO RSZ-0033] No hold violations found.
+[INFO RSZ-0506] Runtime: 0.00s
+Took 48 seconds: repair_timing -setup_margin 0 -hold_margin 0 -repair_tns 100 -verbose
+Elapsed time: 0:01.13[h:]min:sec. CPU time: user 1.08 sys 0.07 (102%). Peak memory: 28296KB.
+Repair timing output passed lec test
+detailed_placement -quiet
+[INFO DPL-0009] Utilization: 51.8%
+[INFO DPL-0501] Legalized with 838 moves: displacement total 143.9 u, max 6.4 u; HPWL 5256.1 -> 5427.4 u (+3.3 %).
+[INFO DPL-0500] Runtime: 0.01s
+check_placement -placeable -verbose
+estimate_parasitics
+Report metrics stage 4, cts final...
+
+==========================================================================
+cts final report_design_area
+--------------------------------------------------------------------------
+Design area 1649 um^2 52% utilization.
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/mac_A_t0p9/4_1_cts.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mac_A_t0p9/4_1_cts.odb
+Elapsed time: 0:54.37[h:]min:sec. CPU time: user 6.94 sys 21.49 (52%). Peak memory: 245680KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+4_1_cts                .odb          1        1     1.02       27 e859909959
+4_1_cts                .sdc                                       17b8f17150

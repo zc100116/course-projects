@@ -1,0 +1,20 @@
+OpenROAD 93e80ff 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_sk_t1p5/2_3_floorplan_tapcell.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_sk_t1p5/2_3_floorplan_tapcell.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+[INFO PDN-0001] Inserting grid: grid
+[INFO PDN-0500] Runtime: 0.00s
+check_placement -fixed -verbose
+Design area 1183 um^2 41% utilization.
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_sk_t1p5/2_4_floorplan_pdn.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_sk_t1p5/2_4_floorplan_pdn.odb
+Elapsed time: 0:01.15[h:]min:sec. CPU time: user 0.28 sys 3.66 (341%). Peak memory: 107272KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+2_4_floorplan_pdn      .odb          1        4     3.43      104 b08ea2869f
+2_4_floorplan_pdn      .sdc                                       cc4b2d0b0a

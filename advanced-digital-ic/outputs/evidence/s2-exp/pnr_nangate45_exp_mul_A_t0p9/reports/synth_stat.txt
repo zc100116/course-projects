@@ -1,0 +1,44 @@
+
+23. Printing statistics.
+
+=== exp_mulr ===
+
+        +----------------------------Count including submodules.
+        |        +-------------------Area including submodules.
+        |        |        +----------Local count, excluding submodules.
+        |        |        |        +-Local area, excluding submodules.
+        |        |        |        | 
+      454        -      454        - wires
+      485        -      485        - wire bits
+       42        -       42        - public wires
+       73        -       73        - public wire bits
+        6        -        6        - ports
+       37        -       37        - port bits
+        -        -        -        - memories
+        -        -        -        - memory bits
+        -        -        -        - processes
+      322  757.834      322  757.834 cells
+       85    90.44       85    90.44   AND2_X1
+        1    2.394        1    2.394   AOI211_X2
+       10    10.64       10    10.64   AOI21_X1
+       25    19.95       25    19.95   BUF_X1
+        1    1.862        1    1.862   BUF_X4
+       36  162.792       36  162.792   DFF_X1
+       71  302.176       71  302.176   FA_X1
+       37    98.42       37    98.42   HA_X1
+        9    4.788        9    4.788   INV_X1
+        4    3.192        4    3.192   NAND2_X1
+        4    4.256        4    4.256   NAND3_X1
+        5     3.99        5     3.99   NOR2_X1
+        1     1.33        1     1.33   NOR2_X2
+        9    9.576        9    9.576   OAI21_X1
+        1    1.862        1    1.862   OAI21_X2
+        2    5.852        2    5.852   OAI221_X2
+        1     1.33        1     1.33   OR3_X1
+       10    15.96       10    15.96   XNOR2_X1
+        1     2.66        1     2.66   XNOR2_X2
+        9   14.364        9   14.364   XOR2_X1
+
+   Chip area for module '\exp_mulr': 757.834000
+     of which used for sequential elements: 162.792000 (21.48%)
+

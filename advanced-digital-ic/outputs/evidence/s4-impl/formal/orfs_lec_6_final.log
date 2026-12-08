@@ -1,0 +1,108 @@
+[2026-12-07 18:09:34.168] [miter_logger] [info] MiterStrategy::run starting
+[2026-12-07 18:09:34.168] [miter_logger] [info] Collecting POs for design 0: sa_top
+
+[2026-12-07 18:09:35.899] [miter_logger] [info] Collected 12126 PIs for design 0
+
+[2026-12-07 18:09:35.899] [miter_logger] [info] Collected 14405 POs for design 0
+
+[2026-12-07 18:09:35.900] [miter_logger] [info] design 0 PI summary by model/term (12126 total terminals, 14 unique rows):
+| Model   | Term        | Count |
+|---------|-------------|-------|
+| DFF_X1  | Q           |  3848 |
+| DFF_X1  | QN          |  3848 |
+| DFFR_X1 | Q           |  2144 |
+| DFFR_X1 | QN          |  2144 |
+| sa_top  | in_a        |    64 |
+| sa_top  | in_b        |    64 |
+| DFFS_X1 | Q           |     4 |
+| DFFS_X1 | QN          |     4 |
+| sa_top  | clk         |     1 |
+| sa_top  | in_a_signed |     1 |
+| sa_top  | in_b_signed |     1 |
+| sa_top  | in_last     |     1 |
+| sa_top  | in_valid    |     1 |
+| sa_top  | rst_n       |     1 |
+
+[2026-12-07 18:09:35.900] [miter_logger] [info] design 0 PO summary by model/term (14405 total terminals, 11 unique rows):
+| Model   | Term      | Count |
+|---------|-----------|-------|
+| DFF_X1  | CK        |  3848 |
+| DFF_X1  | D         |  3848 |
+| DFFR_X1 | CK        |  2144 |
+| DFFR_X1 | D         |  2144 |
+| DFFR_X1 | RN        |  2144 |
+| sa_top  | out_data  |   256 |
+| sa_top  | out_valid |     8 |
+| DFFS_X1 | CK        |     4 |
+| DFFS_X1 | D         |     4 |
+| DFFS_X1 | SN        |     4 |
+| sa_top  | in_ready  |     1 |
+
+[2026-12-07 18:09:35.902] [miter_logger] [info] Collecting POs for design 1: sa_top
+
+[2026-12-07 18:09:36.618] [miter_logger] [info] size of common inputs: 12126
+[2026-12-07 18:09:36.618] [miter_logger] [info] size of diff0 inputs: 0
+[2026-12-07 18:09:36.618] [miter_logger] [info] size of diff1 inputs: 0
+[2026-12-07 18:09:36.622] [miter_logger] [info] Collected 12126 PIs for design 1
+
+[2026-12-07 18:09:36.622] [miter_logger] [info] Collected 14405 POs for design 1
+
+[2026-12-07 18:09:36.623] [miter_logger] [info] design 1 PI summary by model/term (12126 total terminals, 18 unique rows):
+| Model   | Term        | Count |
+|---------|-------------|-------|
+| DFF_X1  | Q           |  3841 |
+| DFF_X1  | QN          |  3841 |
+| DFFR_X1 | Q           |  2143 |
+| DFFR_X1 | QN          |  2143 |
+| sa_top  | in_a        |    64 |
+| sa_top  | in_b        |    64 |
+| DFF_X2  | Q           |     7 |
+| DFF_X2  | QN          |     7 |
+| DFFS_X1 | Q           |     4 |
+| DFFS_X1 | QN          |     4 |
+| DFFR_X2 | Q           |     1 |
+| DFFR_X2 | QN          |     1 |
+| sa_top  | clk         |     1 |
+| sa_top  | in_a_signed |     1 |
+| sa_top  | in_b_signed |     1 |
+| sa_top  | in_last     |     1 |
+| sa_top  | in_valid    |     1 |
+| sa_top  | rst_n       |     1 |
+
+[2026-12-07 18:09:36.624] [miter_logger] [info] design 1 PO summary by model/term (14405 total terminals, 16 unique rows):
+| Model   | Term      | Count |
+|---------|-----------|-------|
+| DFF_X1  | CK        |  3841 |
+| DFF_X1  | D         |  3841 |
+| DFFR_X1 | CK        |  2143 |
+| DFFR_X1 | D         |  2143 |
+| DFFR_X1 | RN        |  2143 |
+| sa_top  | out_data  |   256 |
+| sa_top  | out_valid |     8 |
+| DFF_X2  | CK        |     7 |
+| DFF_X2  | D         |     7 |
+| DFFS_X1 | CK        |     4 |
+| DFFS_X1 | D         |     4 |
+| DFFS_X1 | SN        |     4 |
+| DFFR_X2 | CK        |     1 |
+| DFFR_X2 | D         |     1 |
+| DFFR_X2 | RN        |     1 |
+| sa_top  | in_ready  |     1 |
+
+[2026-12-07 18:09:36.624] [miter_logger] [info] normalizeInputs: starting
+[2026-12-07 18:09:36.645] [miter_logger] [info] size of common inputs: 12126
+[2026-12-07 18:09:36.645] [miter_logger] [info] size of diff0 inputs: 0
+[2026-12-07 18:09:36.645] [miter_logger] [info] size of diff1 inputs: 0
+[2026-12-07 18:09:36.648] [miter_logger] [info] normalizeOutputs: starting
+[2026-12-07 18:09:36.674] [miter_logger] [info] size of common outputs: 14405
+[2026-12-07 18:09:36.674] [miter_logger] [info] size of diff0 outputs: 0
+[2026-12-07 18:09:36.674] [miter_logger] [info] size of diff1 outputs: 0
+[2026-12-07 18:09:36.677] [miter_logger] [info] size of PIs in circuit 0: 12126
+[2026-12-07 18:09:36.677] [miter_logger] [info] size of PIs in circuit 1: 12126
+[2026-12-07 18:09:36.677] [miter_logger] [info] size of POs in circuit 0: 14405
+[2026-12-07 18:09:36.677] [miter_logger] [info] size of POs in circuit 1: 14405
+[2026-12-07 18:09:39.836] [miter_logger] [info] Building miter expression
+[2026-12-07 18:09:39.838] [miter_logger] [info] Finished building miter expression
+[2026-12-07 18:09:39.862] [miter_logger] [info] Starting solver
+[2026-12-07 18:09:40.789] [miter_logger] [info] SAT solver finished: UNSAT
+[2026-12-07 18:09:40.789] [miter_logger] [info] Circuits are IDENTICAL

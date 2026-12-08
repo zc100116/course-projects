@@ -1,0 +1,60 @@
+
+23. Printing statistics.
+
+=== exp_mac ===
+
+        +----------------------------Count including submodules.
+        |        +-------------------Area including submodules.
+        |        |        +----------Local count, excluding submodules.
+        |        |        |        +-Local area, excluding submodules.
+        |        |        |        | 
+      807        -      807        - wires
+      852        -      852        - wire bits
+      297        -      297        - public wires
+      342        -      342        - public wire bits
+        9        -        9        - ports
+       54        -       54        - port bits
+        -        -        -        - memories
+        -        -        -        - memory bits
+        -        -        -        - processes
+      681 1.18E+03      681 1.18E+03 cells
+       17   18.088       17   18.088   AND2_X1
+        9    11.97        9    11.97   AND3_X1
+        1    1.596        1    1.596   AND4_X1
+        1    2.394        1    2.394   AOI211_X2
+       75     79.8       75     79.8   AOI21_X1
+        7   13.034        7   13.034   AOI21_X2
+        1    3.458        1    3.458   AOI21_X4
+       10    15.96       10    15.96   AOI221_X1
+        9    11.97        9    11.97   AOI22_X1
+        1    2.394        1    2.394   AOI22_X2
+       49   39.102       49   39.102   BUF_X1
+        6    6.384        6    6.384   BUF_X2
+        1    1.862        1    1.862   BUF_X4
+       34   180.88       34   180.88   DFFR_X1
+       18   81.396       18   81.396   DFF_X1
+       55   234.08       55   234.08   FA_X1
+       42   111.72       42   111.72   HA_X1
+       63   33.516       63   33.516   INV_X1
+       35    65.17       35    65.17   MUX2_X1
+       56   44.688       56   44.688   NAND2_X1
+        9    9.576        9    9.576   NAND3_X1
+        2     2.66        2     2.66   NAND4_X1
+       59   47.082       59   47.082   NOR2_X1
+        1     1.33        1     1.33   NOR2_X2
+       15    15.96       15    15.96   NOR3_X1
+        1    2.394        1    2.394   NOR4_X2
+        4    9.576        4    9.576   OAI211_X2
+       54   57.456       54   57.456   OAI21_X1
+        3    4.788        3    4.788   OAI221_X1
+        1    2.128        1    2.128   OAI222_X1
+        8    10.64        8    10.64   OAI22_X1
+        2    2.128        2    2.128   OR2_X1
+        1    1.596        1    1.596   OR3_X2
+        1    3.458        1    3.458   OR4_X4
+       21   33.516       21   33.516   XNOR2_X1
+        9   14.364        9   14.364   XOR2_X1
+
+   Chip area for module '\exp_mac': 1178.114000
+     of which used for sequential elements: 262.276000 (22.26%)
+

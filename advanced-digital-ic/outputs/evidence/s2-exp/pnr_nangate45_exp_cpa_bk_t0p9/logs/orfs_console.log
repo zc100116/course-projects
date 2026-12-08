@@ -1,0 +1,2478 @@
+/opt/eda-open/current/flow/scripts/synth.sh /opt/eda-open/current/flow/scripts/synth_canonicalize.tcl /home/userone/sa_proj/build/orfs/logs/nangate45/exp/cpa_bk_t0p9/1_1_yosys_canonicalize.log
+Using ABC speed script.
+1. Executing Liberty frontend: /opt/eda-open/current/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
+2. Executing Liberty frontend: /opt/eda-open/current/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
+3. Executing Verilog-2005 frontend: /home/userone/sa_proj/rtl/exp/exp_mac.v
+4. Executing Verilog-2005 frontend: /home/userone/sa_proj/rtl/exp/exp_variants.v
+5. Executing Verilog-2005 frontend: /home/userone/sa_proj/rtl/exp/gen/exp_cpa18.v
+6. Executing Verilog-2005 frontend: /home/userone/sa_proj/rtl/exp/gen/exp_tree_csa.v
+7. Executing Verilog-2005 frontend: /home/userone/sa_proj/rtl/exp/gen/exp_tree_mul.v
+8. Executing Verilog-2005 frontend: /home/userone/sa_proj/rtl/pe/gen/sa_cpa32.v
+9. Executing Verilog-2005 frontend: /home/userone/sa_proj/rtl/pe/gen/sa_tree_mac.v
+10. Executing Verilog-2005 frontend: /home/userone/sa_proj/rtl/pe/sa_booth9.v
+11. Executing Verilog-2005 frontend: /home/userone/sa_proj/rtl/pe/sa_cells.v
+12. Executing Verilog-2005 frontend: /home/userone/sa_proj/rtl/pe/sa_mac.v
+13. Executing Verilog-2005 frontend: /home/userone/sa_proj/rtl/pe/sa_pe.v
+14. Executing Verilog-2005 frontend: /opt/eda-open/current/flow/platforms/nangate45/cells_clkgate.v
+15. Executing AST frontend in derive mode using pre-parsed AST for module `\exp_mac'.
+16. Executing AST frontend in derive mode using pre-parsed AST for module `\exp_mac'.
+17. Executing HIERARCHY pass (managing design hierarchy).
+18. Executing AST frontend in derive mode using pre-parsed AST for module `\exp_mac'.
+18.1. Analyzing design hierarchy..
+18.2. Executing AST frontend in derive mode using pre-parsed AST for module `\sa_mac'.
+18.3. Analyzing design hierarchy..
+18.4. Executing AST frontend in derive mode using pre-parsed AST for module `\sa_cpa32'.
+18.5. Executing AST frontend in derive mode using pre-parsed AST for module `\sa_tree_mac'.
+18.6. Executing AST frontend in derive mode using pre-parsed AST for module `\sa_booth9'.
+18.7. Analyzing design hierarchy..
+18.8. Executing AST frontend in derive mode using pre-parsed AST for module `\sa_ha'.
+18.9. Executing AST frontend in derive mode using pre-parsed AST for module `\sa_fa'.
+18.10. Analyzing design hierarchy..
+18.11. Analyzing design hierarchy..
+19. Executing OPT_CLEAN pass (remove unused cells and wires).
+Warning: Ignoring module sa_booth9 because it contains processes (run 'proc' command first).
+Warning: Ignoring module exp_mac because it contains processes (run 'proc' command first).
+20. Executing RTLIL backend.
+Warnings: 2 unique messages, 2 total
+End of script. Logfile hash: 840bb47a7b, time: 0.38s, user: 0.16s, system: 0.05s, MEM: 43.50 MB peak
+Yosys 0.68+ (git sha1 a5af9d690, Release, GNU /usr/bin/c++ 11.5.0) [github.com/The-OpenROAD-Project/yosys at HEAD]
+Time spent: 56% 4x read_liberty (0 sec), 22% 24x read_verilog (0 sec), ...
+Elapsed time: 0:00.39[h:]min:sec. CPU time: user 0.30 sys 0.08 (98%). Peak memory: 47488KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+1_1_yosys_canonicalize .rtlil        0        0     0.97       46 e1859074b9
+/opt/eda-open/current/flow/scripts/synth.sh /opt/eda-open/current/flow/scripts/synth.tcl /home/userone/sa_proj/build/orfs/logs/nangate45/exp/cpa_bk_t0p9/1_2_yosys.log
+Using ABC speed script.
+1. Executing RTLIL frontend.
+2. Executing HIERARCHY pass (managing design hierarchy).
+2.1. Analyzing design hierarchy..
+2.2. Analyzing design hierarchy..
+3. Executing SYNTH pass.
+3.1. Executing HIERARCHY pass (managing design hierarchy).
+3.1.1. Analyzing design hierarchy..
+3.1.2. Analyzing design hierarchy..
+3.2. Executing PROC pass (convert processes to netlists).
+3.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+3.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+3.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+3.2.4. Executing PROC_INIT pass (extract init attributes).
+3.2.5. Executing PROC_ARST pass (detect async resets in processes).
+3.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+3.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+3.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+3.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+3.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+3.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+3.2.12. Executing OPT_EXPR pass (perform const folding).
+3.3. Executing CHECK pass (checking for obvious problems).
+3.4. Executing FLATTEN pass (flatten design).
+3.5. Executing OPT_EXPR pass (perform const folding).
+3.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+3.7. Executing CHECK pass (checking for obvious problems).
+3.8. Executing OPT pass (performing simple optimizations).
+3.8.1. Executing OPT_EXPR pass (perform const folding).
+3.8.2. Executing OPT_MERGE pass (detect identical cells).
+3.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+3.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+3.8.5. Executing OPT_MERGE pass (detect identical cells).
+3.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+3.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+3.8.8. Executing OPT_EXPR pass (perform const folding).
+3.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+3.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+3.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+3.8.12. Executing OPT_MERGE pass (detect identical cells).
+3.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+3.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+3.8.15. Executing OPT_EXPR pass (perform const folding).
+3.8.16. Finished fast OPT passes. (There is nothing left to do.)
+3.9. Executing FSM pass (extract and optimize FSM).
+3.9.1. Executing FSM_DETECT pass (finding FSMs in design).
+3.9.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+3.9.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+3.9.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+3.9.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+3.9.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+3.9.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+3.9.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+3.10. Executing OPT pass (performing simple optimizations).
+3.10.1. Executing OPT_EXPR pass (perform const folding).
+3.10.2. Executing OPT_MERGE pass (detect identical cells).
+3.10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+3.10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+3.10.5. Executing OPT_MERGE pass (detect identical cells).
+3.10.6. Executing OPT_DFF pass (perform DFF optimizations).
+3.10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+3.10.8. Executing OPT_EXPR pass (perform const folding).
+3.10.9. Rerunning OPT passes. (Maybe there is more to do..)
+3.10.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+3.10.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+3.10.12. Executing OPT_MERGE pass (detect identical cells).
+3.10.13. Executing OPT_DFF pass (perform DFF optimizations).
+3.10.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+3.10.15. Executing OPT_EXPR pass (perform const folding).
+3.10.16. Finished fast OPT passes. (There is nothing left to do.)
+3.11. Executing WREDUCE pass (reducing word size of cells).
+3.12. Executing PEEPOPT pass (run peephole optimizers).
+3.13. Executing OPT_CLEAN pass (remove unused cells and wires).
+3.14. Executing ALUMACC pass (create $alu and $macc cells).
+3.15. Executing SHARE pass (SAT-based resource sharing).
+3.16. Executing OPT pass (performing simple optimizations).
+3.16.1. Executing OPT_EXPR pass (perform const folding).
+3.16.2. Executing OPT_MERGE pass (detect identical cells).
+3.16.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+3.16.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+3.16.5. Executing OPT_MERGE pass (detect identical cells).
+3.16.6. Executing OPT_DFF pass (perform DFF optimizations).
+3.16.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+3.16.8. Executing OPT_EXPR pass (perform const folding).
+3.16.9. Finished fast OPT passes. (There is nothing left to do.)
+3.17. Executing MEMORY pass.
+3.17.1. Executing OPT_MEM pass (optimize memories).
+3.17.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+3.17.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+3.17.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+3.17.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+3.17.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+3.17.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+3.17.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+3.17.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+3.17.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+3.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+4. Executing MEMORY_COLLECT pass (generating $mem cells).
+5. Executing JSON backend.
+6. Executing SYNTH pass.
+6.1. Executing OPT pass (performing simple optimizations).
+6.1.1. Executing OPT_EXPR pass (perform const folding).
+6.1.2. Executing OPT_MERGE pass (detect identical cells).
+6.1.3. Executing OPT_DFF pass (perform DFF optimizations).
+6.1.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+6.1.5. Finished fast OPT passes.
+6.2. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+6.3. Executing OPT pass (performing simple optimizations).
+6.3.1. Executing OPT_EXPR pass (perform const folding).
+6.3.2. Executing OPT_MERGE pass (detect identical cells).
+6.3.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+6.3.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+6.3.5. Executing OPT_MERGE pass (detect identical cells).
+6.3.6. Executing OPT_SHARE pass.
+6.3.7. Executing OPT_DFF pass (perform DFF optimizations).
+6.3.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+6.3.9. Executing OPT_EXPR pass (perform const folding).
+6.3.10. Finished fast OPT passes. (There is nothing left to do.)
+6.4. Executing TECHMAP pass (map to technology primitives).
+6.4.1. Executing Verilog-2005 frontend: /opt/eda-open/toolchain-20261204/yosys/bin/../share/yosys/techmap.v
+6.4.2. Executing Verilog-2005 frontend: /opt/eda-open/current/flow/platforms/common/lcu_kogge_stone.v
+6.4.3. Continuing TECHMAP pass.
+6.5. Executing OPT pass (performing simple optimizations).
+6.5.1. Executing OPT_EXPR pass (perform const folding).
+6.5.2. Executing OPT_MERGE pass (detect identical cells).
+6.5.3. Executing OPT_DFF pass (perform DFF optimizations).
+6.5.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+6.5.5. Finished fast OPT passes.
+6.6. Executing HIERARCHY pass (managing design hierarchy).
+6.6.1. Analyzing design hierarchy..
+6.6.2. Analyzing design hierarchy..
+6.7. Printing statistics.
+6.8. Executing CHECK pass (checking for obvious problems).
+7. Executing OPT pass (performing simple optimizations).
+7.1. Executing OPT_EXPR pass (perform const folding).
+7.2. Executing OPT_MERGE pass (detect identical cells).
+7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+7.5. Executing OPT_MERGE pass (detect identical cells).
+7.6. Executing OPT_DFF pass (perform DFF optimizations).
+7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+7.8. Executing OPT_EXPR pass (perform const folding).
+7.9. Rerunning OPT passes. (Maybe there is more to do..)
+7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+7.12. Executing OPT_MERGE pass (detect identical cells).
+7.13. Executing OPT_DFF pass (perform DFF optimizations).
+7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+7.15. Executing OPT_EXPR pass (perform const folding).
+7.16. Finished fast OPT passes. (There is nothing left to do.)
+8. Executing EXTRACT_FA pass (find and extract full/half adders).
+9. Executing TECHMAP pass (map to technology primitives).
+9.1. Executing Verilog-2005 frontend: /opt/eda-open/current/flow/platforms/nangate45/cells_adders.v
+9.2. Continuing TECHMAP pass.
+10. Executing TECHMAP pass (map to technology primitives).
+10.1. Executing Verilog-2005 frontend: /opt/eda-open/toolchain-20261204/yosys/bin/../share/yosys/techmap.v
+10.2. Continuing TECHMAP pass.
+11. Executing OPT pass (performing simple optimizations).
+11.1. Executing OPT_EXPR pass (perform const folding).
+11.2. Executing OPT_MERGE pass (detect identical cells).
+11.3. Executing OPT_DFF pass (perform DFF optimizations).
+11.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+11.5. Finished fast OPT passes.
+12. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+13. Executing TECHMAP pass (map to technology primitives).
+13.1. Executing Verilog-2005 frontend: /opt/eda-open/current/flow/platforms/nangate45/cells_latch.v
+13.2. Continuing TECHMAP pass.
+14. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+14.1. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+15. Executing OPT pass (performing simple optimizations).
+15.1. Executing OPT_EXPR pass (perform const folding).
+15.2. Executing OPT_MERGE pass (detect identical cells).
+15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+15.5. Executing OPT_MERGE pass (detect identical cells).
+15.6. Executing OPT_DFF pass (perform DFF optimizations).
+15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+15.8. Executing OPT_EXPR pass (perform const folding).
+15.9. Rerunning OPT passes. (Maybe there is more to do..)
+15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+15.12. Executing OPT_MERGE pass (detect identical cells).
+15.13. Executing OPT_DFF pass (perform DFF optimizations).
+15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+15.15. Executing OPT_EXPR pass (perform const folding).
+15.16. Finished fast OPT passes. (There is nothing left to do.)
+16. Executing SETUNDEF pass (replace undef values with defined constants).
+abc -script /opt/eda-open/current/flow/scripts/abc_speed.script -liberty /opt/eda-open/current/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib -dont_use TAPCELL_X1 -dont_use FILLCELL_X1 -dont_use AOI211_X1 -dont_use OAI211_X1 -constr /home/userone/sa_proj/build/orfs/objects/nangate45/exp/cpa_bk_t0p9/abc.constr
+17. Executing ABC pass (technology mapping using ABC).
+17.1. Extracting gate netlist of module `\exp_mac' to `<abc-temp-dir>/input.blif'..
+17.1.1. Executed ABC.
+17.1.2. Re-integrating ABC results.
+18. Executing SPLITNETS pass (splitting up multi-bit signals).
+19. Executing OPT_CLEAN pass (remove unused cells and wires).
+20. Executing HILOMAP pass (mapping to constant drivers).
+21. Executing INSBUF pass (insert buffer cells for connected wires).
+22. Executing CHECK pass (checking for obvious problems).
+23. Printing statistics.
+24. Executing CHECK pass (checking for obvious problems).
+25. Executing Verilog backend.
+25.1. Executing BMUXMAP pass.
+25.2. Executing DEMUXMAP pass.
+End of script. Logfile hash: 1fab7401af, time: 2.00s, user: 0.92s, system: 0.34s, MEM: 47.75 MB peak
+Yosys 0.68+ (git sha1 a5af9d690, Release, GNU /usr/bin/c++ 11.5.0) [github.com/The-OpenROAD-Project/yosys at HEAD]
+Time spent: 26% 1x abc (0 sec), 23% 1x extract_fa (0 sec), ...
+Elapsed time: 0:02.01[h:]min:sec. CPU time: user 1.47 sys 0.38 (92%). Peak memory: 50172KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+1_2_yosys              .v            2        2     0.92       48 8ca3918288
+cp /home/userone/sa_proj/flow/nangate45/exp/constraint.sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/1_2_yosys.sdc
+touch -r /home/userone/sa_proj/flow/nangate45/exp/constraint.sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/1_2_yosys.sdc
+/opt/eda-open/python-env-20261204/bin/python3 /opt/eda-open/current/flow/scripts/run_command.py --log /home/userone/sa_proj/build/orfs/logs/nangate45/exp/cpa_bk_t0p9/write_binary_libs.tmp.log --tee -- /usr/local/bin/openroad -exit -no_init -threads 2  /opt/eda-open/current/flow/scripts/write_binary_libs.tcl
+OpenROAD 93e80ff 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+Binary liberty files: 0 written, 1 already cached
+Elapsed time: 0:00.46[h:]min:sec. CPU time: user 0.21 sys 0.15 (77%). Peak memory: 85696KB.
+mv /home/userone/sa_proj/build/orfs/logs/nangate45/exp/cpa_bk_t0p9/write_binary_libs.tmp.log /home/userone/sa_proj/build/orfs/logs/nangate45/exp/cpa_bk_t0p9/write_binary_libs.log
+OpenROAD 93e80ff 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+mkdir -p /home/userone/sa_proj/build/orfs/objects/nangate45/exp/cpa_bk_t0p9
+/opt/eda-open/current/flow/scripts/flow.sh 1_synth synth_odb
+Running synth_odb.tcl, stage 1_synth
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+[INFO ODB-0227] LEF file: /opt/eda-open/current/flow/platforms/nangate45/lef/NangateOpenCellLibrary.tech.lef, created 22 layers, 27 vias
+[INFO ODB-0227] LEF file: /opt/eda-open/current/flow/platforms/nangate45/lef/NangateOpenCellLibrary.macro.mod.lef, created 135 library cells
+link_design exp_mac
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/1_2_yosys.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+eliminate_dead_logic
+Removed 0 unused instances and 0 unused nets.
+Design area 1158 um^2 100% utilization.
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/1_synth.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/1_synth.odb
+Elapsed time: 0:02.40[h:]min:sec. CPU time: user 0.39 sys 10.67 (460%). Peak memory: 106300KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+1_synth                .odb          2       11     4.61      103 21e5dec84e
+1_synth                .sdc                                       e09be243b1
+/opt/eda-open/current/flow/scripts/flow.sh 2_1_floorplan floorplan
+Running floorplan.tcl, stage 2_1_floorplan
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/1_synth.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/1_synth.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+source /opt/eda-open/current/flow/platforms/nangate45/global_connect.tcl
+global_connect
+
+==========================================================================
+Floorplan check_setup
+--------------------------------------------------------------------------
+Warning: There is 1 input port missing set_input_delay.
+number instances in verilog is 665
+initialize_floorplan -utilization 40 -aspect_ratio 1.0 -core_space 1.0 -site FreePDK45_38x28_10R_NP_162NW_34O
+[INFO IFP-0107] Defining die area using utilization: 40.00% and aspect ratio: 1.
+[WARNING IFP-0028] Core area lower left (1.000, 1.000) snapped to (1.140, 1.400).
+[INFO IFP-0001] Added 38 rows of 282 site FreePDK45_38x28_10R_NP_162NW_34O.
+[INFO IFP-0100] Die BBox:  (  0.000  0.000 ) ( 55.810 55.810 ) um
+[INFO IFP-0101] Core BBox: (  1.140  1.400 ) ( 54.720 54.600 ) um
+[INFO IFP-0102] Core area:                         2850.456 um^2
+[INFO IFP-0103] Total instances area:              1158.164 um^2
+[INFO IFP-0104] Effective utilization:                0.406
+[INFO IFP-0105] Number of instances:                    665
+source /opt/eda-open/current/flow/platforms/nangate45/make_tracks.tcl
+source /opt/eda-open/current/flow/platforms/nangate45/fastroute.tcl
+set_dont_use "TAPCELL_X1 FILLCELL_X1 AOI211_X1 OAI211_X1"
+repair_tie_fanout -separation 0 NangateOpenCellLibrary/LOGIC0_X1/Z
+repair_tie_fanout -separation 0 NangateOpenCellLibrary/LOGIC1_X1/Z
+repair_timing -setup_margin 0 -hold_margin 0 -repair_tns 100 -setup -skip_last_gasp -sequence unbuffer,sizeup,swap,vt_swap -verbose
+[WARNING EST-0027] no estimated parasitics. Using wire load models.
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove 
+[INFO RSZ-0094] Found 26 endpoints with setup violations.
+[INFO RSZ-0099] Repairing 26 out of 26 (100.00%) violating endpoints...
+   Iter   | Removed | Resized | Inserted | Cloned |  Pin  |   Area   |    WNS   |    TNS     |  Viol  |  Worst
+          | Buffers |  Gates  | Buffers  |  Gates | Swaps |          |          |            | Endpts | Endpoint
+------------------------------------------------------------------------------------------------------------------------------
+       0* |       0 |       0 |        0 |      0 |     0 |    +0.0% |   -0.384 |       -6.4 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+      10* |       0 |       9 |        0 |      0 |     0 |    +0.4% |   -0.346 |       -5.5 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+      20* |       0 |      17 |        0 |      0 |     2 |    +0.6% |   -0.327 |       -4.9 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+      30* |       0 |      24 |        0 |      0 |     5 |    +1.1% |   -0.305 |       -4.6 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+      40* |       0 |      32 |        0 |      0 |     7 |    +1.3% |   -0.292 |       -4.4 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+      50* |       0 |      39 |        0 |      0 |    10 |    +1.6% |   -0.282 |       -4.3 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+      60* |       0 |      48 |        0 |      0 |    11 |    +2.0% |   -0.277 |       -4.2 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+      70* |       0 |      57 |        0 |      0 |    12 |    +2.8% |   -0.275 |       -4.2 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+      80* |       0 |      63 |        0 |      0 |    16 |    +3.4% |   -0.280 |       -4.2 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+      86* |       0 |      57 |        0 |      0 |    12 |    +2.8% |   -0.275 |       -4.2 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+      90* |       0 |      58 |        0 |      0 |    14 |    +3.0% |   -0.288 |       -4.4 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+      96* |       0 |      57 |        0 |      0 |    14 |    +2.8% |   -0.275 |       -4.2 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     100* |       0 |      58 |        0 |      0 |    16 |    +2.8% |   -0.275 |       -4.2 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     108* |       0 |      58 |        0 |      0 |    16 |    +2.8% |   -0.275 |       -4.2 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     110* |       0 |      58 |        0 |      0 |    17 |    +2.8% |   -0.275 |       -4.2 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     117* |       0 |      58 |        0 |      0 |    17 |    +2.8% |   -0.275 |       -4.2 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     120* |       0 |      60 |        0 |      0 |    17 |    +3.1% |   -0.285 |       -4.3 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     125* |       0 |      58 |        0 |      0 |    17 |    +2.8% |   -0.275 |       -4.2 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     130* |       0 |      62 |        0 |      0 |    17 |    +3.3% |   -0.285 |       -4.3 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     133* |       0 |      58 |        0 |      0 |    17 |    +2.8% |   -0.275 |       -4.2 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     140* |       0 |      64 |        0 |      0 |    17 |    +3.7% |   -0.282 |       -4.3 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     141* |       0 |      58 |        0 |      0 |    17 |    +2.8% |   -0.275 |       -4.2 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     149* |       0 |      58 |        0 |      0 |    17 |    +2.8% |   -0.275 |       -4.2 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     150* |       0 |      58 |        0 |      0 |    17 |    +2.8% |   -0.275 |       -4.2 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     160* |       0 |      67 |        0 |      0 |    18 |    +3.6% |   -0.287 |       -4.2 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     162* |       0 |      58 |        0 |      0 |    17 |    +2.8% |   -0.275 |       -4.2 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     170* |       0 |      63 |        0 |      0 |    19 |    +3.3% |   -0.286 |       -4.1 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     180* |       0 |      72 |        0 |      0 |    20 |    +4.4% |   -0.292 |       -4.1 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     180* |       0 |      58 |        0 |      0 |    17 |    +2.8% |   -0.275 |       -4.2 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     190* |       0 |      66 |        0 |      0 |    18 |    +3.7% |   -0.290 |       -4.1 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     200* |       0 |      75 |        0 |      0 |    19 |    +4.5% |   -0.301 |       -4.3 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     200* |       0 |      58 |        0 |      0 |    17 |    +2.8% |   -0.275 |       -4.2 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     210* |       0 |      67 |        0 |      0 |    17 |    +3.6% |   -0.305 |       -4.4 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     220* |       0 |      76 |        0 |      0 |    18 |    +4.3% |   -0.308 |       -4.4 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     223* |       0 |      58 |        0 |      0 |    17 |    +2.8% |   -0.275 |       -4.2 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     230* |       0 |      63 |        0 |      0 |    18 |    +3.3% |   -0.286 |       -4.3 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     240* |       0 |      72 |        0 |      0 |    19 |    +4.3% |   -0.296 |       -4.4 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     244* |       0 |      58 |        0 |      0 |    17 |    +2.8% |   -0.275 |       -4.2 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     250* |       0 |      63 |        0 |      0 |    17 |    +3.3% |   -0.286 |       -4.1 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     260* |       0 |      71 |        0 |      0 |    19 |    +4.3% |   -0.290 |       -4.1 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     260* |       0 |      58 |        0 |      0 |    17 |    +2.8% |   -0.275 |       -4.2 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     270* |       0 |      65 |        0 |      0 |    19 |    +3.5% |   -0.283 |       -4.2 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     272* |       0 |      58 |        0 |      0 |    17 |    +2.8% |   -0.275 |       -4.2 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     280* |       0 |      64 |        0 |      0 |    18 |    +3.2% |   -0.279 |       -4.0 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     290* |       0 |      74 |        0 |      0 |    18 |    +4.2% |   -0.308 |       -4.4 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     293* |       0 |      58 |        0 |      0 |    17 |    +2.8% |   -0.275 |       -4.2 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     300* |       0 |      64 |        0 |      0 |    17 |    +3.4% |   -0.288 |       -4.1 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     306* |       0 |      58 |        0 |      0 |    17 |    +2.8% |   -0.275 |       -4.2 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     310* |       0 |      61 |        0 |      0 |    17 |    +3.1% |   -0.279 |       -4.1 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     320* |       0 |      69 |        0 |      0 |    19 |    +3.9% |   -0.279 |       -4.0 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     320* |       0 |      58 |        0 |      0 |    17 |    +2.8% |   -0.275 |       -4.2 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     330* |       0 |      67 |        0 |      0 |    17 |    +3.8% |   -0.295 |       -4.4 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     335* |       0 |      59 |        0 |      0 |    17 |    +2.9% |   -0.275 |       -4.2 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     340* |       0 |      63 |        0 |      0 |    17 |    +3.2% |   -0.279 |       -4.1 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     348* |       0 |      59 |        0 |      0 |    17 |    +2.9% |   -0.275 |       -4.2 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     350* |       0 |      60 |        0 |      0 |    17 |    +2.9% |   -0.275 |       -4.2 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     360* |       0 |      70 |        0 |      0 |    17 |    +3.8% |   -0.298 |       -4.3 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     368* |       0 |      60 |        0 |      0 |    17 |    +2.9% |   -0.275 |       -4.2 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     370* |       0 |      61 |        0 |      0 |    17 |    +3.1% |   -0.277 |       -4.2 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     380* |       0 |      70 |        0 |      0 |    18 |    +3.7% |   -0.278 |       -4.0 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     387* |       0 |      60 |        0 |      0 |    17 |    +2.9% |   -0.275 |       -4.2 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     390* |       0 |      62 |        0 |      0 |    17 |    +3.1% |   -0.277 |       -4.2 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     400* |       0 |      72 |        0 |      0 |    17 |    +3.9% |   -0.282 |       -4.2 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     410* |       0 |      78 |        0 |      0 |    21 |    +4.4% |   -0.283 |       -4.1 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     410* |       0 |      60 |        0 |      0 |    17 |    +2.9% |   -0.275 |       -4.2 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     420* |       0 |      69 |        0 |      0 |    17 |    +3.7% |   -0.282 |       -4.2 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     427* |       0 |      61 |        0 |      0 |    17 |    +3.0% |   -0.275 |       -4.1 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     428* |       0 |      61 |        0 |      0 |    17 |    +3.0% |   -0.275 |       -4.1 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     429* |       0 |      61 |        0 |      0 |    17 |    +3.0% |   -0.275 |       -4.1 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     429* |       0 |      61 |        0 |      0 |    17 |    +3.0% |   -0.275 |       -4.1 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+    final |       0 |      61 |        0 |      0 |    17 |    +3.0% |   -0.275 |       -4.1 |     24 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+------------------------------------------------------------------------------------------------------------------------------
+[INFO RSZ-0051] Resized 61 instances: 61 up, 0 up match, 0 down, 0 VT
+[INFO RSZ-0043] Swapped pins on 17 instances.
+[WARNING RSZ-0062] Unable to repair all setup violations.
+[INFO RSZ-0505] Runtime: 19.81s
+Took 20 seconds: repair_timing -setup_margin 0 -hold_margin 0 -repair_tns 100 -setup -skip_last_gasp -sequence unbuffer,sizeup,swap,vt_swap -verbose
+Default units for flow
+ time 1ns
+ capacitance 1fF
+ resistance 1kohm
+ voltage 1v
+ current 1mA
+ power 1nW
+ distance 1um
+   Layer   | Unit Resistance | Unit Capacitance 
+           |       (kohm/um) |          (fF/um)
+------------------------------------------------
+    metal1 |        5.43e-03 |         7.42e-02
+    metal2 |        3.57e-03 |         8.34e-02
+    metal3 |        3.57e-03 |         1.04e-01
+    metal4 |        1.50e-03 |         1.19e-01
+    metal5 |        1.50e-03 |         1.09e-01
+    metal6 |        1.50e-03 |         1.14e-01
+    metal7 |        1.88e-04 |         1.17e-01
+    metal8 |        1.88e-04 |         9.45e-02
+    metal9 |        3.75e-05 |         1.06e-01
+   metal10 |        3.75e-05 |         7.37e-01
+------------------------------------------------
+
+   Layer   | Via Resistance 
+           |         (kohm) 
+----------------------------
+      via1 |       5.00e-03 
+      via2 |       5.00e-03 
+      via3 |       5.00e-03 
+      via4 |       3.00e-03 
+      via5 |       3.00e-03 
+      via6 |       3.00e-03 
+      via7 |       1.00e-03 
+      via8 |       1.00e-03 
+      via9 |       5.00e-04 
+----------------------------
+Report metrics stage 2, floorplan final...
+
+==========================================================================
+floorplan final report_design_area
+--------------------------------------------------------------------------
+Design area 1193 um^2 42% utilization.
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/2_1_floorplan.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/2_1_floorplan.odb
+Elapsed time: 0:21.09[h:]min:sec. CPU time: user 1.69 sys 8.98 (50%). Peak memory: 144276KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+2_1_floorplan          .odb         21       11     0.51      140 579173afb6
+2_1_floorplan          .sdc                                       e09be243b1
+/opt/eda-open/current/flow/scripts/flow.sh 2_2_floorplan_macro macro_place
+Running macro_place.tcl, stage 2_2_floorplan_macro
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/2_1_floorplan.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/2_1_floorplan.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+No macros found: Skipping macro_placement
+Design area 1193 um^2 42% utilization.
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/2_2_floorplan_macro.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/2_2_floorplan_macro.odb
+Elapsed time: 0:00.44[h:]min:sec. CPU time: user 0.31 sys 0.11 (94%). Peak memory: 104472KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+2_2_floorplan_macro    .odb          0        0     0.95      102 579173afb6
+2_2_floorplan_macro    .sdc                                       e09be243b1
+/opt/eda-open/current/flow/scripts/flow.sh 2_3_floorplan_tapcell tapcell
+Running tapcell.tcl, stage 2_3_floorplan_tapcell
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/2_2_floorplan_macro.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/2_2_floorplan_macro.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+[INFO TAP-0004] Inserted 76 endcaps.
+[INFO TAP-0005] Inserted 0 tapcells.
+Design area 1213 um^2 43% utilization.
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/2_3_floorplan_tapcell.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/2_3_floorplan_tapcell.odb
+Elapsed time: 0:00.63[h:]min:sec. CPU time: user 0.31 sys 0.09 (63%). Peak memory: 105416KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+2_3_floorplan_tapcell  .odb          0        0     0.63      102 5db6667d48
+2_3_floorplan_tapcell  .sdc                                       e09be243b1
+/opt/eda-open/current/flow/scripts/flow.sh 2_4_floorplan_pdn pdn
+Running pdn.tcl, stage 2_4_floorplan_pdn
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/2_3_floorplan_tapcell.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/2_3_floorplan_tapcell.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+[INFO PDN-0001] Inserting grid: grid
+[INFO PDN-0500] Runtime: 0.00s
+check_placement -fixed -verbose
+Design area 1213 um^2 43% utilization.
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/2_4_floorplan_pdn.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/2_4_floorplan_pdn.odb
+Elapsed time: 0:00.50[h:]min:sec. CPU time: user 0.31 sys 0.05 (72%). Peak memory: 106884KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+2_4_floorplan_pdn      .odb          0        0     0.72      104 e01ac330c8
+2_4_floorplan_pdn      .sdc                                       e09be243b1
+cp /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/2_4_floorplan_pdn.sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/2_floorplan.sdc
+cp /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/2_4_floorplan_pdn.odb /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/2_floorplan.odb
+/opt/eda-open/current/flow/scripts/flow.sh 3_1_place_gp_skip_io global_place_skip_io
+Running global_place_skip_io.tcl, stage 3_1_place_gp_skip_io
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/2_floorplan.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/2_floorplan.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+[INFO GPL-0022] Initialize gpl and calculate uniform density.
+Placement density is 0.5699999904632569, computed from PLACE_DENSITY_LB_ADDON  0.20 and lower bound 0.44999998807907104
+global_placement -skip_io -density 0.5699999904632569 -pad_left 0 -pad_right 0
+[INFO GPL-0001] ---- Initialize GPL Main Data Structures
+[INFO GPL-0002] DBU: 2000
+[INFO GPL-0003] SiteSize: (  0.190  1.400 ) um
+[INFO GPL-0004] CoreBBox: (  1.140  1.400 ) ( 54.720 54.600 ) um
+[INFO GPL-0016] Core area:                    2850.456 um^2
+[INFO GPL-0036] Movable instances area:       1193.010 um^2
+[INFO GPL-0037] Total instances area:         1213.226 um^2
+[INFO GPL-0035] Pin density area adjust:        77.889 um^2
+[INFO GPL-0032] ---- Initialize Region: Top-level
+[INFO GPL-0006] Number of instances:               741
+[INFO GPL-0007] Movable instances:                 665
+[INFO GPL-0008] Fixed instances:                    76
+[INFO GPL-0009] Dummy instances:                     0
+[INFO GPL-0010] Number of nets:                    836
+[INFO GPL-0011] Number of pins:                   2402
+[INFO GPL-0012] Die BBox:       (  0.000  0.000 ) ( 55.810 55.810 ) um
+[INFO GPL-0013] Placement BBox: (  1.140  1.400 ) ( 54.720 54.600 ) um
+[INFO GPL-0014] Region name: top-level.
+[INFO GPL-0015] Region area:                  2850.456 um^2
+[INFO GPL-0017] Fixed instances area:           20.216 um^2
+[INFO GPL-0018] Movable instances area:       1270.899 um^2
+[INFO GPL-0019] Utilization:                    44.904 %
+[INFO GPL-0020] Standard cells area:          1270.899 um^2
+[INFO GPL-0021] Large instances area:            0.000 um^2
+[INFO GPL-0005] ---- Execute Conjugate Gradient Initial Placement.
+[INFO GPL-0051] Source of initial instance position counters:
+	Odb location = 0	Core center = 665	Region center = 0
+[INFO GPL-0033] ---- Initialize Nesterov Region: Top-level
+[INFO GPL-0023] Placement target density:       0.5700
+[INFO GPL-0024] Movable insts average area:      1.911 um^2
+[INFO GPL-0025] Ideal bin area:                  3.353 um^2
+[INFO GPL-0026] Ideal bin count:                   850
+[INFO GPL-0027] Total bin area:               2850.456 um^2
+[INFO GPL-0028] Bin count (X, Y):          16 ,     16
+[INFO GPL-0029] Bin size (W * H):       3.349 *  3.325 um
+[INFO GPL-0030] Number of bins:                    256
+[INFO GPL-0084] ---- Execute Nesterov Global Placement.
+[INFO GPL-0031] HPWL: Half-Perimeter Wirelength
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+        0 |   0.9798 |  7.040305e+02 |   +0.00% |  3.04e-14 |      
+       10 |   0.9707 |  5.183575e+02 |  -26.37% |  4.95e-14 |      
+       20 |   0.9697 |  5.148950e+02 |   -0.67% |  8.06e-14 |      
+       30 |   0.9697 |  5.148455e+02 |   -0.01% |  1.31e-13 |      
+       40 |   0.9697 |  5.146730e+02 |   -0.03% |  2.14e-13 |      
+       50 |   0.9697 |  5.147395e+02 |   +0.01% |  3.48e-13 |      
+       60 |   0.9697 |  5.151950e+02 |   +0.09% |  5.67e-13 |      
+       70 |   0.9697 |  5.161880e+02 |   +0.19% |  9.24e-13 |      
+       80 |   0.9697 |  5.182875e+02 |   +0.41% |  1.51e-12 |      
+       90 |   0.9697 |  5.221130e+02 |   +0.74% |  2.45e-12 |      
+      100 |   0.9697 |  5.287885e+02 |   +1.28% |  3.99e-12 |      
+      110 |   0.9695 |  5.393250e+02 |   +1.99% |  6.51e-12 |      
+      120 |   0.9690 |  5.576200e+02 |   +3.39% |  1.06e-11 |      
+      130 |   0.9653 |  5.958525e+02 |   +6.86% |  1.73e-11 |      
+      140 |   0.9304 |  7.249390e+02 |  +21.66% |  2.81e-11 |      
+      150 |   0.9099 |  1.006907e+03 |  +38.90% |  4.58e-11 |      
+      160 |   0.8753 |  1.263535e+03 |  +25.49% |  7.46e-11 |      
+      170 |   0.8665 |  1.385123e+03 |   +9.62% |  1.22e-10 |      
+      180 |   0.8227 |  1.572189e+03 |  +13.51% |  1.98e-10 |      
+      190 |   0.7815 |  1.811661e+03 |  +15.23% |  3.22e-10 |      
+      200 |   0.7462 |  2.027610e+03 |  +11.92% |  5.25e-10 |      
+      210 |   0.7095 |  2.286329e+03 |  +12.76% |  8.55e-10 |      
+      220 |   0.6665 |  2.495454e+03 |   +9.15% |  1.39e-09 |      
+      230 |   0.6151 |  2.722907e+03 |   +9.11% |  2.27e-09 |      
+      240 |   0.5664 |  2.936082e+03 |   +7.83% |  3.70e-09 |      
+      250 |   0.5235 |  3.186072e+03 |   +8.51% |  6.02e-09 |      
+      260 |   0.4752 |  3.365765e+03 |   +5.64% |  9.81e-09 |      
+      270 |   0.4212 |  3.561470e+03 |   +5.81% |  1.60e-08 |      
+      280 |   0.3722 |  3.740847e+03 |   +5.04% |  2.60e-08 |      
+      290 |   0.3281 |  3.868528e+03 |   +3.41% |  4.07e-08 |      
+      300 |   0.2920 |  3.965858e+03 |   +2.52% |  6.00e-08 |      
+      310 |   0.2528 |  4.046396e+03 |   +2.03% |  8.83e-08 |      
+      320 |   0.2163 |  4.119471e+03 |   +1.81% |  1.30e-07 |      
+      330 |   0.1805 |  4.178998e+03 |   +1.44% |  1.92e-07 |      
+      340 |   0.1526 |  4.219582e+03 |   +0.97% |  2.82e-07 |      
+      350 |   0.1306 |  4.263456e+03 |   +1.04% |  4.16e-07 |      
+      360 |   0.1111 |  4.305861e+03 |   +0.99% |  6.13e-07 |      
+      367 |   0.0993 |  4.322150e+03 |          |  8.35e-07 |      
+---------------------------------------------------------------
+[INFO GPL-1001] Global placement finished at iteration 367
+[INFO GPL-1002] Placed Cell Area             1270.8993
+[INFO GPL-1003] Available Free Area          2830.2400
+[INFO GPL-1004] Minimum Feasible Density        0.4500 (cell_area / free_area)
+[INFO GPL-1006]   Suggested Target Densities:
+[INFO GPL-1007]     - For 90% usage of free space: 0.4989
+[INFO GPL-1008]     - For 80% usage of free space: 0.5613
+[INFO GPL-1009]     - For 50% usage of free space: 0.8981
+[INFO GPL-1014] Final placement area: 1270.90 (+0.00%)
+[INFO GPL-1018] Final HPWL (um): 4347.95
+Design area 1213 um^2 43% utilization.
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/3_1_place_gp_skip_io.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/3_1_place_gp_skip_io.odb
+Elapsed time: 0:02.17[h:]min:sec. CPU time: user 0.40 sys 0.68 (49%). Peak memory: 106100KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+3_1_place_gp_skip_io   .odb          2        1     0.50      103 aeb6ba3e98
+3_1_place_gp_skip_io   .sdc                                       e09be243b1
+/opt/eda-open/current/flow/scripts/flow.sh 3_2_place_iop io_placement
+Running io_placement.tcl, stage 3_2_place_iop
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/3_1_place_gp_skip_io.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/3_1_place_gp_skip_io.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+place_pins -hor_layers metal5 -ver_layers metal6
+Found 0 macro blocks.
+Using 2 tracks default min distance between IO pins.
+[INFO PPL-0001] Number of available slots 384
+[INFO PPL-0002] Number of I/O             54
+[INFO PPL-0003] Number of I/O w/sink      54
+[INFO PPL-0004] Number of I/O w/o sink    0
+[INFO PPL-0005] Slots per section         200
+[INFO PPL-0008] Successfully assigned pins to sections.
+[INFO PPL-0012] I/O nets HPWL: 742.42 um.
+Design area 1213 um^2 43% utilization.
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/3_2_place_iop.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/3_2_place_iop.odb
+Elapsed time: 0:00.43[h:]min:sec. CPU time: user 0.26 sys 0.32 (137%). Peak memory: 105284KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+3_2_place_iop          .odb          0        1     1.35      102 4dcebf9af7
+3_2_place_iop          .sdc                                       e09be243b1
+/opt/eda-open/current/flow/scripts/flow.sh 3_3_place_gp global_place
+Running global_place.tcl, stage 3_3_place_gp
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/3_2_place_iop.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/3_2_place_iop.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+[INFO RSZ-0026] Removed 59 buffers.
+Perform port buffering...
+[INFO RSZ-0027] Inserted 21 BUF_X1 input buffers.
+[INFO RSZ-0028] Inserted 32 BUF_X1 output buffers.
+[INFO GPL-0022] Initialize gpl and calculate uniform density.
+Placement density is 0.5619999980926513, computed from PLACE_DENSITY_LB_ADDON  0.20 and lower bound 0.4399999976158142
+global_placement -density 0.5619999980926513 -pad_left 0 -pad_right 0 -routability_driven -timing_driven -force_center_initial_place -min_phi_coef 0.95 -max_phi_coef 1.05
+[INFO GPL-0001] ---- Initialize GPL Main Data Structures
+[INFO GPL-0002] DBU: 2000
+[INFO GPL-0003] SiteSize: (  0.190  1.400 ) um
+[INFO GPL-0004] CoreBBox: (  1.140  1.400 ) ( 54.720 54.600 ) um
+[INFO GPL-0016] Core area:                    2850.456 um^2
+[INFO GPL-0036] Movable instances area:       1160.292 um^2
+[INFO GPL-0037] Total instances area:         1180.508 um^2
+[INFO GPL-0035] Pin density area adjust:        73.871 um^2
+[INFO GPL-0032] ---- Initialize Region: Top-level
+[INFO GPL-0006] Number of instances:               735
+[INFO GPL-0007] Movable instances:                 659
+[INFO GPL-0008] Fixed instances:                    76
+[INFO GPL-0009] Dummy instances:                     0
+[INFO GPL-0010] Number of nets:                    830
+[INFO GPL-0011] Number of pins:                   2444
+[INFO GPL-0012] Die BBox:       (  0.000  0.000 ) ( 55.810 55.810 ) um
+[INFO GPL-0013] Placement BBox: (  1.140  1.400 ) ( 54.720 54.600 ) um
+[INFO GPL-0014] Region name: top-level.
+[INFO GPL-0015] Region area:                  2850.456 um^2
+[INFO GPL-0017] Fixed instances area:           20.216 um^2
+[INFO GPL-0018] Movable instances area:       1234.163 um^2
+[INFO GPL-0019] Utilization:                    43.606 %
+[INFO GPL-0020] Standard cells area:          1234.163 um^2
+[INFO GPL-0021] Large instances area:            0.000 um^2
+[INFO GPL-0005] ---- Execute Conjugate Gradient Initial Placement.
+[INFO GPL-0051] Source of initial instance position counters:
+	Odb location = 0	Core center = 659	Region center = 0
+[InitialPlace]  Iter: 1 conjugate gradient residual: 0.00000004 HPWL: 13431896
+[InitialPlace]  Iter: 2 conjugate gradient residual: 0.00000001 HPWL: 9805287
+[InitialPlace]  Iter: 3 conjugate gradient residual: 0.00000001 HPWL: 9771766
+[InitialPlace]  Iter: 4 conjugate gradient residual: 0.00000001 HPWL: 9728284
+[InitialPlace]  Iter: 5 conjugate gradient residual: 0.00000000 HPWL: 9719125
+[INFO GPL-0033] ---- Initialize Nesterov Region: Top-level
+[INFO GPL-0023] Placement target density:       0.5620
+[INFO GPL-0024] Movable insts average area:      1.873 um^2
+[INFO GPL-0025] Ideal bin area:                  3.332 um^2
+[INFO GPL-0026] Ideal bin count:                   855
+[INFO GPL-0027] Total bin area:               2850.456 um^2
+[INFO GPL-0028] Bin count (X, Y):          16 ,     16
+[INFO GPL-0029] Bin size (W * H):       3.349 *  3.325 um
+[INFO GPL-0030] Number of bins:                    256
+[INFO GPL-0084] ---- Execute Nesterov Global Placement.
+[INFO GPL-0031] HPWL: Half-Perimeter Wirelength
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+        0 |   0.8394 |  2.321163e+03 |   +0.00% |  5.06e-14 |      
+       10 |   0.7213 |  2.650192e+03 |  +14.18% |  8.24e-14 |      
+       20 |   0.7084 |  2.717864e+03 |   +2.55% |  1.34e-13 |      
+       30 |   0.7059 |  2.709808e+03 |   -0.30% |  2.19e-13 |      
+       40 |   0.7076 |  2.696233e+03 |   -0.50% |  3.56e-13 |      
+       50 |   0.7075 |  2.697619e+03 |   +0.05% |  5.80e-13 |      
+       60 |   0.7068 |  2.698769e+03 |   +0.04% |  9.45e-13 |      
+       70 |   0.7061 |  2.696883e+03 |   -0.07% |  1.54e-12 |      
+       80 |   0.7060 |  2.697787e+03 |   +0.03% |  2.51e-12 |      
+       90 |   0.7059 |  2.700110e+03 |   +0.09% |  4.09e-12 |      
+      100 |   0.7054 |  2.702015e+03 |   +0.07% |  6.66e-12 |      
+      110 |   0.7048 |  2.705505e+03 |   +0.13% |  1.08e-11 |      
+      120 |   0.7037 |  2.712058e+03 |   +0.24% |  1.77e-11 |      
+      130 |   0.7004 |  2.723240e+03 |   +0.41% |  2.88e-11 |      
+      140 |   0.6944 |  2.741510e+03 |   +0.67% |  4.69e-11 |      
+      150 |   0.6901 |  2.767948e+03 |   +0.96% |  7.63e-11 |      
+      160 |   0.6825 |  2.800764e+03 |   +1.19% |  1.24e-10 |      
+      170 |   0.6629 |  2.838198e+03 |   +1.34% |  2.03e-10 |      
+      180 |   0.6461 |  2.890820e+03 |   +1.85% |  3.30e-10 |      
+[INFO GPL-0100] Timing-driven iteration 1/2, virtual: false.
+[INFO GPL-0101]    Iter: 187, overflow: 0.635, keep resizer changes at: 1, HPWL: 5867981
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |       830
+    final |     +0.8% |       0 |       5 |             5 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0036] Found 5 capacitance violations.
+[INFO RSZ-0038] Inserted 5 buffers in 5 nets.
+   Iter   |    Area   | Removed | Inserted |   Pins
+          |           | Buffers | Buffers  | Remaining
+-------------------------------------------------------
+        0 |     +0.0% |       0 |        0 |       808
+       80 |     +0.4% |       0 |        5 |       728
+      160 |     +2.3% |       0 |       33 |       648
+      240 |     +3.2% |       0 |       47 |       568
+      320 |     +3.3% |       0 |       49 |       488
+      400 |     +3.6% |       0 |       53 |       408
+      480 |     +3.6% |       0 |       53 |       328
+      560 |     +4.0% |       0 |       59 |       248
+      640 |     +5.6% |       0 |       82 |       168
+      720 |    +12.1% |       4 |      174 |        88
+      800 |    +12.9% |       5 |      189 |         8
+    final |    +12.9% |       5 |      189 |         0
+-------------------------------------------------------
+[INFO GPL-0106] Timing-driven: worst slack -2.569523e-10
+[INFO GPL-0107] Timing-driven: repair_design delta area: 163.058 um^2 (+13.21%)
+[INFO GPL-0108] Timing-driven: repair_design, gpl delta gcells: 189 (+28.68%)
+[INFO GPL-0109] Timing-driven: repair_design, gcells created: 194, deleted: 5
+[INFO GPL-0110] Timing-driven: new target density: 0.61961275
+[INFO GPL-0111] Timing-driven: restarting Nesterov momentum.
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+      190 |   0.6449 |  3.323568e+03 |   +0.00% |  5.37e-10 |      
+      200 |   0.6361 |  3.400798e+03 |   +2.32% |  8.75e-10 |      
+      210 |   0.6082 |  3.536713e+03 |   +4.00% |  1.43e-09 |      
+[INFO GPL-0038] Routability snapshot saved at iter = 214
+      213 |   0.5966 |  3.594861e+03 |          |           |      
+      220 |   0.5650 |  3.730779e+03 |   +5.49% |  2.32e-09 |      
+      230 |   0.5255 |  3.912677e+03 |   +4.88% |  3.78e-09 |      
+      240 |   0.4810 |  4.084990e+03 |   +4.40% |  6.16e-09 |      
+      250 |   0.4415 |  4.253126e+03 |   +4.12% |  1.00e-08 |      
+      260 |   0.3921 |  4.405914e+03 |   +3.59% |  1.63e-08 |      
+      270 |   0.3508 |  4.525533e+03 |   +2.71% |  2.66e-08 |      
+      280 |   0.3071 |  4.625953e+03 |   +2.22% |  4.00e-08 |      
+[INFO GPL-0040] Routability pass 1: weighted congestion 0.6692 (target 1.0100), 0 of 202 actionable tiles overflowed (0.0%).
+[INFO GPL-0050] Weighted routing congestion is lower than target routing congestion(1.0100), end routability optimization.
+[INFO GPL-0090] Routability finished. Target routing congestion achieved succesfully.
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+      290 |   0.2719 |  4.686327e+03 |   +1.31% |  5.89e-08 |      
+      300 |   0.2393 |  4.754132e+03 |   +1.45% |  8.68e-08 |      
+      310 |   0.2016 |  4.810266e+03 |   +1.18% |  1.28e-07 |      
+[INFO GPL-0100] Timing-driven iteration 2/2, virtual: false.
+[INFO GPL-0101]    Iter: 314, overflow: 0.193, keep resizer changes at: 1, HPWL: 9642173
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |      1019
+    final |     +0.1% |       0 |       1 |             1 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0036] Found 1 capacitance violations.
+[INFO RSZ-0038] Inserted 1 buffers in 1 nets.
+   Iter   |    Area   | Removed | Inserted |   Pins
+          |           | Buffers | Buffers  | Remaining
+-------------------------------------------------------
+        0 |     +0.0% |       0 |        0 |       808
+       80 |     -0.1% |       5 |        4 |       728
+      160 |     +0.0% |      33 |       33 |       648
+      240 |     +0.0% |      47 |       47 |       568
+      320 |     +0.1% |      49 |       50 |       488
+      400 |     +0.1% |      53 |       55 |       408
+      480 |     +0.2% |      53 |       56 |       328
+      560 |     +0.1% |      59 |       60 |       248
+      640 |     +0.3% |      82 |       87 |       168
+      720 |     +0.4% |     175 |      174 |        88
+      800 |     +0.4% |     190 |      189 |         8
+    final |     +0.4% |     190 |      189 |         0
+-------------------------------------------------------
+[INFO GPL-0106] Timing-driven: worst slack -2.4581714e-10
+[INFO GPL-0107] Timing-driven: repair_design delta area: 7.714 um^2 (+0.55%)
+[INFO GPL-0108] Timing-driven: repair_design, gpl delta gcells: 0 (+0.00%)
+[INFO GPL-0109] Timing-driven: repair_design, gcells created: 190, deleted: 190
+[INFO GPL-0110] Timing-driven: new target density: 0.6223383
+[INFO GPL-0111] Timing-driven: restarting Nesterov momentum.
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+      320 |   0.1851 |  4.738711e+03 |   +0.00% |  1.88e-07 |      
+      330 |   0.1572 |  4.793227e+03 |   +1.15% |  2.78e-07 |      
+      340 |   0.1334 |  4.825025e+03 |   +0.66% |  4.09e-07 |      
+      350 |   0.1125 |  4.855006e+03 |   +0.62% |  6.02e-07 |      
+      358 |   0.0998 |  4.873657e+03 |          |  8.54e-07 |      
+---------------------------------------------------------------
+[INFO GPL-1001] Global placement finished at iteration 358
+[INFO GPL-1017] Routability mode iteration count: 70
+[INFO GPL-1005] Routability final weighted congestion: 0.5005
+[INFO GPL-1002] Placed Cell Area             1404.9354
+[INFO GPL-1003] Available Free Area          2830.2400
+[INFO GPL-1004] Minimum Feasible Density        0.4400 (cell_area / free_area)
+[INFO GPL-1006]   Suggested Target Densities:
+[INFO GPL-1007]     - For 90% usage of free space: 0.5516
+[INFO GPL-1008]     - For 80% usage of free space: 0.6205
+[INFO GPL-1009]     - For 50% usage of free space: 0.9928
+[INFO GPL-1011] Original area (um^2): 1234.16
+[INFO GPL-1012] Total routability artificial inflation: 0.00 (+0.00%)
+[INFO GPL-1013] Total timing-driven delta area: 170.77 (+13.84%)
+[INFO GPL-1014] Final placement area: 1404.94 (+13.84%)
+[INFO GPL-1018] Final HPWL (um): 4899.00
+estimate_parasitics
+Report metrics stage 3, global place...
+
+==========================================================================
+global place report_design_area
+--------------------------------------------------------------------------
+Design area 1351 um^2 47% utilization.
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/3_3_place_gp.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/3_3_place_gp.odb
+Elapsed time: 0:03.99[h:]min:sec. CPU time: user 1.77 sys 1.25 (75%). Peak memory: 248844KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+3_3_place_gp           .odb          3        3     0.76      243 6478d17526
+3_3_place_gp           .sdc                                       e09be243b1
+/opt/eda-open/current/flow/scripts/flow.sh 3_4_place_resized resize
+Running resize.tcl, stage 3_4_place_resized
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/3_3_place_gp.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/3_3_place_gp.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+estimate_parasitics
+Perform buffer insertion and gate resizing...
+repair_design -verbose
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |      1019
+       10 |     +0.0% |       0 |       0 |             0 |      1009
+       20 |     +0.0% |       0 |       0 |             0 |       999
+       30 |     +0.0% |       0 |       0 |             0 |       989
+       40 |     +0.0% |       0 |       0 |             0 |       979
+       50 |     +0.0% |       0 |       0 |             0 |       969
+       60 |     +0.0% |       0 |       0 |             0 |       959
+       70 |     +0.0% |       0 |       0 |             0 |       949
+       80 |     +0.0% |       0 |       0 |             0 |       939
+       90 |     +0.0% |       0 |       0 |             0 |       929
+      100 |     +0.0% |       0 |       0 |             0 |       919
+      110 |     +0.0% |       0 |       0 |             0 |       909
+      120 |     +0.0% |       0 |       0 |             0 |       899
+      130 |     +0.0% |       0 |       0 |             0 |       889
+      140 |     +0.0% |       0 |       0 |             0 |       879
+      150 |     +0.0% |       0 |       0 |             0 |       869
+      160 |     +0.0% |       0 |       0 |             0 |       859
+      170 |     +0.0% |       0 |       0 |             0 |       849
+      180 |     +0.0% |       0 |       0 |             0 |       839
+      190 |     +0.0% |       0 |       0 |             0 |       829
+      200 |     +0.0% |       0 |       0 |             0 |       819
+      210 |     +0.0% |       0 |       0 |             0 |       809
+      220 |     +0.0% |       0 |       0 |             0 |       799
+      230 |     +0.0% |       0 |       0 |             0 |       789
+      240 |     +0.0% |       0 |       0 |             0 |       779
+      250 |     +0.0% |       0 |       0 |             0 |       769
+      260 |     +0.0% |       0 |       0 |             0 |       759
+      270 |     +0.0% |       0 |       0 |             0 |       749
+      280 |     +0.0% |       0 |       0 |             0 |       739
+      290 |     +0.0% |       0 |       0 |             0 |       729
+      300 |     +0.0% |       0 |       0 |             0 |       719
+      310 |     +0.0% |       0 |       0 |             0 |       709
+      320 |     +0.0% |       0 |       0 |             0 |       699
+      330 |     +0.0% |       0 |       0 |             0 |       689
+      340 |     +0.0% |       0 |       0 |             0 |       679
+      350 |     +0.0% |       0 |       0 |             0 |       669
+      360 |     +0.0% |       0 |       0 |             0 |       659
+      370 |     +0.0% |       0 |       0 |             0 |       649
+      380 |     +0.0% |       0 |       0 |             0 |       639
+      390 |     +0.0% |       0 |       0 |             0 |       629
+      400 |     +0.0% |       0 |       0 |             0 |       619
+      410 |     +0.0% |       0 |       0 |             0 |       609
+      420 |     +0.0% |       0 |       0 |             0 |       599
+      430 |     +0.0% |       0 |       0 |             0 |       589
+      440 |     +0.0% |       0 |       0 |             0 |       579
+      450 |     +0.0% |       0 |       0 |             0 |       569
+      460 |     +0.0% |       0 |       0 |             0 |       559
+      470 |     +0.0% |       0 |       0 |             0 |       549
+      480 |     +0.0% |       0 |       0 |             0 |       539
+      490 |     +0.0% |       0 |       0 |             0 |       529
+      500 |     +0.0% |       0 |       0 |             0 |       519
+      510 |     +0.0% |       0 |       0 |             0 |       509
+      520 |     +0.0% |       0 |       0 |             0 |       499
+      530 |     +0.0% |       0 |       0 |             0 |       489
+      540 |     +0.0% |       0 |       0 |             0 |       479
+      550 |     +0.0% |       0 |       0 |             0 |       469
+      560 |     +0.0% |       0 |       0 |             0 |       459
+      570 |     +0.0% |       0 |       0 |             0 |       449
+      580 |     +0.0% |       0 |       0 |             0 |       439
+      590 |     +0.0% |       0 |       0 |             0 |       429
+      600 |     +0.0% |       0 |       0 |             0 |       419
+      610 |     +0.0% |       0 |       0 |             0 |       409
+      620 |     +0.0% |       0 |       0 |             0 |       399
+      630 |     +0.0% |       0 |       0 |             0 |       389
+      640 |     +0.0% |       0 |       0 |             0 |       379
+      650 |     +0.0% |       0 |       0 |             0 |       369
+      660 |     +0.0% |       0 |       0 |             0 |       359
+      670 |     +0.0% |       0 |       0 |             0 |       349
+      680 |     +0.0% |       0 |       0 |             0 |       339
+      690 |     +0.0% |       0 |       0 |             0 |       329
+      700 |     +0.0% |       0 |       0 |             0 |       319
+      710 |     +0.0% |       0 |       0 |             0 |       309
+      720 |     +0.0% |       0 |       0 |             0 |       299
+      730 |     +0.0% |       0 |       0 |             0 |       289
+      740 |     +0.0% |       0 |       0 |             0 |       279
+      750 |     +0.0% |       0 |       0 |             0 |       269
+      760 |     +0.0% |       0 |       0 |             0 |       259
+      770 |     +0.0% |       0 |       0 |             0 |       249
+      780 |     +0.0% |       0 |       0 |             0 |       239
+      790 |     +0.0% |       0 |       0 |             0 |       229
+      800 |     +0.0% |       0 |       0 |             0 |       219
+      810 |     +0.0% |       0 |       0 |             0 |       209
+      820 |     +0.0% |       0 |       0 |             0 |       199
+      830 |     +0.0% |       0 |       0 |             0 |       189
+      840 |     +0.0% |       0 |       0 |             0 |       179
+      850 |     +0.0% |       0 |       0 |             0 |       169
+      860 |     +0.0% |       0 |       0 |             0 |       159
+      870 |     +0.0% |       0 |       0 |             0 |       149
+      880 |     +0.0% |       0 |       0 |             0 |       139
+      890 |     +0.0% |       0 |       0 |             0 |       129
+      900 |     +0.0% |       0 |       0 |             0 |       119
+      910 |     +0.0% |       0 |       0 |             0 |       109
+      920 |     +0.0% |       0 |       0 |             0 |        99
+      930 |     +0.0% |       0 |       0 |             0 |        89
+      940 |     +0.0% |       0 |       0 |             0 |        79
+      950 |     +0.0% |       0 |       0 |             0 |        69
+      960 |     +0.0% |       0 |       0 |             0 |        59
+      970 |     +0.0% |       0 |       0 |             0 |        49
+      980 |     +0.0% |       0 |       0 |             0 |        39
+      990 |     +0.0% |       0 |       0 |             0 |        29
+     1000 |     +0.0% |       0 |       0 |             0 |        19
+     1010 |     +0.0% |       0 |       0 |             0 |         9
+    final |     +0.0% |       0 |       0 |             0 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0504] Runtime: 0.12s
+Floating nets: 
+Report metrics stage 3, resizer...
+
+==========================================================================
+resizer report_design_area
+--------------------------------------------------------------------------
+Design area 1351 um^2 47% utilization.
+Instance count before 924, after 924
+Pin count before 2768, after 2768
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/3_4_place_resized.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/3_4_place_resized.odb
+Elapsed time: 0:01.98[h:]min:sec. CPU time: user 1.10 sys 5.87 (351%). Peak memory: 235148KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+3_4_place_resized      .odb          1        7     3.52      229 6478d17526
+3_4_place_resized      .sdc                                       e09be243b1
+/opt/eda-open/current/flow/scripts/flow.sh 3_5_place_dp detail_place
+Running detail_place.tcl, stage 3_5_place_dp
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/3_4_place_resized.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/3_4_place_resized.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+detailed_placement
+[INFO DPL-0006] Core area: 2850.46 um^2
+[INFO DPL-0007] Movable instances area: 1331.06 um^2
+[INFO DPL-0008] Fixed instances area within core: 20.22 um^2
+[INFO DPL-0009] Utilization: 47.4%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (1 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 924 cells
+          |      Total |  Illegal |  Illegal
+Iteration | Violations |    Cells |    Sites
+---------------------------------------------
+        0 |        689 |       197 |       492
+        1 |         10 |         4 |         6
+        2 |          0 |         0 |         0
+Negotiation phase 1 converged at iteration 2.
+[INFO DPL-0500] Runtime: 0.03s
+Detailed Placement Analysis
+---------------------------------
+legalizer            negotiation
+total moves                 954
+total displacement       1165.2 u
+average displacement        1.3 u
+max displacement            4.9 u
+original HPWL            4899.0 u
+legalized HPWL           5668.1 u
+delta HPWL                   16 %
+
+improve_placement -max_displacement "5 1"
+Detailed placement improvement.
+[INFO DPL-0401] Setting random seed to 1.
+[INFO DPL-0402] Setting maximum displacement 5 1 to 14000 2800 units.
+[INFO DPL-0320] Collected 130 fixed cells.
+[INFO DPL-0318] Collected 848 single height cells.
+[INFO DPL-0321] Collected 0 wide cells.
+[INFO DPL-0322] Image (2280, 2800) - (109440, 109200)
+[INFO DPL-0310] Assigned 848 cells into segments.  Movement in X-direction is 0.000000, movement in Y-direction is 0.000000.
+[INFO DPL-0313] Found 0 cells in wrong regions.
+[INFO DPL-0315] Found 0 row alignment problems.
+[INFO DPL-0314] Found 0 site alignment problems.
+[INFO DPL-0311] Found 0 overlaps between adjacent cells.
+[INFO DPL-0312] Found 0 edge spacing violations and 0 padding violations.
+[INFO DPL-0303] Running algorithm for independent set matching.
+[INFO DPL-0300] Set matching objective is wirelength.
+[INFO DPL-0301] Pass   1 of matching; objective is 1.131232e+07.
+[INFO DPL-0302] End of matching; objective is 1.124852e+07, improvement is 0.56 percent.
+[INFO DPL-0303] Running algorithm for global swaps.
+[INFO DPL-0306] Pass   1 of global swaps; hpwl is 1.095242e+07.
+[INFO DPL-0306] Pass   2 of global swaps; hpwl is 1.087412e+07.
+[INFO DPL-0307] End of global swaps; objective is 1.087412e+07, improvement is 3.33 percent.
+[INFO DPL-0303] Running algorithm for vertical swaps.
+[INFO DPL-0308] Pass   1 of vertical swaps; hpwl is 1.076684e+07.
+[INFO DPL-0309] End of vertical swaps; objective is 1.076684e+07, improvement is 0.99 percent.
+[INFO DPL-0303] Running algorithm for reordering.
+[INFO DPL-0304] Pass   1 of reordering; objective is 1.071376e+07.
+[INFO DPL-0305] End of reordering; objective is 1.071376e+07, improvement is 0.49 percent.
+[INFO DPL-0303] Running algorithm for random improvement.
+[INFO DPL-0324] Random improver is using random generator.
+[INFO DPL-0325] Random improver is using hpwl objective.
+[INFO DPL-0326] Random improver cost string is (a).
+[INFO DPL-0332] End of pass, Generator random called 16960 times.
+[INFO DPL-0335] Generator random, Cumulative attempts 16960, swaps 2656, moves  4977 since last reset.
+[INFO DPL-0333] End of pass, Objective hpwl, Initial cost 1.071376e+07, Scratch cost 1.056127e+07, Incremental cost 1.056127e+07, Mismatch? N
+[INFO DPL-0338] End of pass, Total cost is 1.056127e+07.
+[INFO DPL-0327] Pass   1 of random improver; improvement in cost is 1.42 percent.
+[INFO DPL-0332] End of pass, Generator random called 16960 times.
+[INFO DPL-0335] Generator random, Cumulative attempts 33920, swaps 5072, moves  9991 since last reset.
+[INFO DPL-0333] End of pass, Objective hpwl, Initial cost 1.056127e+07, Scratch cost 1.048315e+07, Incremental cost 1.048315e+07, Mismatch? N
+[INFO DPL-0338] End of pass, Total cost is 1.048315e+07.
+[INFO DPL-0327] Pass   2 of random improver; improvement in cost is 0.74 percent.
+[INFO DPL-0328] End of random improver; improvement is 2.152420 percent.
+[INFO DPL-0380] Cell flipping.
+[INFO DPL-0382] Changed 0 cell orientations for row compatibility.
+[INFO DPL-0383] Performed 276 cell flips.
+[INFO DPL-0384] End of flipping; objective is 1.015268e+07, improvement is 3.15 percent.
+[INFO DPL-0313] Found 0 cells in wrong regions.
+[INFO DPL-0315] Found 0 row alignment problems.
+[INFO DPL-0314] Found 0 site alignment problems.
+[INFO DPL-0311] Found 0 overlaps between adjacent cells.
+[INFO DPL-0312] Found 0 edge spacing violations and 0 padding violations.
+Place Optimization Analysis
+---------------------------------
+total attempts            50880
+relocated cells             552
+total displacement        949.4 u
+average displacement        1.7 u
+max displacement            7.9 u
+original HPWL            5668.1 u
+improved HPWL            5091.7 u
+delta HPWL                  -10 %
+
+optimize_mirroring
+[INFO DPL-0020] Mirrored 67 instances
+[INFO DPL-0021] HPWL before            5091.7 u
+[INFO DPL-0022] HPWL after             5085.5 u
+[INFO DPL-0023] HPWL delta               -0.1 %
+[INFO FLW-0012] Placement violations .
+estimate_parasitics
+Report metrics stage 3, detailed place...
+
+==========================================================================
+detailed place report_design_area
+--------------------------------------------------------------------------
+Design area 1351 um^2 47% utilization.
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/3_5_place_dp.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/3_5_place_dp.odb
+Elapsed time: 0:01.94[h:]min:sec. CPU time: user 1.59 sys 0.26 (95%). Peak memory: 233524KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+3_5_place_dp           .odb          1        2     0.95      228 b5eb40e730
+3_5_place_dp           .sdc                                       e09be243b1
+cp /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/3_5_place_dp.sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/3_place.sdc
+cp /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/3_5_place_dp.odb /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/3_place.odb
+/opt/eda-open/current/flow/scripts/flow.sh 4_1_cts cts
+Running cts.tcl, stage 4_1_cts
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/3_place.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/3_place.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+clock_tree_synthesis -sink_clustering_enable -repair_clock_nets
+[INFO CTS-0050] Root buffer is CLKBUF_X3.
+[INFO CTS-0051] Sink buffer is CLKBUF_X3.
+[INFO CTS-0052] The following clock buffers will be used for CTS:
+                    CLKBUF_X3
+[INFO CTS-0049] Characterization buffer is CLKBUF_X3.
+[INFO CTS-0007] Net "clk" found for clock "core_clock".
+[INFO CTS-0010]  Clock net "clk" has 52 sinks.
+[INFO CTS-0008] TritonCTS found 1 clock nets.
+[INFO CTS-0097] Characterization used 1 buffer(s) types.
+[INFO CTS-0201] 0 blockages from hard placement blockages and placed macros will be used.
+[INFO CTS-0027] Generating H-Tree topology for net clk.
+[INFO CTS-0028]  Total number of sinks: 52.
+[INFO CTS-0090]  Sinks will be clustered based on buffer max cap.
+[INFO CTS-0030]  Number of static layers: 0.
+[INFO CTS-0020]  Wire segment unit: 14000  dbu (7 um).
+[INFO CTS-0023]  Original sink region: [(12350, 4030), (101575, 108220)].
+[INFO CTS-0024]  Normalized sink region: [(0.882143, 0.287857), (7.25536, 7.73)].
+[INFO CTS-0025]     Width:  6.3732.
+[INFO CTS-0026]     Height: 7.4421.
+ Level 1
+    Direction: Vertical
+    Sinks per sub-region: 26
+    Sub-region size: 6.3732 X 3.7211
+[INFO CTS-0034]     Segment length (rounded): 2.
+ Level 2
+    Direction: Horizontal
+    Sinks per sub-region: 13
+    Sub-region size: 3.1866 X 3.7211
+[INFO CTS-0034]     Segment length (rounded): 1.
+[INFO CTS-0038]  Stop criterion found. Sink region hpwl is smaller than max wirelength (591.189 um) and max number of sinks is 15.
+[INFO CTS-0035]  Number of sinks covered: 52.
+[INFO CTS-0018]     Created 5 clock buffers.
+[INFO CTS-0012]     Minimum number of buffers in the clock path: 2.
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 2.
+[INFO CTS-0015]     Created 5 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 9:1, 12:1, 15:1, 16:1..
+[INFO CTS-0017]     Max level of the clock tree: 2.
+[INFO CTS-0098] Clock net "clk"
+[INFO CTS-0099]  Sinks 55
+[INFO CTS-0100]  Leaf buffers 0
+[INFO CTS-0101]  Average sink wire length 86.88 um
+[INFO CTS-0102]  Path depth 2 - 2
+[INFO CTS-0207]  Dummy loads inserted 3
+[INFO CTS-0500] Runtime: 2.05s
+detailed_placement -quiet
+[INFO DPL-0009] Utilization: 47.7%
+[INFO DPL-0501] Legalized with 272 moves: displacement total 296.4 u, max 3.8 u; HPWL 5247.1 -> 5419.7 u (+3.3 %).
+[INFO DPL-0500] Runtime: 0.01s
+estimate_parasitics
+repair_timing -setup_margin 0 -hold_margin 0 -repair_tns 100 -verbose
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
+[INFO RSZ-0094] Found 26 endpoints with setup violations.
+[INFO RSZ-0099] Repairing 26 out of 26 (100.00%) violating endpoints...
+   Iter   | Removed | Resized | Inserted | Cloned |  Pin  |   Area   |    WNS   |    TNS     |  Viol  |  Worst
+          | Buffers |  Gates  | Buffers  |  Gates | Swaps |          |          |            | Endpts | Endpoint
+------------------------------------------------------------------------------------------------------------------------------
+       0* |       0 |       0 |        0 |      0 |     0 |    +0.0% |   -0.254 |       -4.5 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      10* |       0 |       3 |        6 |      0 |     2 |    +0.7% |   -0.244 |       -4.5 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      20* |       0 |       8 |        8 |      0 |     5 |    +1.1% |   -0.249 |       -4.6 |     26 | g_cpa.acc\[25\]$_DFFE_PN0P_/D
+      30* |       0 |      14 |       12 |      0 |     7 |    +1.9% |   -0.247 |       -4.5 |     26 | g_cpa.acc\[25\]$_DFFE_PN0P_/D
+      34* |       0 |       3 |        6 |      0 |     2 |    +0.7% |   -0.244 |       -4.5 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      40* |       0 |       7 |        7 |      0 |     2 |    +1.0% |   -0.249 |       -4.6 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      50* |       0 |      10 |       12 |      0 |     6 |    +1.7% |   -0.291 |       -5.2 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      57* |       0 |       3 |        6 |      0 |     2 |    +0.7% |   -0.244 |       -4.5 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      60* |       0 |       4 |        6 |      0 |     3 |    +0.8% |   -0.247 |       -4.6 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      70* |       0 |      11 |        9 |      0 |     3 |    +1.6% |   -0.251 |       -4.7 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      80* |       0 |      17 |       11 |      0 |     6 |    +2.4% |   -0.251 |       -4.6 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      86* |       0 |       3 |        6 |      0 |     2 |    +0.7% |   -0.244 |       -4.5 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      90* |       0 |       6 |        6 |      0 |     2 |    +1.0% |   -0.254 |       -4.5 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     100* |       0 |      12 |        9 |      0 |     3 |    +1.6% |   -0.258 |       -4.5 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     110* |       0 |      20 |       11 |      0 |     3 |    +2.7% |   -0.263 |       -4.6 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     112* |       0 |       4 |        6 |      0 |     2 |    +0.8% |   -0.244 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     120* |       0 |      10 |        7 |      0 |     2 |    +1.2% |   -0.251 |       -4.5 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     130* |       0 |      16 |       10 |      0 |     3 |    +2.1% |   -0.252 |       -4.5 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     137* |       0 |       4 |        6 |      0 |     2 |    +0.8% |   -0.244 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     140* |       0 |       5 |        6 |      0 |     3 |    +1.0% |   -0.251 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     150* |       0 |      10 |        8 |      0 |     6 |    +1.3% |   -0.257 |       -4.6 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     160* |       0 |      17 |       10 |      0 |     7 |    +1.8% |   -0.265 |       -4.6 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     170* |       0 |      23 |       13 |      0 |     8 |    +2.4% |   -0.253 |       -4.7 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     180* |       0 |      31 |       14 |      0 |     9 |    +3.2% |   -0.261 |       -4.7 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     189* |       0 |       4 |        6 |      0 |     3 |    +0.8% |   -0.244 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     190* |       0 |       4 |        6 |      0 |     3 |    +0.8% |   -0.244 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     200* |       0 |      12 |        7 |      0 |     4 |    +1.5% |   -0.256 |       -4.6 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     210* |       0 |      20 |        9 |      0 |     4 |    +2.1% |   -0.263 |       -4.7 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     220* |       0 |      25 |       11 |      0 |     7 |    +2.4% |   -0.263 |       -4.7 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     230* |       0 |      32 |       13 |      0 |     8 |    +3.2% |   -0.265 |       -5.0 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     236* |       0 |       4 |        6 |      0 |     3 |    +0.8% |   -0.244 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     240* |       0 |       6 |        6 |      0 |     4 |    +0.9% |   -0.255 |       -4.4 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     250* |       0 |      13 |        9 |      0 |     4 |    +1.7% |   -0.256 |       -4.5 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     250* |       0 |       4 |        6 |      0 |     3 |    +0.8% |   -0.244 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     260* |       0 |      12 |        7 |      0 |     3 |    +1.5% |   -0.256 |       -4.6 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     270* |       0 |      20 |        9 |      0 |     3 |    +2.1% |   -0.263 |       -4.7 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     280* |       0 |      28 |       11 |      0 |     3 |    +2.8% |   -0.265 |       -4.8 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     285* |       0 |       4 |        6 |      0 |     3 |    +0.8% |   -0.244 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     290* |       0 |       8 |        6 |      0 |     3 |    +1.0% |   -0.251 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     300* |       0 |      15 |        9 |      0 |     3 |    +1.4% |   -0.250 |       -4.7 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     310* |       0 |      21 |       11 |      0 |     5 |    +2.1% |   -0.254 |       -4.8 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     317* |       0 |       4 |        6 |      0 |     3 |    +0.8% |   -0.244 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     320* |       0 |       6 |        6 |      0 |     3 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     330* |       0 |      12 |        9 |      0 |     4 |    +1.6% |   -0.251 |       -4.6 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     331* |       0 |       4 |        6 |      0 |     3 |    +0.8% |   -0.244 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     340* |       0 |      10 |        8 |      0 |     3 |    +1.3% |   -0.248 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     344* |       0 |       4 |        6 |      0 |     3 |    +0.8% |   -0.244 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     350* |       0 |       7 |        7 |      0 |     4 |    +1.0% |   -0.249 |       -4.5 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     360* |       0 |      15 |        9 |      0 |     4 |    +1.7% |   -0.249 |       -4.5 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     370* |       0 |      23 |       11 |      0 |     4 |    +2.2% |   -0.249 |       -4.7 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     380* |       0 |      29 |       12 |      0 |     7 |    +2.9% |   -0.249 |       -4.7 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     387* |       0 |       5 |        6 |      0 |     4 |    +0.9% |   -0.244 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     390* |       0 |       7 |        6 |      0 |     4 |    +1.2% |   -0.251 |       -4.5 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     400* |       0 |      15 |        8 |      0 |     4 |    +1.8% |   -0.256 |       -4.5 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     410* |       0 |      23 |       10 |      0 |     4 |    +2.4% |   -0.257 |       -4.8 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     417* |       0 |       5 |        6 |      0 |     4 |    +0.9% |   -0.244 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     420* |       0 |       7 |        6 |      0 |     4 |    +1.2% |   -0.251 |       -4.5 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     430* |       0 |      15 |        8 |      0 |     4 |    +1.7% |   -0.255 |       -4.6 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     440* |       0 |      22 |       11 |      0 |     4 |    +2.4% |   -0.258 |       -4.9 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     450* |       0 |      31 |       12 |      0 |     4 |    +3.2% |   -0.260 |       -5.0 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     452* |       0 |       5 |        6 |      0 |     4 |    +0.9% |   -0.244 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     460* |       0 |      12 |        6 |      0 |     4 |    +1.3% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     470* |       0 |      20 |        8 |      0 |     4 |    +1.9% |   -0.256 |       -4.6 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     480* |       0 |      26 |       10 |      0 |     6 |    +2.6% |   -0.256 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     490* |       0 |      32 |       13 |      0 |     7 |    +3.0% |   -0.256 |       -4.5 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     500* |       0 |      39 |       16 |      0 |     7 |    +3.5% |   -0.256 |       -4.8 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     507* |       0 |      11 |        6 |      0 |     4 |    +1.2% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     510* |       0 |      13 |        6 |      0 |     4 |    +1.3% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     520* |       0 |      20 |        9 |      0 |     4 |    +1.9% |   -0.247 |       -4.5 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     530* |       0 |      27 |       11 |      0 |     5 |    +2.6% |   -0.256 |       -4.8 |     26 | g_cpa.acc\[17\]$_DFFE_PN0P_/D
+     540* |       0 |      36 |       12 |      0 |     5 |    +3.7% |   -0.254 |       -4.8 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     548* |       0 |      11 |        6 |      0 |     4 |    +1.2% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     550* |       0 |      12 |        6 |      0 |     4 |    +1.2% |   -0.248 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     560* |       0 |      19 |        9 |      0 |     4 |    +1.7% |   -0.261 |       -4.6 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     570* |       0 |      28 |       10 |      0 |     4 |    +2.4% |   -0.262 |       -4.7 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     580* |       0 |      34 |       12 |      0 |     6 |    +3.1% |   -0.262 |       -4.7 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     584* |       0 |      11 |        6 |      0 |     4 |    +1.2% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     590* |       0 |      14 |        8 |      0 |     4 |    +1.4% |   -0.249 |       -4.5 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     600* |       0 |      22 |       10 |      0 |     4 |    +2.1% |   -0.249 |       -4.6 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     610* |       0 |      29 |       12 |      0 |     5 |    +2.7% |   -0.249 |       -4.7 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     620* |       0 |      36 |       14 |      0 |     6 |    +3.3% |   -0.249 |       -4.7 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     624* |       0 |      11 |        6 |      0 |     4 |    +1.2% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     630* |       0 |      16 |        6 |      0 |     4 |    +1.7% |   -0.256 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     640* |       0 |      23 |        9 |      0 |     4 |    +2.2% |   -0.256 |       -4.5 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     650* |       0 |      31 |       11 |      0 |     4 |    +3.0% |   -0.253 |       -4.6 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     660* |       0 |      40 |       12 |      0 |     4 |    +4.0% |   -0.255 |       -4.8 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     661* |       0 |      11 |        6 |      0 |     4 |    +1.2% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     670* |       0 |      17 |        8 |      0 |     4 |    +1.7% |   -0.249 |       -4.5 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     680* |       0 |      26 |        9 |      0 |     4 |    +2.3% |   -0.249 |       -4.5 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     690* |       0 |      35 |       10 |      0 |     4 |    +2.8% |   -0.256 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     700* |       0 |      41 |       14 |      0 |     4 |    +3.6% |   -0.274 |       -4.8 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     710* |       0 |      48 |       16 |      0 |     5 |    +4.1% |   -0.274 |       -4.9 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     714* |       0 |      13 |        6 |      0 |     4 |    +1.3% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     720* |       0 |      16 |        8 |      0 |     4 |    +1.7% |   -0.249 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     730* |       0 |      25 |        9 |      0 |     4 |    +2.3% |   -0.249 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     740* |       0 |      34 |       10 |      0 |     4 |    +2.8% |   -0.249 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     750* |       0 |      40 |       14 |      0 |     4 |    +3.3% |   -0.249 |       -4.7 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     759* |       0 |      13 |        6 |      0 |     4 |    +1.3% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     760* |       0 |      13 |        6 |      0 |     4 |    +1.3% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     770* |       0 |      22 |        7 |      0 |     4 |    +1.9% |   -0.251 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     780* |       0 |      27 |        9 |      0 |     7 |    +2.4% |   -0.251 |       -4.5 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     790* |       0 |      36 |       10 |      0 |     7 |    +3.2% |   -0.251 |       -4.6 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     800* |       0 |      45 |       11 |      0 |     7 |    +5.7% |   -0.251 |       -4.7 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     810* |       0 |      54 |       12 |      0 |     7 |    +7.6% |   -0.251 |       -4.8 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     810* |       0 |      13 |        6 |      0 |     4 |    +1.3% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     820* |       0 |      21 |        7 |      0 |     4 |    +1.8% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     830* |       0 |      30 |        7 |      0 |     5 |    +2.3% |   -0.248 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     840* |       0 |      40 |        7 |      0 |     5 |    +3.0% |   -0.255 |       -4.5 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     850* |       0 |      46 |        9 |      0 |     7 |    +3.4% |   -0.261 |       -4.6 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     860* |       0 |      54 |       10 |      0 |     8 |    +4.4% |   -0.261 |       -4.6 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     860* |       0 |      17 |        6 |      0 |     4 |    +1.6% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     870* |       0 |      24 |        8 |      0 |     4 |    +2.1% |   -0.251 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     880* |       0 |      32 |       10 |      0 |     4 |    +2.6% |   -0.251 |       -4.5 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     890* |       0 |      40 |       12 |      0 |     4 |    +3.3% |   -0.251 |       -4.7 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     900* |       0 |      49 |       13 |      0 |     4 |    +4.1% |   -0.251 |       -4.6 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     910* |       0 |      56 |       16 |      0 |     4 |    +4.7% |   -0.251 |       -4.8 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     912* |       0 |      18 |        7 |      0 |     4 |    +1.6% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     920* |       0 |      25 |        7 |      0 |     4 |    +2.0% |   -0.248 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     923* |       0 |      18 |        7 |      0 |     4 |    +1.6% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     923* |       0 |      18 |        7 |      0 |     4 |    +1.6% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     924+ |       0 |      18 |        7 |      0 |     4 |    +1.6% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     925+ |       0 |      18 |        7 |      0 |     4 |    +1.6% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     926+ |       0 |      18 |        7 |      0 |     4 |    +1.6% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     927+ |       0 |      18 |        7 |      0 |     4 |    +1.6% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     928+ |       0 |      18 |        7 |      0 |     4 |    +1.6% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     929+ |       0 |      18 |        7 |      0 |     4 |    +1.6% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     930+ |       0 |      18 |        7 |      0 |     4 |    +1.6% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     930+ |       0 |      18 |        7 |      0 |     4 |    +1.6% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     931+ |       0 |      18 |        7 |      0 |     4 |    +1.6% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     932+ |       0 |      18 |        7 |      0 |     4 |    +1.6% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     933+ |       0 |      18 |        7 |      0 |     4 |    +1.6% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     934+ |       0 |      18 |        7 |      0 |     4 |    +1.6% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     935+ |       0 |      18 |        7 |      0 |     4 |    +1.6% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     936+ |       0 |      18 |        7 |      0 |     4 |    +1.6% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     937+ |       0 |      18 |        7 |      0 |     4 |    +1.6% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     938+ |       0 |      18 |        7 |      0 |     4 |    +1.6% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     939+ |       0 |      18 |        7 |      0 |     4 |    +1.6% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     940+ |       0 |      18 |        7 |      0 |     4 |    +1.6% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     940+ |       0 |      18 |        7 |      0 |     4 |    +1.6% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     941+ |       0 |      18 |        7 |      0 |     4 |    +1.6% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     942+ |       0 |      18 |        7 |      0 |     4 |    +1.6% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     943+ |       0 |      18 |        7 |      0 |     4 |    +1.6% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     944+ |       0 |      18 |        7 |      0 |     4 |    +1.6% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     945+ |       0 |      18 |        7 |      0 |     4 |    +1.6% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     946+ |       0 |      18 |        7 |      0 |     4 |    +1.6% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     947+ |       0 |      18 |        7 |      0 |     4 |    +1.6% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     948+ |       0 |      18 |        7 |      0 |     4 |    +1.6% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     949+ |       0 |      18 |        7 |      0 |     4 |    +1.6% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+    final |       0 |      18 |        7 |      0 |     4 |    +1.6% |   -0.244 |       -4.3 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+------------------------------------------------------------------------------------------------------------------------------
+[INFO RSZ-0040] Inserted 7 buffers.
+[INFO RSZ-0051] Resized 18 instances: 18 up, 0 up match, 0 down, 0 VT
+[INFO RSZ-0043] Swapped pins on 4 instances.
+[WARNING RSZ-0062] Unable to repair all setup violations.
+[INFO RSZ-0505] Runtime: 32.69s
+[INFO RSZ-0033] No hold violations found.
+[INFO RSZ-0506] Runtime: 0.00s
+Took 33 seconds: repair_timing -setup_margin 0 -hold_margin 0 -repair_tns 100 -verbose
+Elapsed time: 0:00.38[h:]min:sec. CPU time: user 0.36 sys 0.04 (105%). Peak memory: 26520KB.
+Repair timing output passed lec test
+detailed_placement -quiet
+[INFO DPL-0009] Utilization: 48.5%
+[INFO DPL-0501] Legalized with 541 moves: displacement total 25.7 u, max 3.8 u; HPWL 5444.9 -> 5482.5 u (+0.7 %).
+[INFO DPL-0500] Runtime: 0.01s
+check_placement -placeable -verbose
+estimate_parasitics
+Report metrics stage 4, cts final...
+
+==========================================================================
+cts final report_design_area
+--------------------------------------------------------------------------
+Design area 1383 um^2 49% utilization.
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/4_1_cts.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/4_1_cts.odb
+Elapsed time: 0:36.08[h:]min:sec. CPU time: user 3.48 sys 19.12 (62%). Peak memory: 246104KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+4_1_cts                .odb          0        0     1.05       25 e13e0a4e71
+4_1_cts                .sdc                                       17b8f17150
+cp /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/4_1_cts.sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/4_cts.sdc
+cp /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/4_1_cts.odb /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/4_cts.odb
+/opt/eda-open/current/flow/scripts/flow.sh 5_1_grt global_route
+Running global_route.tcl, stage 5_1_grt
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/4_cts.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/4_cts.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+pin_access
+[INFO DRT-0149] Reading tech and libs.
+
+Units:                2000
+Number of layers:     21
+Number of macros:     135
+Number of vias:       33
+Number of viarulegen: 19
+
+[INFO DRT-0150] Reading design.
+
+Design:                   exp_mac
+Die area:                 ( 0 0 ) ( 111620 111620 )
+Number of track patterns: 20
+Number of DEF vias:       0
+Number of components:     939
+Number of terminals:      54
+Number of snets:          2
+Number of nets:           1031
+
+[INFO DRT-0167] List of default vias:
+  Layer via2
+    default via: via2_5
+  Layer via3
+    default via: via3_2
+  Layer via4
+    default via: via4_0
+  Layer via5
+    default via: via5_0
+  Layer via6
+    default via: via6_0
+  Layer via7
+    default via: via7_0
+  Layer via8
+    default via: via8_0
+  Layer via9
+    default via: via9_0
+[INFO DRT-0162] Library cell analysis.
+[INFO DRT-0163] Instance analysis.
+[INFO DRT-0164] Number of unique instances = 78.
+[INFO DRT-0168] Init region query.
+[INFO DRT-0024]   Complete active.
+[INFO DRT-0024]   Complete Fr_VIA.
+[INFO DRT-0024]   Complete metal1.
+[INFO DRT-0024]   Complete via1.
+[INFO DRT-0024]   Complete metal2.
+[INFO DRT-0024]   Complete via2.
+[INFO DRT-0024]   Complete metal3.
+[INFO DRT-0024]   Complete via3.
+[INFO DRT-0024]   Complete metal4.
+[INFO DRT-0024]   Complete via4.
+[INFO DRT-0024]   Complete metal5.
+[INFO DRT-0024]   Complete via5.
+[INFO DRT-0024]   Complete metal6.
+[INFO DRT-0024]   Complete via6.
+[INFO DRT-0024]   Complete metal7.
+[INFO DRT-0024]   Complete via7.
+[INFO DRT-0024]   Complete metal8.
+[INFO DRT-0024]   Complete via8.
+[INFO DRT-0024]   Complete metal9.
+[INFO DRT-0024]   Complete via9.
+[INFO DRT-0024]   Complete metal10.
+[INFO DRT-0033] active shape region query size = 0.
+[INFO DRT-0033] FR_VIA shape region query size = 0.
+[INFO DRT-0033] metal1 shape region query size = 15968.
+[INFO DRT-0033] via1 shape region query size = 234.
+[INFO DRT-0033] metal2 shape region query size = 156.
+[INFO DRT-0033] via2 shape region query size = 234.
+[INFO DRT-0033] metal3 shape region query size = 156.
+[INFO DRT-0033] via3 shape region query size = 234.
+[INFO DRT-0033] metal4 shape region query size = 96.
+[INFO DRT-0033] via4 shape region query size = 140.
+[INFO DRT-0033] metal5 shape region query size = 54.
+[INFO DRT-0033] via5 shape region query size = 140.
+[INFO DRT-0033] metal6 shape region query size = 56.
+[INFO DRT-0033] via6 shape region query size = 56.
+[INFO DRT-0033] metal7 shape region query size = 21.
+[INFO DRT-0033] via7 shape region query size = 0.
+[INFO DRT-0033] metal8 shape region query size = 0.
+[INFO DRT-0033] via8 shape region query size = 0.
+[INFO DRT-0033] metal9 shape region query size = 0.
+[INFO DRT-0033] via9 shape region query size = 0.
+[INFO DRT-0033] metal10 shape region query size = 0.
+[INFO DRT-0165] Start pin access.
+[INFO DRT-0078]   Complete 432 pins.
+[INFO DRT-0081]   Complete 78 unique inst patterns.
+[INFO DRT-0084]   Complete 449 groups.
+#scanned instances     = 939
+#unique  instances     = 78
+#stdCellGenAp          = 2265
+#stdCellValidPlanarAp  = 0
+#stdCellValidViaAp     = 1611
+#stdCellPinNoAp        = 0
+#stdCellPinCnt         = 2795
+#instTermValidViaApCnt = 0
+#macroGenAp            = 0
+#macroValidPlanarAp    = 0
+#macroValidViaAp       = 0
+#macroNoAp             = 0
+[INFO DRT-0166] Complete pin access.
+[INFO DRT-0267] cpu time = 00:00:09, elapsed time = 00:00:05, memory = 106.76 (MB), peak = 106.28 (MB)
+Took 5 seconds: pin_access
+set_global_routing_layer_adjustment metal2 0.25
+set_global_routing_layer_adjustment metal3 0.25
+set_global_routing_layer_adjustment metal4 0.125
+set_global_routing_layer_adjustment metal5 0.125
+set_global_routing_layer_adjustment metal6 0.125
+set_global_routing_layer_adjustment metal7 0.125
+set_global_routing_layer_adjustment metal8 0.125
+set_global_routing_layer_adjustment metal9 0.125
+set_global_routing_layer_adjustment metal10 0.125
+global_route -congestion_report_file /home/userone/sa_proj/build/orfs/reports/nangate45/exp/cpa_bk_t0p9/congestion.rpt -congestion_iterations 10 -congestion_report_iter_step 5 -verbose -use_cugr
+[INFO GRT-0020] Min routing layer: metal2
+[INFO GRT-0021] Max routing layer: metal10
+[INFO GRT-0022] Global adjustment: 0%
+[INFO GRT-0023] Grid origin: (0, 0)
+[INFO GRT-0088] Layer metal1  Track-Pitch = 0.1400  line-2-Via Pitch: 0.1350
+[INFO GRT-0088] Layer metal2  Track-Pitch = 0.1900  line-2-Via Pitch: 0.1400
+[INFO GRT-0088] Layer metal3  Track-Pitch = 0.1400  line-2-Via Pitch: 0.1400
+[INFO GRT-0088] Layer metal4  Track-Pitch = 0.2800  line-2-Via Pitch: 0.2800
+[INFO GRT-0088] Layer metal5  Track-Pitch = 0.2800  line-2-Via Pitch: 0.2800
+[INFO GRT-0088] Layer metal6  Track-Pitch = 0.2800  line-2-Via Pitch: 0.2800
+[INFO GRT-0088] Layer metal7  Track-Pitch = 0.8000  line-2-Via Pitch: 0.8000
+[INFO GRT-0088] Layer metal8  Track-Pitch = 0.8000  line-2-Via Pitch: 0.8000
+[INFO GRT-0088] Layer metal9  Track-Pitch = 1.6000  line-2-Via Pitch: 1.6000
+[INFO GRT-0088] Layer metal10 Track-Pitch = 1.6000  line-2-Via Pitch: 1.6000
+[INFO GRT-0003] Macros: 0
+[INFO GRT-0004] Blockages: 0
+[INFO GRT-0019] Found 6 clock nets.
+[INFO GRT-0001] Minimum degree: 2
+[INFO GRT-0002] Maximum degree: 21
+Design statistics
+Nets:                979
+Special nets:        2
+Routing layers:      10
+
+[INFO GRT-0053] Routing resources analysis:
+          Routing      Original      Derated      Resource
+Layer     Direction    Resources     Resources    Reduction (%)
+---------------------------------------------------------------
+metal1     Horizontal          0             0          0.00%
+metal2     Vertical         5217          3912          25.01%
+metal3     Horizontal       7051          5288          25.00%
+metal4     Vertical         3294          2882          12.51%
+metal5     Horizontal       3518          3078          12.51%
+metal6     Vertical         3539          3096          12.52%
+metal7     Horizontal        918           808          11.98%
+metal8     Vertical         1242          1087          12.48%
+metal9     Horizontal        612           545          10.95%
+metal10    Vertical          612           545          10.95%
+---------------------------------------------------------------
+
+Stage 1: Pattern routing.
+Routing statistics
+Wire length:           32608
+Total via count:       3757
+Total congestion:      0.00
+Min resource:          0.00
+Bottleneck:            (6, 1, 6)
+[INFO GRT-0130] CUGR congestion report:
+Layer   Dir     Resource     Wire Dmd      Via Dmd    Total Dmd  Usage (%)
+--------------------------------------------------------------------------
+metal1    H         0.00         0.00         0.00         0.00       0.00
+metal2    V      3912.48      1045.00       216.63      1261.63      32.25
+metal3    H      5288.18       974.00       136.59      1110.59      21.00
+metal4    V      2882.25        65.00        14.31        79.31       2.75
+metal5    H      3078.39        34.50         8.42        42.92       1.39
+metal6    V      3096.38        54.00         5.04        59.04       1.91
+metal7    H       808.09         0.00         0.00         0.00       0.00
+metal8    V      1086.75         0.00         0.00         0.00       0.00
+metal9    H       544.50         0.00         0.00         0.00       0.00
+metal10   V       544.50         0.00         0.00         0.00       0.00
+--------------------------------------------------------------------------
+Total           21241.51      2172.50       381.00      2553.50      12.02
+[INFO GRT-0018] Total wirelength: 10690 um
+[INFO GRT-0014] Routed nets: 979
+[INFO GRT-0303] Global routing runtime = 00:00:00
+estimate_parasitics
+Perform buffer insertion and gate resizing...
+repair_design -verbose
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |      1034
+       10 |     +0.0% |       0 |       0 |             0 |      1024
+       20 |     +0.0% |       0 |       0 |             0 |      1014
+       30 |     +0.0% |       0 |       0 |             0 |      1004
+       40 |     +0.0% |       0 |       0 |             0 |       994
+       50 |     +0.0% |       0 |       0 |             0 |       984
+       60 |     +0.0% |       0 |       0 |             0 |       974
+       70 |     +0.0% |       0 |       0 |             0 |       964
+       80 |     +0.0% |       0 |       0 |             0 |       954
+       90 |     +0.0% |       0 |       0 |             0 |       944
+      100 |     +0.0% |       0 |       0 |             0 |       934
+      110 |     +0.0% |       0 |       0 |             0 |       924
+      120 |     +0.0% |       0 |       0 |             0 |       914
+      130 |     +0.0% |       0 |       0 |             0 |       904
+      140 |     +0.0% |       0 |       0 |             0 |       894
+      150 |     +0.0% |       0 |       0 |             0 |       884
+      160 |     +0.0% |       0 |       0 |             0 |       874
+      170 |     +0.0% |       0 |       0 |             0 |       864
+      180 |     +0.0% |       0 |       0 |             0 |       854
+      190 |     +0.0% |       0 |       0 |             0 |       844
+      200 |     +0.0% |       0 |       0 |             0 |       834
+      210 |     +0.0% |       0 |       0 |             0 |       824
+      220 |     +0.0% |       0 |       0 |             0 |       814
+      230 |     +0.0% |       0 |       0 |             0 |       804
+      240 |     +0.0% |       0 |       0 |             0 |       794
+      250 |     +0.0% |       0 |       0 |             0 |       784
+      260 |     +0.0% |       0 |       0 |             0 |       774
+      270 |     +0.0% |       0 |       0 |             0 |       764
+      280 |     +0.0% |       0 |       0 |             0 |       754
+      290 |     +0.0% |       0 |       0 |             0 |       744
+      300 |     +0.0% |       0 |       0 |             0 |       734
+      310 |     +0.0% |       0 |       0 |             0 |       724
+      320 |     +0.0% |       0 |       0 |             0 |       714
+      330 |     +0.0% |       0 |       0 |             0 |       704
+      340 |     +0.0% |       0 |       0 |             0 |       694
+      350 |     +0.0% |       0 |       0 |             0 |       684
+      360 |     +0.0% |       0 |       0 |             0 |       674
+      370 |     +0.0% |       0 |       0 |             0 |       664
+      380 |     +0.0% |       0 |       0 |             0 |       654
+      390 |     +0.0% |       0 |       0 |             0 |       644
+      400 |     +0.0% |       0 |       0 |             0 |       634
+      410 |     +0.0% |       0 |       0 |             0 |       624
+      420 |     +0.0% |       0 |       0 |             0 |       614
+      430 |     +0.0% |       0 |       0 |             0 |       604
+      440 |     +0.0% |       0 |       0 |             0 |       594
+      450 |     +0.0% |       0 |       0 |             0 |       584
+      460 |     +0.0% |       0 |       0 |             0 |       574
+      470 |     +0.0% |       0 |       0 |             0 |       564
+      480 |     +0.0% |       0 |       0 |             0 |       554
+      490 |     +0.0% |       0 |       0 |             0 |       544
+      500 |     +0.0% |       0 |       0 |             0 |       534
+      510 |     +0.0% |       0 |       0 |             0 |       524
+      520 |     +0.0% |       0 |       0 |             0 |       514
+      530 |     +0.0% |       0 |       0 |             0 |       504
+      540 |     +0.0% |       0 |       0 |             0 |       494
+      550 |     +0.0% |       0 |       0 |             0 |       484
+      560 |     +0.0% |       0 |       0 |             0 |       474
+      570 |     +0.0% |       0 |       0 |             0 |       464
+      580 |     +0.0% |       0 |       0 |             0 |       454
+      590 |     +0.0% |       0 |       0 |             0 |       444
+      600 |     +0.0% |       0 |       0 |             0 |       434
+      610 |     +0.0% |       0 |       0 |             0 |       424
+      620 |     +0.0% |       0 |       0 |             0 |       414
+      630 |     +0.0% |       0 |       0 |             0 |       404
+      640 |     +0.0% |       0 |       0 |             0 |       394
+      650 |     +0.0% |       0 |       0 |             0 |       384
+      660 |     +0.0% |       0 |       0 |             0 |       374
+      670 |     +0.0% |       0 |       0 |             0 |       364
+      680 |     +0.0% |       0 |       0 |             0 |       354
+      690 |     +0.0% |       0 |       0 |             0 |       344
+      700 |     +0.0% |       0 |       0 |             0 |       334
+      710 |     +0.0% |       0 |       0 |             0 |       324
+      720 |     +0.0% |       0 |       0 |             0 |       314
+      730 |     +0.0% |       0 |       0 |             0 |       304
+      740 |     +0.0% |       0 |       0 |             0 |       294
+[WARNING RSZ-0104] Net _0493_ only has one pin. Check if it is intended to be dangling.
+      750 |     +0.0% |       0 |       0 |             0 |       284
+      760 |     +0.0% |       0 |       0 |             0 |       274
+      770 |     +0.0% |       0 |       0 |             0 |       264
+      780 |     +0.0% |       0 |       0 |             0 |       254
+      790 |     +0.0% |       0 |       0 |             0 |       244
+      800 |     +0.0% |       0 |       0 |             0 |       234
+      810 |     +0.0% |       0 |       0 |             0 |       224
+      820 |     +0.0% |       0 |       0 |             0 |       214
+      830 |     +0.0% |       0 |       0 |             0 |       204
+      840 |     +0.0% |       0 |       0 |             0 |       194
+      850 |     +0.0% |       0 |       0 |             0 |       184
+      860 |     +0.0% |       0 |       0 |             0 |       174
+      870 |     +0.0% |       0 |       0 |             0 |       164
+[WARNING RSZ-0104] Net _0490_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0441_ only has one pin. Check if it is intended to be dangling.
+      880 |     +0.0% |       0 |       0 |             0 |       154
+[WARNING RSZ-0104] Net _0489_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0486_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0442_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0485_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0474_ only has one pin. Check if it is intended to be dangling.
+      890 |     +0.0% |       0 |       0 |             0 |       144
+[WARNING RSZ-0104] Net _0473_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0470_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0468_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0488_ only has one pin. Check if it is intended to be dangling.
+      900 |     +0.0% |       0 |       0 |             0 |       134
+[WARNING RSZ-0104] Net _0481_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0466_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0480_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0479_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0446_ only has one pin. Check if it is intended to be dangling.
+      910 |     +0.0% |       0 |       0 |             0 |       124
+[WARNING RSZ-0104] Net _0444_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0472_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0476_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0462_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0463_ only has one pin. Check if it is intended to be dangling.
+      920 |     +0.0% |       0 |       0 |             0 |       114
+[WARNING RSZ-0104] Net _0464_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0465_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0478_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0467_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0477_ only has one pin. Check if it is intended to be dangling.
+      930 |     +0.0% |       0 |       0 |             0 |       104
+[WARNING RSZ-0104] Net _0440_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0487_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0469_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0484_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0443_ only has one pin. Check if it is intended to be dangling.
+      940 |     +0.0% |       0 |       0 |             0 |        94
+[WARNING RSZ-0104] Net _0483_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0445_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0482_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0447_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0448_ only has one pin. Check if it is intended to be dangling.
+      950 |     +0.0% |       0 |       0 |             0 |        84
+[WARNING RSZ-0104] Net _0449_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0450_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0451_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0475_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0452_ only has one pin. Check if it is intended to be dangling.
+      960 |     +0.0% |       0 |       0 |             0 |        74
+[WARNING RSZ-0104] Net _0453_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0454_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0455_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0456_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0457_ only has one pin. Check if it is intended to be dangling.
+      970 |     +0.0% |       0 |       0 |             0 |        64
+[WARNING RSZ-0104] Net _0458_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0459_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0460_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0461_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0471_ only has one pin. Check if it is intended to be dangling.
+      980 |     +0.0% |       0 |       0 |             0 |        54
+      990 |     +0.0% |       0 |       0 |             0 |        44
+     1000 |     +0.0% |       0 |       0 |             0 |        34
+     1010 |     +0.0% |       0 |       0 |             0 |        24
+     1020 |     +0.0% |       0 |       0 |             0 |        14
+     1030 |     +0.0% |       0 |       0 |             0 |         4
+    final |     +0.0% |       0 |       0 |             0 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0504] Runtime: 0.14s
+global_route -start_incremental
+detailed_placement -quiet
+[INFO DPL-0009] Utilization: 48.5%
+[INFO DPL-0501] Legalized with 0 moves: displacement total 0.0 u, max 0.0 u; HPWL 5482.5 -> 5482.5 u (+0.0 %).
+[INFO DPL-0500] Runtime: 0.00s
+global_route -end_incremental -congestion_report_file /home/userone/sa_proj/build/orfs/reports/nangate45/exp/cpa_bk_t0p9/congestion_post_repair_design.rpt
+Repair setup and hold violations...
+estimate_parasitics
+repair_timing -setup_margin 0 -hold_margin 0 -repair_tns 100 -verbose
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
+[INFO RSZ-0094] Found 26 endpoints with setup violations.
+[INFO RSZ-0099] Repairing 26 out of 26 (100.00%) violating endpoints...
+   Iter   | Removed | Resized | Inserted | Cloned |  Pin  |   Area   |    WNS   |    TNS     |  Viol  |  Worst
+          | Buffers |  Gates  | Buffers  |  Gates | Swaps |          |          |            | Endpts | Endpoint
+------------------------------------------------------------------------------------------------------------------------------
+       0* |       0 |       0 |        0 |      0 |     0 |    +0.0% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      10* |       0 |       5 |        1 |      0 |     3 |    +0.5% |   -0.252 |       -4.4 |     26 | g_cpa.acc\[25\]$_DFFE_PN0P_/D
+      20* |       0 |      12 |        2 |      0 |     5 |    +1.0% |   -0.255 |       -4.5 |     26 | g_cpa.acc\[25\]$_DFFE_PN0P_/D
+      28* |       0 |       0 |        0 |      0 |     0 |    +0.0% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      30* |       0 |       1 |        0 |      0 |     0 |    +0.1% |   -0.256 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      40* |       0 |       9 |        2 |      0 |     0 |    +0.8% |   -0.255 |       -4.5 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      50* |       0 |      14 |        6 |      0 |     1 |    +1.4% |   -0.282 |       -4.8 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      60* |       0 |      22 |        6 |      0 |     3 |    +2.1% |   -0.281 |       -4.8 |     26 | g_cpa.acc\[25\]$_DFFE_PN0P_/D
+      70* |       0 |      27 |        8 |      0 |     6 |    +2.7% |   -0.282 |       -4.8 |     26 | g_cpa.acc\[25\]$_DFFE_PN0P_/D
+      73* |       0 |       4 |        1 |      0 |     0 |    +0.4% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      80* |       0 |       9 |        2 |      0 |     0 |    +0.8% |   -0.257 |       -4.5 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+      90* |       0 |      14 |        5 |      0 |     2 |    +1.4% |   -0.262 |       -4.6 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     100* |       0 |      23 |        6 |      0 |     2 |    +2.8% |   -0.268 |       -4.6 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     101* |       0 |       4 |        1 |      0 |     0 |    +0.4% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     110* |       0 |      10 |        2 |      0 |     1 |    +0.8% |   -0.255 |       -4.5 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     120* |       0 |      16 |        5 |      0 |     2 |    +1.5% |   -0.256 |       -4.6 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     125* |       0 |       4 |        1 |      0 |     0 |    +0.4% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     130* |       0 |       8 |        1 |      0 |     0 |    +0.7% |   -0.260 |       -4.6 |     26 | g_cpa.acc\[25\]$_DFFE_PN0P_/D
+     140* |       0 |      15 |        4 |      0 |     0 |    +1.4% |   -0.264 |       -4.7 |     26 | g_cpa.acc\[25\]$_DFFE_PN0P_/D
+     145* |       0 |       4 |        1 |      0 |     0 |    +0.4% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     150* |       0 |       7 |        1 |      0 |     1 |    +0.6% |   -0.262 |       -4.5 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     160* |       0 |      14 |        4 |      0 |     1 |    +1.3% |   -0.261 |       -4.6 |     26 | g_cpa.acc\[27\]$_DFFE_PN0P_/D
+     161* |       0 |       4 |        1 |      0 |     0 |    +0.4% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     170* |       0 |      10 |        3 |      0 |     0 |    +1.0% |   -0.254 |       -4.5 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     176* |       0 |       4 |        1 |      0 |     0 |    +0.4% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     180* |       0 |       7 |        1 |      0 |     0 |    +0.9% |   -0.257 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     190* |       0 |      15 |        1 |      0 |     2 |    +1.3% |   -0.270 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     200* |       0 |      21 |        3 |      0 |     4 |    +1.8% |   -0.294 |       -4.8 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     210* |       0 |      26 |        7 |      0 |     5 |    +2.5% |   -0.271 |       -4.6 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     220* |       0 |      31 |        7 |      0 |    10 |    +2.9% |   -0.286 |       -4.7 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     227* |       0 |       4 |        1 |      0 |     0 |    +0.4% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     230* |       0 |       6 |        1 |      0 |     0 |    +0.8% |   -0.257 |       -4.5 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     240* |       0 |      14 |        1 |      0 |     2 |    +1.2% |   -0.263 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     250* |       0 |      21 |        4 |      0 |     2 |    +1.8% |   -0.264 |       -4.5 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     254* |       0 |       4 |        1 |      0 |     0 |    +0.4% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     260* |       0 |       9 |        1 |      0 |     0 |    +0.6% |   -0.257 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     270* |       0 |      16 |        4 |      0 |     0 |    +1.3% |   -0.262 |       -4.5 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     280* |       0 |      23 |        5 |      0 |     2 |    +1.9% |   -0.259 |       -4.5 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     281* |       0 |       4 |        1 |      0 |     0 |    +0.4% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     290* |       0 |      12 |        1 |      0 |     0 |    +1.1% |   -0.262 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     300* |       0 |      19 |        4 |      0 |     0 |    +1.7% |   -0.264 |       -4.6 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     306* |       0 |       4 |        1 |      0 |     0 |    +0.4% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     310* |       0 |       7 |        1 |      0 |     0 |    +0.6% |   -0.257 |       -4.5 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     320* |       0 |      13 |        4 |      0 |     1 |    +1.3% |   -0.257 |       -4.6 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     322* |       0 |       4 |        1 |      0 |     0 |    +0.4% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     330* |       0 |      11 |        1 |      0 |     0 |    +1.0% |   -0.263 |       -4.6 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     340* |       0 |      19 |        3 |      0 |     0 |    +1.7% |   -0.262 |       -4.5 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     350* |       0 |      25 |        4 |      0 |     3 |    +2.2% |   -0.275 |       -4.7 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     350* |       0 |       4 |        1 |      0 |     0 |    +0.4% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     360* |       0 |      13 |        1 |      0 |     0 |    +1.1% |   -0.262 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     370* |       0 |      21 |        3 |      0 |     0 |    +1.9% |   -0.270 |       -4.6 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     378* |       0 |       4 |        1 |      0 |     0 |    +0.4% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     380* |       0 |       5 |        1 |      0 |     0 |    +0.6% |   -0.257 |       -4.5 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     390* |       0 |      15 |        1 |      0 |     0 |    +1.3% |   -0.263 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     400* |       0 |      21 |        5 |      0 |     0 |    +2.1% |   -0.264 |       -4.7 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     404* |       0 |       4 |        1 |      0 |     0 |    +0.4% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     410* |       0 |       8 |        2 |      0 |     0 |    +0.7% |   -0.258 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     420* |       0 |      16 |        4 |      0 |     0 |    +1.4% |   -0.260 |       -4.6 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     428* |       0 |       4 |        1 |      0 |     0 |    +0.4% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     430* |       0 |       5 |        1 |      0 |     0 |    +0.5% |   -0.251 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     440* |       0 |      14 |        2 |      0 |     0 |    +1.4% |   -0.282 |       -4.7 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     450* |       0 |      22 |        3 |      0 |     1 |    +1.8% |   -0.267 |       -4.5 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     458* |       0 |       4 |        1 |      0 |     0 |    +0.4% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     460* |       0 |       5 |        1 |      0 |     0 |    +0.6% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     470* |       0 |      12 |        3 |      0 |     1 |    +1.3% |   -0.255 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     480* |       1 |      16 |        6 |      0 |     3 |    +1.5% |   -0.255 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     490* |       1 |      22 |        9 |      0 |     4 |    +2.0% |   -0.255 |       -4.6 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     499* |       0 |       7 |        1 |      0 |     0 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     500* |       0 |       7 |        1 |      0 |     0 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     510* |       0 |      15 |        3 |      0 |     0 |    +1.5% |   -0.255 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     520* |       0 |      24 |        4 |      0 |     0 |    +2.3% |   -0.255 |       -4.6 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     523* |       0 |       7 |        1 |      0 |     0 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     530* |       0 |      12 |        2 |      0 |     0 |    +1.3% |   -0.265 |       -4.5 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     540* |       0 |      19 |        5 |      0 |     0 |    +1.9% |   -0.263 |       -4.5 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     550* |       0 |      27 |        8 |      0 |     0 |    +2.7% |   -0.264 |       -4.6 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     556* |       0 |       7 |        1 |      0 |     0 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     560* |       0 |       9 |        2 |      0 |     0 |    +1.0% |   -0.255 |       -4.5 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     570* |       0 |      17 |        4 |      0 |     0 |    +1.6% |   -0.255 |       -4.6 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     579* |       0 |       7 |        1 |      0 |     0 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     580* |       0 |       7 |        1 |      0 |     0 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     590* |       0 |      14 |        4 |      0 |     0 |    +1.5% |   -0.255 |       -4.6 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     600* |       0 |      23 |        5 |      0 |     0 |    +1.9% |   -0.255 |       -4.6 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     608* |       0 |       7 |        1 |      0 |     0 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     610* |       0 |       8 |        1 |      0 |     0 |    +0.9% |   -0.254 |       -4.5 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     620* |       0 |      16 |        3 |      0 |     0 |    +1.5% |   -0.259 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     630* |       0 |      22 |        5 |      0 |     2 |    +2.1% |   -0.259 |       -4.7 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     632* |       0 |       7 |        1 |      0 |     0 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     640* |       0 |      14 |        1 |      0 |     0 |    +1.3% |   -0.254 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     650* |       0 |      23 |        1 |      0 |     1 |    +1.8% |   -0.254 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     660* |       0 |      30 |        2 |      0 |     3 |    +2.3% |   -0.254 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     669* |       0 |       7 |        1 |      0 |     0 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     670* |       0 |       7 |        1 |      0 |     0 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     680* |       0 |      16 |        2 |      0 |     0 |    +1.5% |   -0.259 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     690* |       0 |      23 |        5 |      0 |     0 |    +2.0% |   -0.259 |       -4.5 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     695* |       0 |       7 |        1 |      0 |     0 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     700* |       0 |      11 |        1 |      0 |     0 |    +1.2% |   -0.254 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     710* |       0 |      16 |        2 |      0 |     4 |    +1.4% |   -0.254 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     720* |       0 |      26 |        2 |      0 |     4 |    +1.9% |   -0.266 |       -4.7 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     730* |       0 |      34 |        2 |      0 |     6 |    +2.2% |   -0.268 |       -4.8 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     740* |       0 |      41 |        5 |      0 |     6 |    +2.9% |   -0.268 |       -4.8 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     746* |       0 |       7 |        1 |      0 |     0 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     746* |       0 |       7 |        1 |      0 |     0 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     747+ |       0 |       7 |        1 |      0 |     0 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     748+ |       0 |       7 |        1 |      0 |     0 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     749+ |       0 |       7 |        1 |      0 |     0 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     750+ |       0 |       7 |        1 |      0 |     0 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     750+ |       0 |       7 |        1 |      0 |     0 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     751+ |       0 |       7 |        1 |      0 |     0 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     752+ |       0 |       7 |        1 |      0 |     0 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     753+ |       0 |       7 |        1 |      0 |     0 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     754+ |       0 |       7 |        1 |      0 |     0 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     755+ |       0 |       7 |        1 |      0 |     0 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     756+ |       0 |       7 |        1 |      0 |     0 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     757+ |       0 |       7 |        1 |      0 |     0 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     758+ |       0 |       7 |        1 |      0 |     0 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     759+ |       0 |       7 |        1 |      0 |     0 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     760+ |       0 |       7 |        1 |      0 |     0 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     760+ |       0 |       7 |        1 |      0 |     0 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     761+ |       0 |       7 |        1 |      0 |     0 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     762+ |       0 |       7 |        1 |      0 |     0 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     763+ |       0 |       7 |        1 |      0 |     0 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     764+ |       0 |       7 |        1 |      0 |     0 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     765+ |       0 |       7 |        1 |      0 |     0 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     766+ |       0 |       7 |        1 |      0 |     0 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     768+ |       0 |       8 |        1 |      0 |     0 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     769+ |       0 |       8 |        1 |      0 |     0 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     770+ |       0 |       8 |        1 |      0 |     0 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     770+ |       0 |       8 |        1 |      0 |     0 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     771+ |       0 |       8 |        1 |      0 |     0 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     772+ |       0 |       8 |        1 |      0 |     0 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+     773+ |       0 |       8 |        1 |      0 |     0 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+    final |       0 |       8 |        1 |      0 |     0 |    +0.9% |   -0.250 |       -4.4 |     26 | g_cpa.acc\[31\]$_DFFE_PN0P_/D
+------------------------------------------------------------------------------------------------------------------------------
+[INFO RSZ-0040] Inserted 1 buffers.
+[INFO RSZ-0051] Resized 8 instances: 8 up, 0 up match, 0 down, 0 VT
+[WARNING RSZ-0062] Unable to repair all setup violations.
+[INFO RSZ-0505] Runtime: 26.19s
+[INFO RSZ-0033] No hold violations found.
+[INFO RSZ-0506] Runtime: 0.03s
+Took 26 seconds: repair_timing -setup_margin 0 -hold_margin 0 -repair_tns 100 -verbose
+global_route -start_incremental
+detailed_placement -quiet
+[INFO DPL-0009] Utilization: 49.0%
+[INFO DPL-0501] Legalized with 330 moves: displacement total 16.4 u, max 4.1 u; HPWL 5484.3 -> 5510.6 u (+0.5 %).
+[INFO DPL-0500] Runtime: 0.01s
+check_placement -placeable -verbose
+global_route -end_incremental -congestion_report_file /home/userone/sa_proj/build/orfs/reports/nangate45/exp/cpa_bk_t0p9/congestion_post_repair_timing.rpt
+estimate_parasitics
+Repair antennas...
+[WARNING GRT-0246] No diode with LEF class CORE ANTENNACELL found.
+check_placement -placeable -verbose
+[INFO ANT-0002] Found 0 net violations.
+[INFO ANT-0001] Found 0 pin violations.
+Estimate parasitics...
+estimate_parasitics
+Report metrics stage 5, global route...
+
+==========================================================================
+global route report_design_area
+--------------------------------------------------------------------------
+Design area 1396 um^2 49% utilization.
+[INFO FLW-0007] clock core_clock period 0.900000
+[INFO FLW-0008] Clock core_clock period 1.091
+[INFO FLW-0009] Clock core_clock slack -0.248
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/updated_clks.sdc
+[INFO FLW-0011] Path endpoint path count 173
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/5_1_grt.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/5_1_grt.odb
+Elapsed time: 0:32.84[h:]min:sec. CPU time: user 10.61 sys 21.23 (96%). Peak memory: 167076KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+5_1_grt                .odb         32       32     0.97      163 ef21ca103c
+5_1_grt                .sdc                                       17b8f17150
+/opt/eda-open/current/flow/scripts/flow.sh 5_2_route detail_route
+Running detail_route.tcl, stage 5_2_route
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/5_1_grt.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/5_1_grt.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+detailed_route -output_drc /home/userone/sa_proj/build/orfs/reports/nangate45/exp/cpa_bk_t0p9/5_route_drc.rpt -output_maze /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/maze.log -droute_end_iter 64 -verbose 1 -drc_report_iter_step 5
+[INFO DRT-0149] Reading tech and libs.
+
+Units:                2000
+Number of layers:     21
+Number of macros:     135
+Number of vias:       33
+Number of viarulegen: 19
+
+[INFO DRT-0150] Reading design.
+
+Design:                   exp_mac
+Die area:                 ( 0 0 ) ( 111620 111620 )
+Number of track patterns: 20
+Number of DEF vias:       0
+Number of components:     940
+Number of terminals:      54
+Number of snets:          2
+Number of nets:           1032
+
+[INFO DRT-0167] List of default vias:
+  Layer via2
+    default via: via2_5
+  Layer via3
+    default via: via3_2
+  Layer via4
+    default via: via4_0
+  Layer via5
+    default via: via5_0
+  Layer via6
+    default via: via6_0
+  Layer via7
+    default via: via7_0
+  Layer via8
+    default via: via8_0
+  Layer via9
+    default via: via9_0
+[INFO DRT-0162] Library cell analysis.
+[INFO DRT-0163] Instance analysis.
+[INFO DRT-0164] Number of unique instances = 81.
+[INFO DRT-0168] Init region query.
+[INFO DRT-0024]   Complete active.
+[INFO DRT-0024]   Complete Fr_VIA.
+[INFO DRT-0024]   Complete metal1.
+[INFO DRT-0024]   Complete via1.
+[INFO DRT-0024]   Complete metal2.
+[INFO DRT-0024]   Complete via2.
+[INFO DRT-0024]   Complete metal3.
+[INFO DRT-0024]   Complete via3.
+[INFO DRT-0024]   Complete metal4.
+[INFO DRT-0024]   Complete via4.
+[INFO DRT-0024]   Complete metal5.
+[INFO DRT-0024]   Complete via5.
+[INFO DRT-0024]   Complete metal6.
+[INFO DRT-0024]   Complete via6.
+[INFO DRT-0024]   Complete metal7.
+[INFO DRT-0024]   Complete via7.
+[INFO DRT-0024]   Complete metal8.
+[INFO DRT-0024]   Complete via8.
+[INFO DRT-0024]   Complete metal9.
+[INFO DRT-0024]   Complete via9.
+[INFO DRT-0024]   Complete metal10.
+[INFO DRT-0033] active shape region query size = 0.
+[INFO DRT-0033] FR_VIA shape region query size = 0.
+[INFO DRT-0033] metal1 shape region query size = 16061.
+[INFO DRT-0033] via1 shape region query size = 234.
+[INFO DRT-0033] metal2 shape region query size = 156.
+[INFO DRT-0033] via2 shape region query size = 234.
+[INFO DRT-0033] metal3 shape region query size = 156.
+[INFO DRT-0033] via3 shape region query size = 234.
+[INFO DRT-0033] metal4 shape region query size = 96.
+[INFO DRT-0033] via4 shape region query size = 140.
+[INFO DRT-0033] metal5 shape region query size = 54.
+[INFO DRT-0033] via5 shape region query size = 140.
+[INFO DRT-0033] metal6 shape region query size = 56.
+[INFO DRT-0033] via6 shape region query size = 56.
+[INFO DRT-0033] metal7 shape region query size = 21.
+[INFO DRT-0033] via7 shape region query size = 0.
+[INFO DRT-0033] metal8 shape region query size = 0.
+[INFO DRT-0033] via8 shape region query size = 0.
+[INFO DRT-0033] metal9 shape region query size = 0.
+[INFO DRT-0033] via9 shape region query size = 0.
+[INFO DRT-0033] metal10 shape region query size = 0.
+[INFO DRT-0165] Start pin access.
+[INFO DRT-0078]   Complete 449 pins.
+[INFO DRT-0081]   Complete 81 unique inst patterns.
+[INFO DRT-0084]   Complete 443 groups.
+#scanned instances     = 940
+#unique  instances     = 81
+#stdCellGenAp          = 2379
+#stdCellValidPlanarAp  = 0
+#stdCellValidViaAp     = 1701
+#stdCellPinNoAp        = 0
+#stdCellPinCnt         = 2797
+#instTermValidViaApCnt = 0
+#macroGenAp            = 0
+#macroValidPlanarAp    = 0
+#macroValidViaAp       = 0
+#macroNoAp             = 0
+[INFO DRT-0166] Complete pin access.
+[INFO DRT-0267] cpu time = 00:00:06, elapsed time = 00:00:03, memory = 106.65 (MB), peak = 106.21 (MB)
+
+[INFO DRT-0157] Number of guides:     6010
+
+[INFO DRT-0169] Post process guides.
+[INFO DRT-0176] GCELLGRID X 0 DO 19 STEP 5700 ;
+[INFO DRT-0177] GCELLGRID Y 0 DO 19 STEP 5700 ;
+[INFO DRT-0028]   Complete active.
+[INFO DRT-0028]   Complete Fr_VIA.
+[INFO DRT-0028]   Complete metal1.
+[INFO DRT-0028]   Complete via1.
+[INFO DRT-0028]   Complete metal2.
+[INFO DRT-0028]   Complete via2.
+[INFO DRT-0028]   Complete metal3.
+[INFO DRT-0028]   Complete via3.
+[INFO DRT-0028]   Complete metal4.
+[INFO DRT-0028]   Complete via4.
+[INFO DRT-0028]   Complete metal5.
+[INFO DRT-0028]   Complete via5.
+[INFO DRT-0028]   Complete metal6.
+[INFO DRT-0028]   Complete via6.
+[INFO DRT-0028]   Complete metal7.
+[INFO DRT-0028]   Complete via7.
+[INFO DRT-0028]   Complete metal8.
+[INFO DRT-0028]   Complete via8.
+[INFO DRT-0028]   Complete metal9.
+[INFO DRT-0028]   Complete via9.
+[INFO DRT-0028]   Complete metal10.
+[INFO DRT-0178] Init guide query.
+[INFO DRT-0035]   Complete active (guide).
+[INFO DRT-0035]   Complete Fr_VIA (guide).
+[INFO DRT-0035]   Complete metal1 (guide).
+[INFO DRT-0035]   Complete via1 (guide).
+[INFO DRT-0035]   Complete metal2 (guide).
+[INFO DRT-0035]   Complete via2 (guide).
+[INFO DRT-0035]   Complete metal3 (guide).
+[INFO DRT-0035]   Complete via3 (guide).
+[INFO DRT-0035]   Complete metal4 (guide).
+[INFO DRT-0035]   Complete via4 (guide).
+[INFO DRT-0035]   Complete metal5 (guide).
+[INFO DRT-0035]   Complete via5 (guide).
+[INFO DRT-0035]   Complete metal6 (guide).
+[INFO DRT-0035]   Complete via6 (guide).
+[INFO DRT-0035]   Complete metal7 (guide).
+[INFO DRT-0035]   Complete via7 (guide).
+[INFO DRT-0035]   Complete metal8 (guide).
+[INFO DRT-0035]   Complete via8 (guide).
+[INFO DRT-0035]   Complete metal9 (guide).
+[INFO DRT-0035]   Complete via9 (guide).
+[INFO DRT-0035]   Complete metal10 (guide).
+[INFO DRT-0036] active guide region query size = 0.
+[INFO DRT-0036] FR_VIA guide region query size = 0.
+[INFO DRT-0036] metal1 guide region query size = 2134.
+[INFO DRT-0036] via1 guide region query size = 0.
+[INFO DRT-0036] metal2 guide region query size = 1640.
+[INFO DRT-0036] via2 guide region query size = 0.
+[INFO DRT-0036] metal3 guide region query size = 798.
+[INFO DRT-0036] via3 guide region query size = 0.
+[INFO DRT-0036] metal4 guide region query size = 96.
+[INFO DRT-0036] via4 guide region query size = 0.
+[INFO DRT-0036] metal5 guide region query size = 66.
+[INFO DRT-0036] via5 guide region query size = 0.
+[INFO DRT-0036] metal6 guide region query size = 35.
+[INFO DRT-0036] via6 guide region query size = 0.
+[INFO DRT-0036] metal7 guide region query size = 0.
+[INFO DRT-0036] via7 guide region query size = 0.
+[INFO DRT-0036] metal8 guide region query size = 0.
+[INFO DRT-0036] via8 guide region query size = 0.
+[INFO DRT-0036] metal9 guide region query size = 0.
+[INFO DRT-0036] via9 guide region query size = 0.
+[INFO DRT-0036] metal10 guide region query size = 0.
+[INFO DRT-0179] Init gr pin query.
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 108.90 (MB), peak = 108.46 (MB)
+[INFO DRT-0245] skipped writing guide updates to database.
+[INFO DRT-0181] Start track assignment.
+[INFO DRT-0184] Done with 1771 vertical wires in 1 frboxes and 2998 horizontal wires in 1 frboxes.
+[INFO DRT-0186] Done with 441 vertical wires in 1 frboxes and 448 horizontal wires in 1 frboxes.
+[INFO DRT-0182] Complete track assignment.
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 119.27 (MB), peak = 118.84 (MB)
+[INFO DRT-0187] Start routing data preparation.
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 119.34 (MB), peak = 118.96 (MB)
+[INFO DRT-0194] Start detail routing.
+[INFO DRT-0195] Start 0th optimization iteration.
+    Completing 10% with 0 violations.
+    elapsed time = 00:00:00, memory = 145.71 (MB).
+    Completing 20% with 0 violations.
+    elapsed time = 00:00:00, memory = 145.71 (MB).
+    Completing 30% with 0 violations.
+    elapsed time = 00:00:00, memory = 157.80 (MB).
+    Completing 40% with 0 violations.
+    elapsed time = 00:00:00, memory = 153.80 (MB).
+    Completing 50% with 16 violations.
+    elapsed time = 00:00:00, memory = 169.87 (MB).
+    Completing 60% with 16 violations.
+    elapsed time = 00:00:00, memory = 153.87 (MB).
+    Completing 70% with 26 violations.
+    elapsed time = 00:00:01, memory = 168.02 (MB).
+    Completing 80% with 26 violations.
+    elapsed time = 00:00:02, memory = 164.02 (MB).
+    Completing 100% with 49 violations.
+    elapsed time = 00:00:02, memory = 164.02 (MB).
+[INFO DRT-0199]   Number of violations = 74.
+Viol/Layer      metal2 metal3
+Metal Spacing       11      1
+Recheck             20      5
+Short               30      7
+[INFO DRT-0267] cpu time = 00:00:04, elapsed time = 00:00:03, memory = 172.64 (MB), peak = 562.17 (MB)
+Total wire length = 6077 um.
+Total wire length on LAYER metal1 = 0 um.
+Total wire length on LAYER metal2 = 2943 um.
+Total wire length on LAYER metal3 = 2761 um.
+Total wire length on LAYER metal4 = 149 um.
+Total wire length on LAYER metal5 = 86 um.
+Total wire length on LAYER metal6 = 137 um.
+Total wire length on LAYER metal7 = 0 um.
+Total wire length on LAYER metal8 = 0 um.
+Total wire length on LAYER metal9 = 0 um.
+Total wire length on LAYER metal10 = 0 um.
+Total number of vias = 5216.
+Up-via summary (total 5216):
+
+---------------
+ active       0
+ metal1    2768
+ metal2    2242
+ metal3     108
+ metal4      63
+ metal5      35
+ metal6       0
+ metal7       0
+ metal8       0
+ metal9       0
+---------------
+       5216
+
+
+[INFO DRT-0195] Start 1st optimization iteration.
+    Completing 10% with 74 violations.
+    elapsed time = 00:00:00, memory = 172.64 (MB).
+    Completing 20% with 74 violations.
+    elapsed time = 00:00:00, memory = 172.64 (MB).
+    Completing 30% with 74 violations.
+    elapsed time = 00:00:00, memory = 190.64 (MB).
+    Completing 40% with 74 violations.
+    elapsed time = 00:00:00, memory = 174.64 (MB).
+    Completing 50% with 69 violations.
+    elapsed time = 00:00:00, memory = 174.64 (MB).
+    Completing 60% with 69 violations.
+    elapsed time = 00:00:01, memory = 174.64 (MB).
+    Completing 70% with 56 violations.
+    elapsed time = 00:00:01, memory = 197.84 (MB).
+    Completing 80% with 56 violations.
+    elapsed time = 00:00:01, memory = 177.84 (MB).
+    Completing 100% with 26 violations.
+    elapsed time = 00:00:02, memory = 177.84 (MB).
+[INFO DRT-0199]   Number of violations = 26.
+Viol/Layer      metal2 metal3
+Metal Spacing        3      0
+Short               18      5
+[INFO DRT-0267] cpu time = 00:00:03, elapsed time = 00:00:02, memory = 187.84 (MB), peak = 565.21 (MB)
+Total wire length = 5996 um.
+Total wire length on LAYER metal1 = 0 um.
+Total wire length on LAYER metal2 = 2912 um.
+Total wire length on LAYER metal3 = 2722 um.
+Total wire length on LAYER metal4 = 145 um.
+Total wire length on LAYER metal5 = 85 um.
+Total wire length on LAYER metal6 = 130 um.
+Total wire length on LAYER metal7 = 0 um.
+Total wire length on LAYER metal8 = 0 um.
+Total wire length on LAYER metal9 = 0 um.
+Total wire length on LAYER metal10 = 0 um.
+Total number of vias = 5132.
+Up-via summary (total 5132):
+
+---------------
+ active       0
+ metal1    2767
+ metal2    2165
+ metal3     105
+ metal4      61
+ metal5      34
+ metal6       0
+ metal7       0
+ metal8       0
+ metal9       0
+---------------
+       5132
+
+
+[INFO DRT-0195] Start 2nd optimization iteration.
+    Completing 10% with 26 violations.
+    elapsed time = 00:00:00, memory = 187.84 (MB).
+    Completing 20% with 26 violations.
+    elapsed time = 00:00:00, memory = 187.84 (MB).
+    Completing 30% with 26 violations.
+    elapsed time = 00:00:00, memory = 187.84 (MB).
+    Completing 40% with 26 violations.
+    elapsed time = 00:00:00, memory = 187.84 (MB).
+    Completing 50% with 26 violations.
+    elapsed time = 00:00:01, memory = 187.84 (MB).
+    Completing 60% with 25 violations.
+    elapsed time = 00:00:01, memory = 187.84 (MB).
+    Completing 70% with 25 violations.
+    elapsed time = 00:00:01, memory = 187.84 (MB).
+    Completing 80% with 24 violations.
+    elapsed time = 00:00:01, memory = 187.84 (MB).
+    Completing 90% with 24 violations.
+    elapsed time = 00:00:01, memory = 187.84 (MB).
+    Completing 100% with 25 violations.
+    elapsed time = 00:00:02, memory = 177.84 (MB).
+[INFO DRT-0199]   Number of violations = 25.
+Viol/Layer      metal2
+Metal Spacing        3
+Short               22
+[INFO DRT-0267] cpu time = 00:00:02, elapsed time = 00:00:02, memory = 181.88 (MB), peak = 565.24 (MB)
+Total wire length = 5984 um.
+Total wire length on LAYER metal1 = 0 um.
+Total wire length on LAYER metal2 = 2905 um.
+Total wire length on LAYER metal3 = 2715 um.
+Total wire length on LAYER metal4 = 144 um.
+Total wire length on LAYER metal5 = 89 um.
+Total wire length on LAYER metal6 = 130 um.
+Total wire length on LAYER metal7 = 0 um.
+Total wire length on LAYER metal8 = 0 um.
+Total wire length on LAYER metal9 = 0 um.
+Total wire length on LAYER metal10 = 0 um.
+Total number of vias = 5140.
+Up-via summary (total 5140):
+
+---------------
+ active       0
+ metal1    2767
+ metal2    2178
+ metal3     101
+ metal4      61
+ metal5      33
+ metal6       0
+ metal7       0
+ metal8       0
+ metal9       0
+---------------
+       5140
+
+
+[INFO DRT-0195] Start 3rd guides tiles iteration.
+    Completing 10% with 25 violations.
+    elapsed time = 00:00:00, memory = 181.88 (MB).
+    Completing 20% with 25 violations.
+    elapsed time = 00:00:00, memory = 181.88 (MB).
+    Completing 30% with 25 violations.
+    elapsed time = 00:00:00, memory = 181.88 (MB).
+    Completing 40% with 25 violations.
+    elapsed time = 00:00:00, memory = 181.88 (MB).
+    Completing 50% with 18 violations.
+    elapsed time = 00:00:00, memory = 181.88 (MB).
+    Completing 60% with 18 violations.
+    elapsed time = 00:00:00, memory = 181.88 (MB).
+    Completing 70% with 18 violations.
+    elapsed time = 00:00:00, memory = 181.88 (MB).
+    Completing 80% with 6 violations.
+    elapsed time = 00:00:00, memory = 181.88 (MB).
+    Completing 90% with 6 violations.
+    elapsed time = 00:00:00, memory = 181.88 (MB).
+    Completing 100% with 0 violations.
+    elapsed time = 00:00:00, memory = 181.88 (MB).
+[INFO DRT-0199]   Number of violations = 0.
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 565.88 (MB), peak = 565.24 (MB)
+Total wire length = 5987 um.
+Total wire length on LAYER metal1 = 0 um.
+Total wire length on LAYER metal2 = 2898 um.
+Total wire length on LAYER metal3 = 2722 um.
+Total wire length on LAYER metal4 = 147 um.
+Total wire length on LAYER metal5 = 89 um.
+Total wire length on LAYER metal6 = 130 um.
+Total wire length on LAYER metal7 = 0 um.
+Total wire length on LAYER metal8 = 0 um.
+Total wire length on LAYER metal9 = 0 um.
+Total wire length on LAYER metal10 = 0 um.
+Total number of vias = 5157.
+Up-via summary (total 5157):
+
+---------------
+ active       0
+ metal1    2767
+ metal2    2191
+ metal3     105
+ metal4      61
+ metal5      33
+ metal6       0
+ metal7       0
+ metal8       0
+ metal9       0
+---------------
+       5157
+
+
+[INFO DRT-0198] Complete detail routing.
+Total wire length = 5987 um.
+Total wire length on LAYER metal1 = 0 um.
+Total wire length on LAYER metal2 = 2898 um.
+Total wire length on LAYER metal3 = 2722 um.
+Total wire length on LAYER metal4 = 147 um.
+Total wire length on LAYER metal5 = 89 um.
+Total wire length on LAYER metal6 = 130 um.
+Total wire length on LAYER metal7 = 0 um.
+Total wire length on LAYER metal8 = 0 um.
+Total wire length on LAYER metal9 = 0 um.
+Total wire length on LAYER metal10 = 0 um.
+Total number of vias = 5157.
+Up-via summary (total 5157):
+
+---------------
+ active       0
+ metal1    2767
+ metal2    2191
+ metal3     105
+ metal4      61
+ metal5      33
+ metal6       0
+ metal7       0
+ metal8       0
+ metal9       0
+---------------
+       5157
+
+
+[INFO DRT-0267] cpu time = 00:00:11, elapsed time = 00:00:09, memory = 565.94 (MB), peak = 565.24 (MB)
+
+[INFO DRT-0180] Post processing.
+[INFO DRT-0501] Runtime: 12.82s
+Took 13 seconds: detailed_route -output_drc /home/userone/sa_proj/build/orfs/reports/nangate45/exp/cpa_bk_t0p9/5_route_drc.rpt -output_maze /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/maze.log -droute_end_iter 64 -verbose 1 -drc_report_iter_step 5
+[WARNING GRT-0246] No diode with LEF class CORE ANTENNACELL found.
+[INFO ANT-0002] Found 0 net violations.
+[INFO ANT-0001] Found 0 pin violations.
+[INFO ANT-0002] Found 0 net violations.
+[INFO ANT-0001] Found 0 pin violations.
+Design area 1396 um^2 49% utilization.
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/5_2_route.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/5_2_route.odb
+Elapsed time: 0:13.78[h:]min:sec. CPU time: user 16.39 sys 5.84 (161%). Peak memory: 582264KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+5_2_route              .odb         13       22     1.61      568 d61c35ea1e
+5_2_route              .sdc                                       17b8f17150
+/opt/eda-open/current/flow/scripts/flow.sh 5_3_fillcell fillcell
+Running fillcell.tcl, stage 5_3_fillcell
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/5_2_route.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/5_2_route.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+filler_placement "FILLCELL_X1 FILLCELL_X2 FILLCELL_X4 FILLCELL_X8 FILLCELL_X16 FILLCELL_X32"
+[INFO DPL-0001] Placed 922 filler instances.
+Design area 1396 um^2 49% utilization.
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/5_3_fillcell.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/5_3_fillcell.odb
+Elapsed time: 0:00.28[h:]min:sec. CPU time: user 0.20 sys 0.07 (97%). Peak memory: 107476KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+5_3_fillcell           .odb          0        0     0.96      104 4c45d45030
+5_3_fillcell           .sdc                                       17b8f17150
+cp /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/5_3_fillcell.sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/5_route.sdc
+cp /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/5_3_fillcell.odb /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/5_route.odb
+/opt/eda-open/current/flow/scripts/flow.sh 6_1_fill density_fill
+Running density_fill.tcl, stage 6_1_fill
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/5_route.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/5_route.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+exec cp /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/5_route.sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/6_1_fill.sdc
+exec cp /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/5_route.odb /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/6_1_fill.odb
+Elapsed time: 0:00.30[h:]min:sec. CPU time: user 0.23 sys 0.12 (115%). Peak memory: 104204KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+6_1_fill               .odb          0        0     1.17      101 4c45d45030
+6_1_fill               .sdc                                       17b8f17150
+/opt/eda-open/current/flow/scripts/flow.sh 6_report final_report
+Running final_report.tcl, stage 6_report
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/6_1_fill.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/6_1_fill.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/6_final.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/6_final.odb
+Deleted 0 routing obstructions
+Elapsed time: 0:00.36[h:]min:sec. CPU time: user 0.34 sys 0.04 (105%). Peak memory: 26404KB.
+Global output passed lec test
+[INFO RCX-0431] Defined process_corner X with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner X
+[INFO RCX-0435] Reading extraction model file /opt/eda-open/current/flow/platforms/nangate45/rcx_patterns.rules ...
+[INFO RCX-0436] RC segment generation exp_mac (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 2721 rc segments
+[INFO RCX-0439] Coupling Cap extraction exp_mac ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 49% of 4611 wires extracted
+[INFO RCX-0442] 100% of 4611 wires extracted
+[INFO RCX-0045] Extract 1032 nets, 3701 rsegs, 3701 caps, 6353 ccs
+[INFO RCX-0443] 1032 nets finished
+[INFO PSM-0040] All shapes on net VDD are connected.
+[INFO PSM-0073] Using bump pattern on metal7 with x-pitch 140.0000um, y-pitch 140.0000um, and size 70.0000um with a reduction factor of 3x.
+########## IR report #################
+Net              : VDD
+Corner           : default
+Total power      : 1.86e-03 W
+Supply voltage   : 1.10e+00 V
+Worstcase voltage: 1.10e+00 V
+Average voltage  : 1.10e+00 V
+Average IR drop  : 9.80e-04 V
+Worstcase IR drop: 1.75e-03 V
+Percentage drop  : 0.16 %
+######################################
+[INFO PSM-0040] All shapes on net VSS are connected.
+[INFO PSM-0073] Using bump pattern on metal7 with x-pitch 140.0000um, y-pitch 140.0000um, and size 70.0000um with a reduction factor of 3x.
+########## IR report #################
+Net              : VSS
+Corner           : default
+Total power      : 1.86e-03 W
+Supply voltage   : 0.00e+00 V
+Worstcase voltage: 2.43e-03 V
+Average voltage  : 1.06e-03 V
+Average IR drop  : 1.06e-03 V
+Worstcase IR drop: 2.43e-03 V
+Percentage drop  : 0.22 %
+######################################
+Cell type report:                       Count       Area
+  Fill cell                               922    1454.49
+  Tap cell                                 76      20.22
+  Clock buffer                              6       7.45
+  Timing Repair Buffer                    250     226.63
+  Inverter                                 64      34.58
+  Clock inverter                            2       2.13
+  Sequential cell                          52     262.28
+  Multi-Input combinational cell          490     842.69
+  Total                                  1862    2850.46
+Report metrics stage 6, finish...
+
+==========================================================================
+finish report_design_area
+--------------------------------------------------------------------------
+Design area 1396 um^2 49% utilization.
+Elapsed time: 0:03.79[h:]min:sec. CPU time: user 2.43 sys 1.22 (96%). Peak memory: 202244KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+6_report                             0        0     1.06       25 N/A
+cp /opt/eda-open/current/flow/platforms/nangate45/lef/NangateOpenCellLibrary.tech.lef /home/userone/sa_proj/build/orfs/objects/nangate45/exp/cpa_bk_t0p9/klayout_tech.lef
+/opt/eda-open/python-env-20261204/bin/python3 /opt/eda-open/current/flow/util/generate_klayout_tech.py \
+	--template /opt/eda-open/current/flow/platforms/nangate45/FreePDK45.lyt \
+	--output /home/userone/sa_proj/build/orfs/objects/nangate45/exp/cpa_bk_t0p9/klayout.lyt \
+	--lef-files /home/userone/sa_proj/build/orfs/objects/nangate45/exp/cpa_bk_t0p9/klayout_tech.lef /opt/eda-open/current/flow/platforms/nangate45/lef/NangateOpenCellLibrary.macro.mod.lef   \
+	--map-files  \
+	
+/opt/eda-open/python-env-20261204/bin/python3 /opt/eda-open/current/flow/scripts/run_command.py --log /home/userone/sa_proj/build/orfs/logs/nangate45/exp/cpa_bk_t0p9/6_1_merge.log --tee -- \
+        /opt/eda-open/python-env-20261204/bin/python3 /opt/eda-open/current/flow/util/def2stream.py \
+        --design-name=exp_mac \
+        --in-def=/home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/6_final.def \
+        --in-files="/opt/eda-open/current/flow/platforms/nangate45/gds/NangateOpenCellLibrary.gds  " \
+        --seal-file="" \
+        --out-file=/home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/6_1_merged.gds \
+        --tech-file=/home/userone/sa_proj/build/orfs/objects/nangate45/exp/cpa_bk_t0p9/klayout.lyt \
+        --layer-map=
+Warning: DEF UNITS does not match reader DBU (DEF UNITS is 2000 and corresponds to a DBU of 0.0005, but reader DBU is set to 0.0001) (line=5, cell=, file=6_final.def)
+[INFO] Reporting cells prior to loading DEF ...
+	/opt/eda-open/current/flow/platforms/nangate45/gds/NangateOpenCellLibrary.gds
+[INFO] GDS_ALLOW_EMPTY=fakeram.*
+[INFO] All LEF cells have matching GDS/OAS cells
+[INFO] No orphan cells in the final layout
+Elapsed time: 0:00.30[h:]min:sec. CPU time: user 0.24 sys 0.05 (99%). Peak memory: 96724KB.
+cp /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/6_1_merged.gds /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_bk_t0p9/6_final.gds
+/home/userone/sa_proj/build/orfs/logs/nangate45/exp/cpa_bk_t0p9
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+1_1_yosys_canonicalize .rtlil        0        0     0.97       46 e1859074b9
+1_2_yosys              .v            2        2     0.92       48 8ca3918288
+1_2_yosys              .sdc                                       847506dd39
+1_synth                .odb          2       11     4.61      103 21e5dec84e
+1_synth                .sdc                                       e09be243b1
+2_1_floorplan          .odb         21       11     0.51      140 579173afb6
+2_1_floorplan          .sdc                                       e09be243b1
+2_2_floorplan_macro    .odb          0        0     0.95      102 579173afb6
+2_2_floorplan_macro    .sdc                                       e09be243b1
+2_3_floorplan_tapcell  .odb          0        0     0.63      102 5db6667d48
+2_3_floorplan_tapcell  .sdc                                       e09be243b1
+2_4_floorplan_pdn      .odb          0        0     0.72      104 e01ac330c8
+2_4_floorplan_pdn      .sdc                                       e09be243b1
+3_1_place_gp_skip_io   .odb          2        1     0.50      103 aeb6ba3e98
+3_1_place_gp_skip_io   .sdc                                       e09be243b1
+3_2_place_iop          .odb          0        1     1.35      102 4dcebf9af7
+3_2_place_iop          .sdc                                       e09be243b1
+3_3_place_gp           .odb          3        3     0.76      243 6478d17526
+3_3_place_gp           .sdc                                       e09be243b1
+3_4_place_resized      .odb          1        7     3.52      229 6478d17526
+3_4_place_resized      .sdc                                       e09be243b1
+3_5_place_dp           .odb          1        2     0.95      228 b5eb40e730
+3_5_place_dp           .sdc                                       e09be243b1
+4_1_cts                .odb          0        0     1.05       25 e13e0a4e71
+4_1_cts                .sdc                                       17b8f17150
+4_rsz_lec                            0        0     1.05       25 N/A
+5_1_grt                .odb         32       32     0.97      163 ef21ca103c
+5_1_grt                .sdc                                       17b8f17150
+5_2_route              .odb         13       22     1.61      568 d61c35ea1e
+5_2_route              .sdc                                       17b8f17150
+5_3_fillcell           .odb          0        0     0.96      104 4c45d45030
+5_3_fillcell           .sdc                                       17b8f17150
+6_1_fill               .odb          0        0     1.17      101 4c45d45030
+6_1_fill               .sdc                                       17b8f17150
+6_1_merge                            0        0     0.97       94 N/A
+6_final_lec            .v            0        0     1.06       25 3f90624e66
+6_report                             0        0     1.06       25 N/A
+write_binary_libs                    0        0     0.78       83 N/A
+Total                               77       95     1.09      568

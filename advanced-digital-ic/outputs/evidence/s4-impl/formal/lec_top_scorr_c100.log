@@ -1,0 +1,100 @@
+======== ABC command line "read miter.aig; strash; print_stats; &get -n; &ps; &scorr -v; &ps; &put; print_stats; write_aiger reduced.aig; iprove -v"
+miter                         : i/o =  134/    1  lat =10192  and = 172904  lev = 44
+miter    : i/o =    134/      1  ff =  10192  and =  172904  lev =   44 (24.43)  mem = 2.49 MB
+cst =  183096  cls =      0  lit =  183096  unused =     134  proof =     0
+cst =  176667  cls =   1132  lit =  179387  unused =    2711  proof =     0
+cst =  141494  cls =   7921  lit =  159651  unused =   15658  proof =     0
+cst =   83470  cls =  18788  lit =  127730  unused =   36712  proof =     0
+cst =   54915  cls =  24387  lit =  110418  unused =   48425  proof =     0
+cst =   48472  cls =  25599  lit =  106919  unused =   50712  proof =     0
+cst =   46516  cls =  25841  lit =  106229  unused =   51160  proof =     0
+cst =   45886  cls =  26020  lit =  105922  unused =   51288  proof =     0
+cst =   45716  cls =  26243  lit =  105568  unused =   51419  proof =     0
+cst =   44442  cls =  26385  lit =  105259  unused =   51586  proof =     0
+Obj =  193424. And =  172904. Conf =   100. Fr = 1. Lcorr = 0. Ring = 1. CSat = 1.
+  0 : c =   44442  cl =  26385  lit =  105259  p =     0  d =     0  f =     0  +  T =     0.29 sec
+BMC : c =   44442  cl =  26385  lit =  105259  p =     6  d =     0  f =     0  +  T =     0.01 sec
+  1 : c =   36632  cl =  27997  lit =   97854  p = 23250  d =  6776  f =  2955  +  T =     0.75 sec
+  2 : c =   30010  cl =  29494  lit =   90354  p = 23970  d =  7129  f =  3782  +  T =     1.08 sec
+  3 : c =   22955  cl =  29436  lit =   82507  p = 24489  d =  3566  f =  3419  -  T =     0.85 sec
+  4 : c =   18579  cl =  25142  lit =   69030  p = 25254  d =  4788  f =  4480  -  T =     1.27 sec
+  5 : c =   13798  cl =  22543  lit =   58926  p = 22996  d =  3910  f =  3681  -  T =     1.14 sec
+  6 : c =   11520  cl =  21149  lit =   51798  p = 21972  d =  2406  f =  3395  -  T =     0.98 sec
+  7 : c =   10091  cl =  20326  lit =   47107  p = 21074  d =  1822  f =  2208  -  T =     0.75 sec
+  8 : c =    9378  cl =  19904  lit =   44267  p = 20529  d =  1191  f =  1538  -  T =     0.59 sec
+  9 : c =    8772  cl =  19496  lit =   41817  p = 19947  d =   977  f =  1265  -  T =     0.51 sec
+ 10 : c =    8082  cl =  19203  lit =   39812  p = 19662  d =   782  f =  1145  -  T =     0.43 sec
+ 11 : c =    7414  cl =  18945  lit =   37923  p = 19405  d =   715  f =  1041  -  T =     0.45 sec
+ 12 : c =    6859  cl =  18634  lit =   36138  p = 19171  d =   769  f =   867  -  T =     0.38 sec
+ 13 : c =    6404  cl =  18335  lit =   34611  p = 18940  d =   544  f =   826  -  T =     0.36 sec
+ 14 : c =    6025  cl =  18138  lit =   33284  p = 18711  d =   507  f =   781  -  T =     0.38 sec
+ 15 : c =    5542  cl =  18021  lit =   32050  p = 18575  d =   418  f =   705  -  T =     0.28 sec
+ 16 : c =    5066  cl =  17967  lit =   30950  p = 18500  d =   413  f =   621  -  T =     0.29 sec
+ 17 : c =    4718  cl =  17890  lit =   29949  p = 18490  d =   318  f =   616  -  T =     0.30 sec
+ 18 : c =    4367  cl =  17831  lit =   29054  p = 18405  d =   241  f =   576  -  T =     0.38 sec
+ 19 : c =    3967  cl =  17739  lit =   28084  p = 18387  d =   252  f =   620  -  T =     0.31 sec
+ 20 : c =    3600  cl =  17724  lit =   27148  p = 18338  d =   336  f =   494  -  T =     0.25 sec
+ 21 : c =    3172  cl =  17677  lit =   26155  p = 18330  d =   327  f =   570  -  T =     0.28 sec
+ 22 : c =    2802  cl =  17598  lit =   25206  p = 18251  d =   266  f =   526  -  T =     0.28 sec
+ 23 : c =    2520  cl =  17486  lit =   24424  p = 18212  d =   257  f =   498  -  T =     0.25 sec
+ 24 : c =    2319  cl =  17434  lit =   23686  p = 18186  d =   224  f =   465  -  T =     0.25 sec
+ 25 : c =    2085  cl =  17355  lit =   23013  p = 18152  d =   219  f =   443  -  T =     0.24 sec
+ 26 : c =    1754  cl =  17297  lit =   22370  p = 18125  d =   200  f =   369  -  T =     0.23 sec
+ 27 : c =    1560  cl =  17212  lit =   21785  p = 18162  d =   194  f =   371  -  T =     0.20 sec
+ 28 : c =    1413  cl =  17115  lit =   21233  p = 18089  d =   188  f =   347  -  T =     0.20 sec
+ 29 : c =    1254  cl =  17005  lit =   20712  p = 18069  d =   147  f =   308  -  T =     0.18 sec
+ 30 : c =    1153  cl =  16880  lit =   20251  p = 18012  d =    99  f =   342  -  T =     0.19 sec
+ 31 : c =    1040  cl =  16787  lit =   19860  p = 17975  d =    77  f =   304  -  T =     0.18 sec
+ 32 : c =     827  cl =  16678  lit =   19467  p = 17927  d =   116  f =   211  -  T =     0.15 sec
+ 33 : c =     710  cl =  16635  lit =   19104  p = 17939  d =   113  f =   225  -  T =     0.18 sec
+ 34 : c =     609  cl =  16592  lit =   18783  p = 17908  d =    86  f =   197  -  T =     0.15 sec
+ 35 : c =     525  cl =  16545  lit =   18532  p = 17919  d =    80  f =   156  -  T =     0.13 sec
+ 36 : c =     432  cl =  16496  lit =   18329  p = 17885  d =    61  f =   137  -  T =     0.15 sec
+ 37 : c =     360  cl =  16467  lit =   18153  p = 17874  d =    68  f =   112  -  T =     0.15 sec
+ 38 : c =     314  cl =  16433  lit =   17994  p = 17883  d =    54  f =   100  -  T =     0.13 sec
+ 39 : c =     240  cl =  16400  lit =   17896  p = 17875  d =    40  f =    53  -  T =     0.11 sec
+ 40 : c =     220  cl =  16374  lit =   17789  p = 17864  d =    55  f =    68  -  T =     0.10 sec
+ 41 : c =     211  cl =  16341  lit =   17719  p = 17862  d =    17  f =    54  -  T =     0.11 sec
+ 42 : c =     197  cl =  16313  lit =   17670  p = 17851  d =    14  f =    32  -  T =     0.10 sec
+ 43 : c =     183  cl =  16302  lit =   17632  p = 17848  d =    11  f =    31  -  T =     0.09 sec
+ 44 : c =     164  cl =  16291  lit =   17598  p = 17845  d =     8  f =    22  -  T =     0.10 sec
+ 45 : c =     148  cl =  16284  lit =   17565  p = 17842  d =     9  f =    20  -  T =     0.10 sec
+ 46 : c =     139  cl =  16275  lit =   17545  p = 17841  d =     8  f =    15  -  T =     0.10 sec
+ 47 : c =     138  cl =  16271  lit =   17538  p = 17837  d =     6  f =     6  -  T =     0.10 sec
+ 48 : c =     135  cl =  16267  lit =   17532  p = 17836  d =     2  f =     4  -  T =     0.08 sec
+ 49 : c =     131  cl =  16266  lit =   17526  p = 17837  d =     2  f =     2  -  T =     0.08 sec
+ 50 : c =     130  cl =  16265  lit =   17524  p = 17837  d =     0  f =     2  -  T =     0.08 sec
+ 51 : c =     130  cl =  16264  lit =   17523  p = 17837  d =     1  f =     0  -  T =     0.08 sec
+ 52 : c =     130  cl =  16264  lit =   17523  p =     0  d =     0  f =     0  -  T =     0.07 sec
+Srm   =     1.74 sec ( 10.32 %)
+Sat   =    13.59 sec ( 80.44 %)
+Sim   =     1.23 sec (  7.26 %)
+Other =     0.34 sec (  1.99 %)
+TOTAL =    16.90 sec
+NBeg = 172904. NEnd = 133870. (Gain =  22.58 %).  RBeg = 10192. REnd = 9760. (Gain =   4.24 %).
+miter    : i/o =    134/      1  ff =   9760  and =  133870  lev =   44 (24.63)  mem = 2.03 MB
+miter                         : i/o =  134/    1  lat = 9760  and = 133870  lev = 44
+Error: The network has registers. Use "dprove".
+	Command being timed: "abc-orfs -c read miter.aig; strash; print_stats; &get -n; &ps; &scorr -v; &ps; &put; print_stats; write_aiger reduced.aig; iprove -v"
+	User time (seconds): 17.04
+	System time (seconds): 0.04
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:17.27
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 76380
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 18900
+	Voluntary context switches: 4
+	Involuntary context switches: 27
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 920
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,371 @@
+
+==========================================================================
+global place report_tns
+--------------------------------------------------------------------------
+tns max -19.17
+
+==========================================================================
+global place report_wns
+--------------------------------------------------------------------------
+wns max -1.38
+
+==========================================================================
+global place report_worst_slack
+--------------------------------------------------------------------------
+worst slack max -1.38
+
+==========================================================================
+global place report_clock_min_period
+--------------------------------------------------------------------------
+core_clock period_min = 2.28 fmax = 438.51
+
+==========================================================================
+global place report_checks -path_delay min
+--------------------------------------------------------------------------
+Startpoint: g_cpa.acc[29]$_DFFE_PN0P_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: g_cpa.acc[29]$_DFFE_PN0P_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                  0.00    0.00    0.00 ^ g_cpa.acc[29]$_DFFE_PN0P_/CK (DFFR_X1)
+     3    4.42    0.01    0.09    0.09 v g_cpa.acc[29]$_DFFE_PN0P_/Q (DFFR_X1)
+                                         net43 (net)
+                  0.01    0.00    0.09 v _403_/A2 (NOR2_X1)
+     1    1.68    0.02    0.03    0.12 ^ _403_/ZN (NOR2_X1)
+                                         _125_ (net)
+                  0.02    0.00    0.12 ^ _404_/A (AOI21_X1)
+     1    1.22    0.01    0.01    0.13 v _404_/ZN (AOI21_X1)
+                                         _051_ (net)
+                  0.01    0.00    0.13 v g_cpa.acc[29]$_DFFE_PN0P_/D (DFFR_X1)
+                                  0.13   data arrival time
+
+                  0.00    0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          0.00    0.00   clock reconvergence pessimism
+                                  0.00 ^ g_cpa.acc[29]$_DFFE_PN0P_/CK (DFFR_X1)
+                          0.00    0.00   library hold time
+                                  0.00   data required time
+-----------------------------------------------------------------------------
+                                  0.00   data required time
+                                 -0.13   data arrival time
+-----------------------------------------------------------------------------
+                                  0.13   slack (MET)
+
+
+
+==========================================================================
+global place report_checks -path_delay max
+--------------------------------------------------------------------------
+Startpoint: rb[1]$_DFF_P_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: g_cpa.acc[31]$_DFFE_PN0P_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                  0.00    0.00    0.00 ^ rb[1]$_DFF_P_/CK (DFF_X1)
+     4    7.82    0.02    0.10    0.10 ^ rb[1]$_DFF_P_/Q (DFF_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.b[1] (net)
+                  0.02    0.00    0.10 ^ _739_/B (HA_X1)
+     3    9.91    0.03    0.06    0.15 ^ _739_/CO (HA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_booth.grp[0].two (net)
+                  0.03    0.00    0.15 ^ _626_/B1 (AOI22_X4)
+     1    4.65    0.01    0.02    0.18 v _626_/ZN (AOI22_X4)
+                                         _236_ (net)
+                  0.01    0.00    0.18 v _627_/B (XNOR2_X2)
+     1    3.65    0.01    0.04    0.22 v _627_/ZN (XNOR2_X2)
+                                         g_cpa.genblk1.g_fused.u_mac.pp0[1] (net)
+                  0.01    0.00    0.22 v _751_/B (HA_X1)
+     1    3.80    0.01    0.06    0.28 v _751_/S (HA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_tree.t3_c1_h0_s (net)
+                  0.01    0.00    0.28 v _698_/A (FA_X1)
+     1    2.77    0.01    0.08    0.35 v _698_/CO (FA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_cpa.g_rc.G0_1 (net)
+                  0.01    0.00    0.35 v _697_/CI (FA_X1)
+     1    2.87    0.01    0.07    0.43 v _697_/CO (FA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_cpa.g_rc.G1_2 (net)
+                  0.01    0.00    0.43 v _696_/CI (FA_X1)
+     1    2.90    0.01    0.07    0.50 v _696_/CO (FA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_cpa.g_rc.G2_3 (net)
+                  0.01    0.00    0.50 v _695_/CI (FA_X1)
+     1    3.01    0.01    0.07    0.57 v _695_/CO (FA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_cpa.g_rc.G3_4 (net)
+                  0.01    0.00    0.57 v _694_/CI (FA_X1)
+     1    2.93    0.01    0.07    0.64 v _694_/CO (FA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_cpa.g_rc.G4_5 (net)
+                  0.01    0.00    0.64 v _693_/CI (FA_X1)
+     1    2.97    0.01    0.07    0.71 v _693_/CO (FA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_cpa.g_rc.G5_6 (net)
+                  0.01    0.00    0.71 v _692_/CI (FA_X1)
+     1    2.97    0.01    0.07    0.79 v _692_/CO (FA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_cpa.g_rc.G6_7 (net)
+                  0.01    0.00    0.79 v _691_/CI (FA_X1)
+     1    3.03    0.01    0.07    0.86 v _691_/CO (FA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_cpa.g_rc.G7_8 (net)
+                  0.01    0.00    0.86 v _690_/CI (FA_X1)
+     1    2.98    0.01    0.07    0.93 v _690_/CO (FA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_cpa.g_rc.G8_9 (net)
+                  0.01    0.00    0.93 v _689_/CI (FA_X1)
+     1    2.97    0.01    0.07    1.00 v _689_/CO (FA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_cpa.g_rc.G9_10 (net)
+                  0.01    0.00    1.00 v _688_/CI (FA_X1)
+     1    2.97    0.01    0.07    1.07 v _688_/CO (FA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_cpa.g_rc.G10_11 (net)
+                  0.01    0.00    1.07 v _687_/CI (FA_X1)
+     1    2.94    0.01    0.07    1.15 v _687_/CO (FA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_cpa.g_rc.G11_12 (net)
+                  0.01    0.00    1.15 v _686_/CI (FA_X1)
+     1    2.83    0.01    0.07    1.22 v _686_/CO (FA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_cpa.g_rc.G12_13 (net)
+                  0.01    0.00    1.22 v _685_/CI (FA_X1)
+     1    2.77    0.01    0.07    1.29 v _685_/CO (FA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_cpa.g_rc.G13_14 (net)
+                  0.01    0.00    1.29 v _684_/CI (FA_X1)
+     1    2.82    0.01    0.07    1.36 v _684_/CO (FA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_cpa.g_rc.G14_15 (net)
+                  0.01    0.00    1.36 v _683_/CI (FA_X1)
+     1    2.90    0.01    0.07    1.43 v _683_/CO (FA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_cpa.g_rc.G15_16 (net)
+                  0.01    0.00    1.43 v _682_/CI (FA_X1)
+     1    3.18    0.02    0.07    1.50 v _682_/CO (FA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_cpa.g_rc.G16_17 (net)
+                  0.02    0.00    1.50 v _458_/A (INV_X2)
+     1    2.96    0.01    0.01    1.52 ^ _458_/ZN (INV_X2)
+                                         _015_ (net)
+                  0.01    0.00    1.52 ^ _681_/CI (FA_X1)
+     1    3.03    0.01    0.05    1.56 ^ _681_/CO (FA_X1)
+                                         _328_ (net)
+                  0.01    0.00    1.56 ^ _680_/CI (FA_X1)
+     1    3.23    0.01    0.05    1.61 ^ _680_/CO (FA_X1)
+                                         _327_ (net)
+                  0.01    0.00    1.61 ^ _679_/CI (FA_X1)
+     1    3.53    0.01    0.05    1.66 ^ _679_/CO (FA_X1)
+                                         _326_ (net)
+                  0.01    0.00    1.66 ^ _678_/CI (FA_X1)
+     1    3.90    0.01    0.05    1.71 ^ _678_/CO (FA_X1)
+                                         _325_ (net)
+                  0.01    0.00    1.71 ^ _677_/CI (FA_X1)
+     1    3.60    0.01    0.05    1.76 ^ _677_/CO (FA_X1)
+                                         _324_ (net)
+                  0.01    0.00    1.76 ^ _676_/CI (FA_X1)
+     1    2.95    0.01    0.05    1.81 ^ _676_/CO (FA_X1)
+                                         _323_ (net)
+                  0.01    0.00    1.81 ^ _675_/CI (FA_X1)
+     1    2.89    0.01    0.05    1.86 ^ _675_/CO (FA_X1)
+                                         _322_ (net)
+                  0.01    0.00    1.86 ^ _674_/CI (FA_X1)
+     1    2.93    0.01    0.05    1.90 ^ _674_/CO (FA_X1)
+                                         _321_ (net)
+                  0.01    0.00    1.90 ^ _673_/CI (FA_X1)
+     1    2.96    0.01    0.05    1.95 ^ _673_/CO (FA_X1)
+                                         _320_ (net)
+                  0.01    0.00    1.95 ^ _672_/CI (FA_X1)
+     1    3.00    0.01    0.05    2.00 ^ _672_/CO (FA_X1)
+                                         _319_ (net)
+                  0.01    0.00    2.00 ^ _671_/CI (FA_X1)
+     1    3.01    0.01    0.05    2.05 ^ _671_/CO (FA_X1)
+                                         _318_ (net)
+                  0.01    0.00    2.05 ^ _670_/CI (FA_X1)
+     1    2.99    0.01    0.05    2.09 ^ _670_/CO (FA_X1)
+                                         _317_ (net)
+                  0.01    0.00    2.09 ^ _669_/CI (FA_X1)
+     3    6.80    0.02    0.06    2.15 ^ _669_/CO (FA_X1)
+                                         _002_ (net)
+                  0.02    0.00    2.15 ^ _349_/B1 (OAI21_X1)
+     1    3.42    0.02    0.02    2.17 v _349_/ZN (OAI21_X1)
+                                         _088_ (net)
+                  0.02    0.00    2.17 v _352_/B2 (OAI21_X2)
+     1    1.71    0.01    0.03    2.20 ^ _352_/ZN (OAI21_X2)
+                                         _091_ (net)
+                  0.01    0.00    2.20 ^ _357_/A1 (AND4_X2)
+     1    1.15    0.01    0.04    2.25 ^ _357_/ZN (AND4_X2)
+                                         _045_ (net)
+                  0.01    0.00    2.25 ^ g_cpa.acc[31]$_DFFE_PN0P_/D (DFFR_X1)
+                                  2.25   data arrival time
+
+                  0.00    0.90    0.90   clock core_clock (rise edge)
+                          0.00    0.90   clock network delay (ideal)
+                          0.00    0.90   clock reconvergence pessimism
+                                  0.90 ^ g_cpa.acc[31]$_DFFE_PN0P_/CK (DFFR_X1)
+                         -0.03    0.87   library setup time
+                                  0.87   data required time
+-----------------------------------------------------------------------------
+                                  0.87   data required time
+                                 -2.25   data arrival time
+-----------------------------------------------------------------------------
+                                 -1.38   slack (VIOLATED)
+
+
+
+==========================================================================
+global place report_checks -unconstrained
+--------------------------------------------------------------------------
+Startpoint: rb[1]$_DFF_P_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: g_cpa.acc[31]$_DFFE_PN0P_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                  0.00    0.00    0.00 ^ rb[1]$_DFF_P_/CK (DFF_X1)
+     4    7.82    0.02    0.10    0.10 ^ rb[1]$_DFF_P_/Q (DFF_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.b[1] (net)
+                  0.02    0.00    0.10 ^ _739_/B (HA_X1)
+     3    9.91    0.03    0.06    0.15 ^ _739_/CO (HA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_booth.grp[0].two (net)
+                  0.03    0.00    0.15 ^ _626_/B1 (AOI22_X4)
+     1    4.65    0.01    0.02    0.18 v _626_/ZN (AOI22_X4)
+                                         _236_ (net)
+                  0.01    0.00    0.18 v _627_/B (XNOR2_X2)
+     1    3.65    0.01    0.04    0.22 v _627_/ZN (XNOR2_X2)
+                                         g_cpa.genblk1.g_fused.u_mac.pp0[1] (net)
+                  0.01    0.00    0.22 v _751_/B (HA_X1)
+     1    3.80    0.01    0.06    0.28 v _751_/S (HA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_tree.t3_c1_h0_s (net)
+                  0.01    0.00    0.28 v _698_/A (FA_X1)
+     1    2.77    0.01    0.08    0.35 v _698_/CO (FA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_cpa.g_rc.G0_1 (net)
+                  0.01    0.00    0.35 v _697_/CI (FA_X1)
+     1    2.87    0.01    0.07    0.43 v _697_/CO (FA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_cpa.g_rc.G1_2 (net)
+                  0.01    0.00    0.43 v _696_/CI (FA_X1)
+     1    2.90    0.01    0.07    0.50 v _696_/CO (FA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_cpa.g_rc.G2_3 (net)
+                  0.01    0.00    0.50 v _695_/CI (FA_X1)
+     1    3.01    0.01    0.07    0.57 v _695_/CO (FA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_cpa.g_rc.G3_4 (net)
+                  0.01    0.00    0.57 v _694_/CI (FA_X1)
+     1    2.93    0.01    0.07    0.64 v _694_/CO (FA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_cpa.g_rc.G4_5 (net)
+                  0.01    0.00    0.64 v _693_/CI (FA_X1)
+     1    2.97    0.01    0.07    0.71 v _693_/CO (FA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_cpa.g_rc.G5_6 (net)
+                  0.01    0.00    0.71 v _692_/CI (FA_X1)
+     1    2.97    0.01    0.07    0.79 v _692_/CO (FA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_cpa.g_rc.G6_7 (net)
+                  0.01    0.00    0.79 v _691_/CI (FA_X1)
+     1    3.03    0.01    0.07    0.86 v _691_/CO (FA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_cpa.g_rc.G7_8 (net)
+                  0.01    0.00    0.86 v _690_/CI (FA_X1)
+     1    2.98    0.01    0.07    0.93 v _690_/CO (FA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_cpa.g_rc.G8_9 (net)
+                  0.01    0.00    0.93 v _689_/CI (FA_X1)
+     1    2.97    0.01    0.07    1.00 v _689_/CO (FA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_cpa.g_rc.G9_10 (net)
+                  0.01    0.00    1.00 v _688_/CI (FA_X1)
+     1    2.97    0.01    0.07    1.07 v _688_/CO (FA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_cpa.g_rc.G10_11 (net)
+                  0.01    0.00    1.07 v _687_/CI (FA_X1)
+     1    2.94    0.01    0.07    1.15 v _687_/CO (FA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_cpa.g_rc.G11_12 (net)
+                  0.01    0.00    1.15 v _686_/CI (FA_X1)
+     1    2.83    0.01    0.07    1.22 v _686_/CO (FA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_cpa.g_rc.G12_13 (net)
+                  0.01    0.00    1.22 v _685_/CI (FA_X1)
+     1    2.77    0.01    0.07    1.29 v _685_/CO (FA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_cpa.g_rc.G13_14 (net)
+                  0.01    0.00    1.29 v _684_/CI (FA_X1)
+     1    2.82    0.01    0.07    1.36 v _684_/CO (FA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_cpa.g_rc.G14_15 (net)
+                  0.01    0.00    1.36 v _683_/CI (FA_X1)
+     1    2.90    0.01    0.07    1.43 v _683_/CO (FA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_cpa.g_rc.G15_16 (net)
+                  0.01    0.00    1.43 v _682_/CI (FA_X1)
+     1    3.18    0.02    0.07    1.50 v _682_/CO (FA_X1)
+                                         g_cpa.genblk1.g_fused.u_mac.u_cpa.g_rc.G16_17 (net)
+                  0.02    0.00    1.50 v _458_/A (INV_X2)
+     1    2.96    0.01    0.01    1.52 ^ _458_/ZN (INV_X2)
+                                         _015_ (net)
+                  0.01    0.00    1.52 ^ _681_/CI (FA_X1)
+     1    3.03    0.01    0.05    1.56 ^ _681_/CO (FA_X1)
+                                         _328_ (net)
+                  0.01    0.00    1.56 ^ _680_/CI (FA_X1)
+     1    3.23    0.01    0.05    1.61 ^ _680_/CO (FA_X1)
+                                         _327_ (net)
+                  0.01    0.00    1.61 ^ _679_/CI (FA_X1)
+     1    3.53    0.01    0.05    1.66 ^ _679_/CO (FA_X1)
+                                         _326_ (net)
+                  0.01    0.00    1.66 ^ _678_/CI (FA_X1)
+     1    3.90    0.01    0.05    1.71 ^ _678_/CO (FA_X1)
+                                         _325_ (net)
+                  0.01    0.00    1.71 ^ _677_/CI (FA_X1)
+     1    3.60    0.01    0.05    1.76 ^ _677_/CO (FA_X1)
+                                         _324_ (net)
+                  0.01    0.00    1.76 ^ _676_/CI (FA_X1)
+     1    2.95    0.01    0.05    1.81 ^ _676_/CO (FA_X1)
+                                         _323_ (net)
+                  0.01    0.00    1.81 ^ _675_/CI (FA_X1)
+     1    2.89    0.01    0.05    1.86 ^ _675_/CO (FA_X1)
+                                         _322_ (net)
+                  0.01    0.00    1.86 ^ _674_/CI (FA_X1)
+     1    2.93    0.01    0.05    1.90 ^ _674_/CO (FA_X1)
+                                         _321_ (net)
+                  0.01    0.00    1.90 ^ _673_/CI (FA_X1)
+     1    2.96    0.01    0.05    1.95 ^ _673_/CO (FA_X1)
+                                         _320_ (net)
+                  0.01    0.00    1.95 ^ _672_/CI (FA_X1)
+     1    3.00    0.01    0.05    2.00 ^ _672_/CO (FA_X1)
+                                         _319_ (net)
+                  0.01    0.00    2.00 ^ _671_/CI (FA_X1)
+     1    3.01    0.01    0.05    2.05 ^ _671_/CO (FA_X1)
+                                         _318_ (net)
+                  0.01    0.00    2.05 ^ _670_/CI (FA_X1)
+     1    2.99    0.01    0.05    2.09 ^ _670_/CO (FA_X1)
+                                         _317_ (net)
+                  0.01    0.00    2.09 ^ _669_/CI (FA_X1)
+     3    6.80    0.02    0.06    2.15 ^ _669_/CO (FA_X1)
+                                         _002_ (net)
+                  0.02    0.00    2.15 ^ _349_/B1 (OAI21_X1)
+     1    3.42    0.02    0.02    2.17 v _349_/ZN (OAI21_X1)
+                                         _088_ (net)
+                  0.02    0.00    2.17 v _352_/B2 (OAI21_X2)
+     1    1.71    0.01    0.03    2.20 ^ _352_/ZN (OAI21_X2)
+                                         _091_ (net)
+                  0.01    0.00    2.20 ^ _357_/A1 (AND4_X2)
+     1    1.15    0.01    0.04    2.25 ^ _357_/ZN (AND4_X2)
+                                         _045_ (net)
+                  0.01    0.00    2.25 ^ g_cpa.acc[31]$_DFFE_PN0P_/D (DFFR_X1)
+                                  2.25   data arrival time
+
+                  0.00    0.90    0.90   clock core_clock (rise edge)
+                          0.00    0.90   clock network delay (ideal)
+                          0.00    0.90   clock reconvergence pessimism
+                                  0.90 ^ g_cpa.acc[31]$_DFFE_PN0P_/CK (DFFR_X1)
+                         -0.03    0.87   library setup time
+                                  0.87   data required time
+-----------------------------------------------------------------------------
+                                  0.87   data required time
+                                 -2.25   data arrival time
+-----------------------------------------------------------------------------
+                                 -1.38   slack (VIOLATED)
+
+
+
+==========================================================================
+global place report_power
+--------------------------------------------------------------------------
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             3.74e-04   4.47e-05   4.36e-06   4.23e-04  33.2%
+Combinational          4.92e-04   3.40e-04   1.91e-05   8.51e-04  66.8%
+Clock                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  8.66e-04   3.85e-04   2.35e-05   1.27e-03 100.0%
+                          68.0%      30.2%       1.8%

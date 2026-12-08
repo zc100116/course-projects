@@ -1,0 +1,10 @@
+rtl/pe/sa_cells.v
+rtl/pe/sa_booth9.v
+rtl/pe/gen/sa_tree_mac.v
+rtl/pe/gen/sa_cpa32.v
+rtl/pe/sa_mac.v
+rtl/exp/gen/exp_tree_mul.v
+rtl/exp/gen/exp_tree_csa.v
+rtl/exp/gen/exp_cpa18.v
+rtl/exp/exp_variants.v
+tb/unit/tb_mac_exhaustive.v

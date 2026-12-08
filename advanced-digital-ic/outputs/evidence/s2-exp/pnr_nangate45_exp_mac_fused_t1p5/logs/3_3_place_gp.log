@@ -1,0 +1,204 @@
+OpenROAD 93e80ff 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mac_fused_t1p5/3_2_place_iop.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/mac_fused_t1p5/3_2_place_iop.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+[INFO RSZ-0026] Removed 87 buffers.
+Perform port buffering...
+[INFO RSZ-0027] Inserted 21 BUF_X1 input buffers.
+[INFO RSZ-0028] Inserted 32 BUF_X1 output buffers.
+[INFO GPL-0022] Initialize gpl and calculate uniform density.
+Placement density is 0.5699999904632569, computed from PLACE_DENSITY_LB_ADDON  0.20 and lower bound 0.44999998807907104
+global_placement -density 0.5699999904632569 -pad_left 0 -pad_right 0 -routability_driven -timing_driven -force_center_initial_place -min_phi_coef 0.95 -max_phi_coef 1.05
+[INFO GPL-0001] ---- Initialize GPL Main Data Structures
+[INFO GPL-0002] DBU: 2000
+[INFO GPL-0003] SiteSize: (  0.190  1.400 ) um
+[INFO GPL-0004] CoreBBox: (  1.140  1.400 ) ( 58.140 57.400 ) um
+[INFO GPL-0016] Core area:                    3192.000 um^2
+[INFO GPL-0036] Movable instances area:       1273.874 um^2
+[INFO GPL-0037] Total instances area:         1295.154 um^2
+[INFO GPL-0035] Pin density area adjust:       123.126 um^2
+[INFO GPL-0032] ---- Initialize Region: Top-level
+[INFO GPL-0006] Number of instances:               890
+[INFO GPL-0007] Movable instances:                 810
+[INFO GPL-0008] Fixed instances:                    80
+[INFO GPL-0009] Dummy instances:                     0
+[INFO GPL-0010] Number of nets:                    968
+[INFO GPL-0011] Number of pins:                   2960
+[INFO GPL-0012] Die BBox:       (  0.000  0.000 ) ( 59.210 59.210 ) um
+[INFO GPL-0013] Placement BBox: (  1.140  1.400 ) ( 58.140 57.400 ) um
+[INFO GPL-0014] Region name: top-level.
+[INFO GPL-0015] Region area:                  3192.000 um^2
+[INFO GPL-0017] Fixed instances area:           21.280 um^2
+[INFO GPL-0018] Movable instances area:       1397.000 um^2
+[INFO GPL-0019] Utilization:                    44.059 %
+[INFO GPL-0020] Standard cells area:          1397.000 um^2
+[INFO GPL-0021] Large instances area:            0.000 um^2
+[INFO GPL-0005] ---- Execute Conjugate Gradient Initial Placement.
+[INFO GPL-0051] Source of initial instance position counters:
+	Odb location = 0	Core center = 810	Region center = 0
+[InitialPlace]  Iter: 1 conjugate gradient residual: 0.00000002 HPWL: 16532283
+[InitialPlace]  Iter: 2 conjugate gradient residual: 0.00000001 HPWL: 10627405
+[InitialPlace]  Iter: 3 conjugate gradient residual: 0.00000001 HPWL: 10586292
+[InitialPlace]  Iter: 4 conjugate gradient residual: 0.00000001 HPWL: 10598214
+[InitialPlace]  Iter: 5 conjugate gradient residual: 0.00000001 HPWL: 10600022
+[INFO GPL-0033] ---- Initialize Nesterov Region: Top-level
+[INFO GPL-0023] Placement target density:       0.5700
+[INFO GPL-0024] Movable insts average area:      1.725 um^2
+[INFO GPL-0025] Ideal bin area:                  3.026 um^2
+[INFO GPL-0026] Ideal bin count:                  1054
+[INFO GPL-0027] Total bin area:               3192.000 um^2
+[INFO GPL-0028] Bin count (X, Y):          32 ,     32
+[INFO GPL-0029] Bin size (W * H):       1.781 *  1.750 um
+[INFO GPL-0030] Number of bins:                   1024
+[INFO GPL-0084] ---- Execute Nesterov Global Placement.
+[INFO GPL-0031] HPWL: Half-Perimeter Wirelength
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+        0 |   0.9223 |  2.518994e+03 |   +0.00% |  1.34e-14 |      
+       10 |   0.7999 |  3.076649e+03 |  +22.14% |  2.18e-14 |      
+       20 |   0.7722 |  3.159597e+03 |   +2.70% |  3.56e-14 |      
+       30 |   0.7588 |  3.203843e+03 |   +1.40% |  5.79e-14 |      
+       40 |   0.7579 |  3.224209e+03 |   +0.64% |  9.44e-14 |      
+       50 |   0.7580 |  3.227889e+03 |   +0.11% |  1.54e-13 |      
+       60 |   0.7605 |  3.215921e+03 |   -0.37% |  2.50e-13 |      
+       70 |   0.7642 |  3.200949e+03 |   -0.47% |  4.08e-13 |      
+       80 |   0.7661 |  3.198060e+03 |   -0.09% |  6.64e-13 |      
+       90 |   0.7631 |  3.206978e+03 |   +0.28% |  1.08e-12 |      
+      100 |   0.7608 |  3.214631e+03 |   +0.24% |  1.76e-12 |      
+      110 |   0.7603 |  3.215642e+03 |   +0.03% |  2.87e-12 |      
+      120 |   0.7603 |  3.213733e+03 |   -0.06% |  4.68e-12 |      
+      130 |   0.7601 |  3.214880e+03 |   +0.04% |  7.62e-12 |      
+      140 |   0.7589 |  3.223586e+03 |   +0.27% |  1.24e-11 |      
+      150 |   0.7561 |  3.242677e+03 |   +0.59% |  2.02e-11 |      
+      160 |   0.7513 |  3.271211e+03 |   +0.88% |  3.29e-11 |      
+      170 |   0.7424 |  3.308401e+03 |   +1.14% |  5.36e-11 |      
+      180 |   0.7333 |  3.355362e+03 |   +1.42% |  8.74e-11 |      
+      190 |   0.7211 |  3.417510e+03 |   +1.85% |  1.42e-10 |      
+      200 |   0.7021 |  3.504610e+03 |   +2.55% |  2.32e-10 |      
+      210 |   0.6789 |  3.613209e+03 |   +3.10% |  3.78e-10 |      
+      220 |   0.6502 |  3.733192e+03 |   +3.32% |  6.15e-10 |      
+[INFO GPL-0100] Timing-driven iteration 1/2, virtual: false.
+[INFO GPL-0101]    Iter: 227, overflow: 0.634, keep resizer changes at: 1, HPWL: 7619289
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |       968
+    final |     +0.7% |       0 |       5 |             5 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0036] Found 5 capacitance violations.
+[INFO RSZ-0038] Inserted 5 buffers in 5 nets.
+   Iter   |    Area   | Removed | Inserted |   Pins
+          |           | Buffers | Buffers  | Remaining
+-------------------------------------------------------
+        0 |     +0.0% |       0 |        0 |       946
+       94 |     +0.0% |       0 |        0 |       852
+      188 |     +0.0% |       0 |        0 |       758
+      282 |     +0.0% |       0 |        0 |       664
+      376 |     +0.0% |       0 |        0 |       570
+      470 |     +0.0% |       0 |        0 |       476
+      564 |     +0.0% |       0 |        0 |       382
+      658 |     +0.0% |       0 |        0 |       288
+      752 |     +0.0% |       0 |        0 |       194
+      846 |     -0.2% |       4 |        5 |       100
+      940 |     -0.3% |       5 |        6 |         6
+    final |     -0.3% |       5 |        6 |         0
+-------------------------------------------------------
+[INFO GPL-0106] Timing-driven: worst slack 2.5734498e-10
+[INFO GPL-0107] Timing-driven: repair_design delta area: 5.320 um^2 (+0.38%)
+[INFO GPL-0108] Timing-driven: repair_design, gpl delta gcells: 6 (+0.74%)
+[INFO GPL-0109] Timing-driven: repair_design, gcells created: 11, deleted: 5
+[INFO GPL-0110] Timing-driven: new target density: 0.5716778
+[INFO GPL-0111] Timing-driven: restarting Nesterov momentum.
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+      230 |   0.6357 |  3.908232e+03 |   +0.00% |  1.00e-09 |      
+      240 |   0.6259 |  3.968207e+03 |   +1.53% |  1.63e-09 |      
+[INFO GPL-0038] Routability snapshot saved at iter = 248
+      247 |   0.5985 |  4.088320e+03 |          |           |      
+      250 |   0.5851 |  4.150556e+03 |   +4.60% |  2.66e-09 |      
+      260 |   0.5388 |  4.355514e+03 |   +4.94% |  4.33e-09 |      
+      270 |   0.4915 |  4.548384e+03 |   +4.43% |  7.05e-09 |      
+      280 |   0.4469 |  4.724150e+03 |   +3.86% |  1.15e-08 |      
+      290 |   0.4007 |  4.868417e+03 |   +3.05% |  1.87e-08 |      
+      300 |   0.3545 |  4.999088e+03 |   +2.68% |  3.05e-08 |      
+      310 |   0.3133 |  5.119342e+03 |   +2.41% |  4.63e-08 |      
+[INFO GPL-0040] Routability pass 1: weighted congestion 0.5085 (target 1.0100), 0 of 256 actionable tiles overflowed (0.0%).
+[INFO GPL-0050] Weighted routing congestion is lower than target routing congestion(1.0100), end routability optimization.
+[INFO GPL-0090] Routability finished. Target routing congestion achieved succesfully.
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+      320 |   0.2782 |  5.183595e+03 |   +1.26% |  6.81e-08 |      
+      330 |   0.2516 |  5.257626e+03 |   +1.43% |  1.00e-07 |      
+      340 |   0.2232 |  5.325940e+03 |   +1.30% |  1.48e-07 |      
+      350 |   0.1998 |  5.364276e+03 |   +0.72% |  2.18e-07 |      
+[INFO GPL-0100] Timing-driven iteration 2/2, virtual: false.
+[INFO GPL-0101]    Iter: 354, overflow: 0.194, keep resizer changes at: 1, HPWL: 10759327
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |       974
+    final |     +0.0% |       0 |       0 |             0 |         0
+---------------------------------------------------------------------
+   Iter   |    Area   | Removed | Inserted |   Pins
+          |           | Buffers | Buffers  | Remaining
+-------------------------------------------------------
+        0 |     +0.0% |       0 |        0 |       946
+       94 |     +0.0% |       0 |        0 |       852
+      188 |     +0.0% |       0 |        0 |       758
+      282 |     +0.0% |       0 |        0 |       664
+      376 |     +0.0% |       0 |        0 |       570
+      470 |     +0.0% |       0 |        0 |       476
+      564 |     +0.0% |       0 |        0 |       382
+      658 |     +0.0% |       0 |        0 |       288
+      752 |     +0.0% |       0 |        0 |       194
+      846 |     +0.1% |       5 |        6 |       100
+      940 |     +0.1% |       6 |        7 |         6
+    final |     +0.1% |       6 |        7 |         0
+-------------------------------------------------------
+[INFO GPL-0106] Timing-driven: worst slack 3.0357855e-10
+[INFO GPL-0107] Timing-driven: repair_design delta area: 1.596 um^2 (+0.11%)
+[INFO GPL-0108] Timing-driven: repair_design, gpl delta gcells: 1 (+0.12%)
+[INFO GPL-0109] Timing-driven: repair_design, gcells created: 7, deleted: 6
+[INFO GPL-0110] Timing-driven: new target density: 0.57218117
+[INFO GPL-0111] Timing-driven: restarting Nesterov momentum.
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+      360 |   0.1853 |  5.401752e+03 |   +0.00% |  3.21e-07 |      
+      370 |   0.1621 |  5.448066e+03 |   +0.86% |  4.73e-07 |      
+      380 |   0.1426 |  5.480489e+03 |   +0.60% |  6.96e-07 |      
+      390 |   0.1247 |  5.518984e+03 |   +0.70% |  1.03e-06 |      
+      400 |   0.1070 |  5.557430e+03 |   +0.70% |  1.51e-06 |      
+      405 |   0.0992 |  5.575479e+03 |          |  1.91e-06 |      
+---------------------------------------------------------------
+[INFO GPL-1001] Global placement finished at iteration 405
+[INFO GPL-1017] Routability mode iteration count: 67
+[INFO GPL-1005] Routability final weighted congestion: 0.3808
+[INFO GPL-1002] Placed Cell Area             1403.9165
+[INFO GPL-1003] Available Free Area          3170.7200
+[INFO GPL-1004] Minimum Feasible Density        0.4500 (cell_area / free_area)
+[INFO GPL-1006]   Suggested Target Densities:
+[INFO GPL-1007]     - For 90% usage of free space: 0.4920
+[INFO GPL-1008]     - For 80% usage of free space: 0.5535
+[INFO GPL-1009]     - For 50% usage of free space: 0.8856
+[INFO GPL-1011] Original area (um^2): 1397.00
+[INFO GPL-1012] Total routability artificial inflation: 0.00 (+0.00%)
+[INFO GPL-1013] Total timing-driven delta area: 6.92 (+0.50%)
+[INFO GPL-1014] Final placement area: 1403.92 (+0.50%)
+[INFO GPL-1018] Final HPWL (um): 5610.13
+estimate_parasitics
+Report metrics stage 3, global place...
+
+==========================================================================
+global place report_design_area
+--------------------------------------------------------------------------
+Design area 1302 um^2 41% utilization.
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/mac_fused_t1p5/3_3_place_gp.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/mac_fused_t1p5/3_3_place_gp.odb
+Elapsed time: 0:02.55[h:]min:sec. CPU time: user 1.15 sys 1.07 (86%). Peak memory: 248836KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+3_3_place_gp           .odb          2        2     0.87      243 2f149a6fcc
+3_3_place_gp           .sdc                                       cc4b2d0b0a

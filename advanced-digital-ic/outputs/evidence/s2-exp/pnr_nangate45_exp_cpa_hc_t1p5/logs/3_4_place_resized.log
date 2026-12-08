@@ -1,0 +1,119 @@
+OpenROAD 93e80ff 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_hc_t1p5/3_3_place_gp.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_hc_t1p5/3_3_place_gp.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+estimate_parasitics
+Perform buffer insertion and gate resizing...
+repair_design -verbose
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |       857
+       10 |     +0.0% |       0 |       0 |             0 |       847
+       20 |     +0.0% |       0 |       0 |             0 |       837
+       30 |     +0.0% |       0 |       0 |             0 |       827
+       40 |     +0.0% |       0 |       0 |             0 |       817
+       50 |     +0.0% |       0 |       0 |             0 |       807
+       60 |     +0.0% |       0 |       0 |             0 |       797
+       70 |     +0.0% |       0 |       0 |             0 |       787
+       80 |     +0.0% |       0 |       0 |             0 |       777
+       90 |     +0.0% |       0 |       0 |             0 |       767
+      100 |     +0.0% |       0 |       0 |             0 |       757
+      110 |     +0.0% |       0 |       0 |             0 |       747
+      120 |     +0.0% |       0 |       0 |             0 |       737
+      130 |     +0.0% |       0 |       0 |             0 |       727
+      140 |     +0.0% |       0 |       0 |             0 |       717
+      150 |     +0.0% |       0 |       0 |             0 |       707
+      160 |     +0.0% |       0 |       0 |             0 |       697
+      170 |     +0.0% |       0 |       0 |             0 |       687
+      180 |     +0.0% |       0 |       0 |             0 |       677
+      190 |     +0.0% |       0 |       0 |             0 |       667
+      200 |     +0.0% |       0 |       0 |             0 |       657
+      210 |     +0.0% |       0 |       0 |             0 |       647
+      220 |     +0.0% |       0 |       0 |             0 |       637
+      230 |     +0.0% |       0 |       0 |             0 |       627
+      240 |     +0.0% |       0 |       0 |             0 |       617
+      250 |     +0.0% |       0 |       0 |             0 |       607
+      260 |     +0.0% |       0 |       0 |             0 |       597
+      270 |     +0.0% |       0 |       0 |             0 |       587
+      280 |     +0.0% |       0 |       0 |             0 |       577
+      290 |     +0.0% |       0 |       0 |             0 |       567
+      300 |     +0.0% |       0 |       0 |             0 |       557
+      310 |     +0.0% |       0 |       0 |             0 |       547
+      320 |     +0.0% |       0 |       0 |             0 |       537
+      330 |     +0.0% |       0 |       0 |             0 |       527
+      340 |     +0.0% |       0 |       0 |             0 |       517
+      350 |     +0.0% |       0 |       0 |             0 |       507
+      360 |     +0.0% |       0 |       0 |             0 |       497
+      370 |     +0.0% |       0 |       0 |             0 |       487
+      380 |     +0.0% |       0 |       0 |             0 |       477
+      390 |     +0.0% |       0 |       0 |             0 |       467
+      400 |     +0.0% |       0 |       0 |             0 |       457
+      410 |     +0.0% |       0 |       0 |             0 |       447
+      420 |     +0.0% |       0 |       0 |             0 |       437
+      430 |     +0.0% |       0 |       0 |             0 |       427
+      440 |     +0.0% |       0 |       0 |             0 |       417
+      450 |     +0.0% |       0 |       0 |             0 |       407
+      460 |     +0.0% |       0 |       0 |             0 |       397
+      470 |     +0.0% |       0 |       0 |             0 |       387
+      480 |     +0.0% |       0 |       0 |             0 |       377
+      490 |     +0.0% |       0 |       0 |             0 |       367
+      500 |     +0.0% |       0 |       0 |             0 |       357
+      510 |     +0.0% |       0 |       0 |             0 |       347
+      520 |     +0.0% |       0 |       0 |             0 |       337
+      530 |     +0.0% |       0 |       0 |             0 |       327
+      540 |     +0.0% |       0 |       0 |             0 |       317
+      550 |     +0.0% |       0 |       0 |             0 |       307
+      560 |     +0.0% |       0 |       0 |             0 |       297
+      570 |     +0.0% |       0 |       0 |             0 |       287
+      580 |     +0.0% |       0 |       0 |             0 |       277
+      590 |     +0.0% |       0 |       0 |             0 |       267
+      600 |     +0.0% |       0 |       0 |             0 |       257
+      610 |     +0.0% |       0 |       0 |             0 |       247
+      620 |     +0.0% |       0 |       0 |             0 |       237
+      630 |     +0.0% |       0 |       0 |             0 |       227
+      640 |     +0.0% |       0 |       0 |             0 |       217
+      650 |     +0.0% |       0 |       0 |             0 |       207
+      660 |     +0.0% |       0 |       0 |             0 |       197
+      670 |     +0.0% |       0 |       0 |             0 |       187
+      680 |     +0.0% |       0 |       0 |             0 |       177
+      690 |     +0.0% |       0 |       0 |             0 |       167
+      700 |     +0.0% |       0 |       0 |             0 |       157
+      710 |     +0.0% |       0 |       0 |             0 |       147
+      720 |     +0.0% |       0 |       0 |             0 |       137
+      730 |     +0.0% |       0 |       0 |             0 |       127
+      740 |     +0.0% |       0 |       0 |             0 |       117
+      750 |     +0.0% |       0 |       0 |             0 |       107
+      760 |     +0.0% |       0 |       0 |             0 |        97
+      770 |     +0.0% |       0 |       0 |             0 |        87
+      780 |     +0.0% |       0 |       0 |             0 |        77
+      790 |     +0.0% |       0 |       0 |             0 |        67
+      800 |     +0.0% |       0 |       0 |             0 |        57
+      810 |     +0.0% |       0 |       0 |             0 |        47
+      820 |     +0.0% |       0 |       0 |             0 |        37
+      830 |     +0.0% |       0 |       0 |             0 |        27
+      840 |     +0.0% |       0 |       0 |             0 |        17
+      850 |     +0.0% |       0 |       0 |             0 |         7
+    final |     +0.0% |       0 |       0 |             0 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0504] Runtime: 0.15s
+Floating nets: 
+Report metrics stage 3, resizer...
+
+==========================================================================
+resizer report_design_area
+--------------------------------------------------------------------------
+Design area 1200 um^2 42% utilization.
+Instance count before 762, after 762
+Pin count before 2477, after 2477
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_hc_t1p5/3_4_place_resized.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/exp/cpa_hc_t1p5/3_4_place_resized.odb
+Elapsed time: 0:02.65[h:]min:sec. CPU time: user 1.53 sys 0.72 (84%). Peak memory: 235288KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+3_4_place_resized      .odb          2        2     0.85      229 a5980273cd
+3_4_place_resized      .sdc                                       cc4b2d0b0a
