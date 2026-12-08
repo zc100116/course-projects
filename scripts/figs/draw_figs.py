@@ -3,63 +3,82 @@
 
     draw_figs.py OUT_DIR
 
-fig_arch.svg   array architecture: input skew banks, N x N PE grid, dataflow, controller
+fig_arch.svg   (a) array: skewed operand streams, N x N PE grid, result chain, controller;
+               (b) zoom into one PE
 fig_pe.svg     PE micro-architecture with the post-route critical path
 fig_dadda.svg  dot diagram of the fused-MAC Dadda tree (heights from gen_stats.json)
 fig_chain.svg  space-time diagram of the result chain (no collision at gap 2N-1)
+
+Style follows IEEE architecture papers: serif bold labels, flat fills with black outlines,
+gray dashed panels labelled (a)/(b), dark module blocks, thick block arrows, legend on top.
 """
 from __future__ import annotations
 
 import json
+import math
 import pathlib
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-FONT = "Helvetica, Arial, 'Noto Sans CJK SC', sans-serif"
-C_A, C_B, C_R, C_CTL, C_CP = "#1f5fae", "#2e8b3e", "#d9711c", "#666666", "#c62828"
-PE_FILL, REG_FILL, BLK_FILL = "#eef3fb", "#fff6d6", "#f4f4f4"
+FONT = "'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', 'Noto Serif CJK SC', serif"
+
+# ---------------------------------------------------------------------- palette
+INK = "#000000"
+PANEL_F, PANEL_S = "#ececec", "#555555"       # gray dashed panels
+MOD_F = "#7f7f7f"                              # dark module blocks (white text)
+ARRAY_F = "#a9d8f0"                            # PE-array backing
+A_CELL, B_CELL = "#aab0ef", "#c5e0a5"          # operand elements
+REG_F = "#fbe4a6"                              # registers, highlighted PE
+SH_F = "#f3c79a"                               # result register
+C_OP = "#9eaac0"                               # operand path (thick gray)
+C_R = "#e8893a"                                # result chain (orange)
+C_CTL = "#2b3a55"                              # control path (navy, dashed)
+C_CP = "#d32f2f"                               # critical path
+C_A = "#4b5bd0"                                # series colours (chain / dadda)
 
 
 class Svg:
     def __init__(self, w: int, h: int):
         self.w, self.h = w, h
         self.el: list[str] = []
-        self.colors: set[str] = {"#222222"}
+        self.markers: dict[str, tuple[str, float]] = {}
 
     def add(self, s: str) -> None:
         self.el.append(s)
 
-    def rect(self, x, y, w, h, fill="#fff", stroke="#222", sw=1.2, rx=0, dash=None):
+    def rect(self, x, y, w, h, fill="#fff", stroke=INK, sw=1.5, rx=0, dash=None):
         d = f' stroke-dasharray="{dash}"' if dash else ""
         self.add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" '
                  f'stroke="{stroke}" stroke-width="{sw}"{d}/>')
 
-    def text(self, x, y, s, size=13, anchor="middle", color="#111", weight="normal", italic=False):
+    def text(self, x, y, s, size=14, anchor="middle", color=INK, weight="normal", italic=False, rot=None):
         st = ' font-style="italic"' if italic else ""
+        tr = f' transform="rotate({rot} {x} {y})"' if rot is not None else ""
         self.add(f'<text x="{x}" y="{y}" font-size="{size}" text-anchor="{anchor}" fill="{color}" '
-                 f'font-weight="{weight}"{st} dominant-baseline="middle">{s}</text>')
+                 f'font-weight="{weight}"{st}{tr} dominant-baseline="middle">{s}</text>')
 
-    def line(self, pts, color="#222", sw=1.6, arrow=True, dash=None):
-        d = " ".join(f"{x},{y}" for x, y in pts)
-        self.colors.add(color)
-        mk = f' marker-end="url(#ah-{color[1:]})"' if arrow else ""
+    def line(self, pts, color=INK, sw=1.8, arrow=True, dash=None, head=None):
+        pts = [tuple(p) for p in pts]
+        mk = ""
+        if arrow:
+            h = head or max(10.0, 3.0 * sw)
+            (x1, y1), (x2, y2) = pts[-2], pts[-1]
+            L = math.hypot(x2 - x1, y2 - y1)
+            k = min(0.7 * h, 0.9 * L) / L
+            pts[-1] = (x2 - (x2 - x1) * k, y2 - (y2 - y1) * k)
+            mid = f"ah-{color[1:]}-{int(h)}"
+            self.markers[mid] = (color, h)
+            mk = f' marker-end="url(#{mid})"'
+        d = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
         ds = f' stroke-dasharray="{dash}"' if dash else ""
-        self.add(f'<polyline points="{d}" fill="none" stroke="{color}" stroke-width="{sw}"{mk}{ds}/>')
-
-    def reg(self, x, y, w=22, h=22, label=""):
-        """flip-flop symbol: box with clock triangle"""
-        self.rect(x, y, w, h, fill=REG_FILL, stroke="#555", sw=1)
-        self.add(f'<polyline points="{x},{y + h - 7} {x + 5},{y + h - 3.5} {x},{y + h}" fill="none" '
-                 f'stroke="#555" stroke-width="0.9"/>')
-        if label:
-            self.text(x + w / 2, y + h / 2 - 1, label, size=9)
+        self.add(f'<polyline points="{d}" fill="none" stroke="{color}" stroke-width="{sw}" '
+                 f'stroke-linejoin="round"{mk}{ds}/>')
 
     def save(self, path: pathlib.Path) -> None:
-        colors = self.colors
-        defs = SHADOW + "".join(
-            f'<marker id="ah-{c[1:]}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" '
-            f'markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="{c}"/></marker>'
-            for c in colors)
+        defs = "".join(
+            f'<marker id="{mid}" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="3" refY="5" '
+            f'markerWidth="{h}" markerHeight="{h}" orient="auto"><path d="M0,0 L10,5 L0,10 z" '
+            f'fill="{c}"/></marker>' for mid, (c, h) in self.markers.items())
         body = "\n".join(self.el)
         path.write_text(
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w} {self.h}" width="{self.w}" '
@@ -67,291 +86,298 @@ class Svg:
             f'<rect width="100%" height="100%" fill="#ffffff"/>\n{body}\n</svg>\n', encoding="utf-8")
 
 
-# ---------------------------------------------------------------------- style
-PE_F, PE_S = "#e8f0fb", "#35507a"
-A_F, A_S = "#dbe8f7", "#3f6fae"
-B_F, B_S = "#dcefdc", "#3a8a4a"
-D_F, D_S = "#f4f4f4", "#a0a0a0"
-REG_F, REG_S = "#fff3cc", "#9a7b1c"
-ARI_F, ARI_S = "#eef2f7", "#44546a"
-CTL_F, CTL_S = "#f1eaf8", "#6a4c93"
-SHADOW = ('<filter id="shd" x="-10%" y="-10%" width="130%" height="140%">'
-          '<feGaussianBlur in="SourceAlpha" stdDeviation="1.3"/><feOffset dy="1.2" result="o"/>'
-          '<feComponentTransfer><feFuncA type="linear" slope="0.22"/></feComponentTransfer>'
-          '<feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>')
+# ---------------------------------------------------------------------- helpers
+def sub(base: str, idx: str, size=14) -> str:
+    return f'{base}<tspan baseline-shift="sub" font-size="{size * 0.7:.1f}">{idx}</tspan>'
 
 
-def sub(base: str, idx: str, size=12) -> str:
-    return f'{base}<tspan baseline-shift="sub" font-size="{size * 0.72:.1f}">{idx}</tspan>'
+def panel(s, x, y, w, h, tag):
+    s.rect(x, y, w, h, fill=PANEL_F, stroke=PANEL_S, sw=1.6, rx=12, dash="8,5")
+    s.text(x + 14, y + 22, tag, size=18, weight="bold", anchor="start")
 
 
-def box(s, x, y, w, h, fill, stroke, rx=6, sw=1.3, shadow=True, dash=None):
-    f = ' filter="url(#shd)"' if shadow else ""
-    d = f' stroke-dasharray="{dash}"' if dash else ""
-    s.add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" stroke="{stroke}" '
-          f'stroke-width="{sw}"{f}{d}/>')
+def module(s, x, y, w, h, t1, t2="", size=16):
+    """dark module block with white text (Allocator / Encoder style)"""
+    s.rect(x, y, w, h, fill=MOD_F, stroke=INK, sw=1.4, rx=3)
+    if t2:
+        s.text(x + w / 2, y + h / 2 - 9, t1, size=size, weight="bold", color="#fff")
+        s.text(x + w / 2, y + h / 2 + 11, t2, size=size - 3, color="#fff")
+    else:
+        s.text(x + w / 2, y + h / 2, t1, size=size, weight="bold", color="#fff")
+
+
+def reg(s, x, y, w, h, t, fill=REG_F, size=15):
+    """register: flat box with clock wedge"""
+    s.rect(x, y, w, h, fill=fill, stroke=INK, sw=1.6)
+    s.add(f'<polyline points="{x},{y + h - 10} {x + 7},{y + h - 5} {x},{y + h}" fill="none" '
+          f'stroke="{INK}" stroke-width="1.3"/>')
+    s.text(x + w / 2, y + h / 2, t, size=size, weight="bold")
+
+
+def mux(s, x, y, h, label=""):
+    s.add(f'<polygon points="{x},{y} {x + 24},{y + 10} {x + 24},{y + h - 10} {x},{y + h}" fill="#ffffff" '
+          f'stroke="{INK}" stroke-width="1.5"/>')
+    if label:
+        s.text(x + 12, y + h + 14, label, size=13)
+
+
+def hbrace(s, x1, x2, y, h=12):
+    m = (x1 + x2) / 2
+    s.add(f'<path d="M{x1},{y} Q{x1},{y + h / 2} {x1 + h},{y + h / 2} L{m - h},{y + h / 2} '
+          f'Q{m},{y + h / 2} {m},{y + h} Q{m},{y + h / 2} {m + h},{y + h / 2} L{x2 - h},{y + h / 2} '
+          f'Q{x2},{y + h / 2} {x2},{y}" fill="none" stroke="{INK}" stroke-width="1.5"/>')
 
 
 def pill(s, x, y, t, color):
-    w = 8 + 7.2 * len(t)
-    s.add(f'<rect x="{x - w / 2}" y="{y - 10}" width="{w}" height="20" rx="10" fill="#fff" '
-          f'stroke="{color}" stroke-width="1.4"/>')
-    s.text(x, y, t, size=11.5, color=color, weight="bold")
+    w = 10 + 7.4 * len(t)
+    s.add(f'<rect x="{x - w / 2}" y="{y - 11}" width="{w}" height="22" rx="4" fill="#fff" '
+          f'stroke="{color}" stroke-width="1.6"/>')
+    s.text(x, y + 1, t, size=14, color=color, weight="bold")
 
 
-# ---------------------------------------------------------------------- array (+ PE callout)
+def legend(s, y, items):
+    """items: (kind, x, label); kind = ('arrow', color, sw, dash) | ('cell', fill)"""
+    for kind, x, label in items:
+        if kind[0] == "arrow":
+            _, c, sw, d = kind
+            s.line([(x, y), (x + 56, y)], c, sw=sw, dash=d, head=max(12, 3 * sw))
+            s.text(x + 66, y + 1, label, size=17, weight="bold", anchor="start")
+        else:
+            s.rect(x, y - 10, 20, 20, fill=kind[1], stroke=INK, sw=1.4)
+            s.text(x + 28, y + 1, label, size=17, weight="bold", anchor="start")
+
+
+# ---------------------------------------------------------------------- array (+ PE zoom)
 def fig_arch(out: pathlib.Path) -> None:
-    s = Svg(1460, 900)
+    s = Svg(1500, 910)
+    legend(s, 26, [(("arrow", C_OP, 5, None), 30, "Operand Path"),
+                   (("arrow", C_R, 3.5, None), 270, "Result Chain"),
+                   (("arrow", C_CTL, 2, "6,4"), 500, "Control Path"),
+                   (("cell", A_CELL), 740, "A Element"),
+                   (("cell", B_CELL), 900, "B Element"),
+                   (("cell", "#ffffff"), 1060, "Skew Slot (1-cycle delay)")])
+
     n, K = 4, 4                                  # drawn array size and tile depth
-    P, G = 66, 96                                # PE size and pitch
-    X0, Y0 = 430, 395                            # PE(0,0)
-    C, CG = 26, 29                               # data cell size and pitch
+    P, G = 70, 104                               # PE size and pitch
+    X0, Y0 = 470, 410                            # PE(0,0)
+    C, CG = 26, 30                               # element cell size and pitch
     px = lambda j: X0 + j * G
     py = lambda i: Y0 + i * G
+    AY, BX, RX = 35, 22, 54                      # a lane (y), b lane (x), result lane (x) inside a PE pitch
 
-    s.text(40, 26, "(a)  Array", size=16, weight="bold", anchor="start")
+    panel(s, 20, 62, 960, 836, "(a)")
+    s.text(36, 874, "Systolic Array", size=24, weight="bold", anchor="start")
 
-    # ---------------- output collector (top)
-    ob_y = 56
-    box(s, px(0) - 14, ob_y, (n - 1) * G + P + 28, 30, "#fdeedd", C_R, rx=5)
-    s.text(px(0) + ((n - 1) * G + P) / 2, ob_y + 15,
-           "column outputs: C[i][j] → out_data[j], one per 2 cycles", size=12, color="#8a4a10")
+    # ---------------- output ports (top)
+    s.rect(px(0) - 10, 110, (n - 1) * G + P + 20, 38, fill=REG_F, stroke=INK, sw=1.6)
+    s.text(px(0) + ((n - 1) * G + P) / 2, 130, "Output Ports: out_data[j], out_valid[j]", size=17,
+           weight="bold")
 
-    # ---------------- B: column skew + data staircase (top)
+    # ---------------- B elements (top), column j skewed by j cycles
     for j in range(n):
-        x = px(j) + 10
+        x = px(j) + BX - C / 2
         for q in range(j + K):
-            y = Y0 - 18 - (q + 1) * CG
+            y = Y0 - 30 - (q + 1) * CG
             if q < j:
-                box(s, x, y, C, C, D_F, D_S, rx=3, sw=1, shadow=False, dash="3,2")
+                s.rect(x, y, C, C, fill="#ffffff", stroke=INK, sw=1.3)
             else:
-                box(s, x, y, C, C, B_F, B_S, rx=3, sw=1.1, shadow=False)
-                s.text(x + C / 2, y + C / 2, sub("b", f"{q - j}{j}"), size=12, color="#1f4f28")
-        s.line([(x + C / 2, Y0 - 16), (x + C / 2, Y0 - 1)], B_S, sw=1.6)
-        # result output path to the collector (right side of the column)
-        xo = px(j) + P - 12
-        s.line([(xo, Y0 - 1), (xo, ob_y + 31)], C_R, sw=1.6, dash="5,3")
-    s.add(f'<rect x="{px(0) - 8}" y="{Y0 - 18 - (n - 1 + K) * CG - 8}" width="{(n - 1) * G + 50}" '
-          f'height="{(n - 1 + K) * CG + 12}" rx="8" fill="none" stroke="#9fb7a3" stroke-dasharray="6,4"/>')
-    s.text(px(0) - 20, Y0 - 18 - 5 * CG, "B tile (K×N), one row per cycle", size=12,
-           anchor="end", color=B_S, weight="bold")
-    s.text(px(0) - 20, Y0 - 18 - 5 * CG + 18, "column j delayed j cycles", size=11.5,
-           anchor="end", color="#555")
+                s.rect(x, y, C, C, fill=B_CELL, stroke=INK, sw=1.3)
+                s.text(x + C / 2, y + C / 2, sub("b", f"{q - j}{j}", 15), size=15)
+        s.line([(px(j) + BX, Y0 - 32), (px(j) + BX, Y0)], C_OP, sw=5, head=14)
+        s.line([(px(j) + RX, Y0), (px(j) + RX, 148)], C_R, sw=3.5)
+    s.text(px(0) - 22, 250, "B Tile (K×N)", size=18, weight="bold", anchor="end")
+    s.text(px(0) - 22, 274, "column j skewed by j cycles", size=15, anchor="end")
 
-    # ---------------- A: row skew + data staircase (left)
+    # ---------------- A elements (left), row i skewed by i cycles
     for i in range(n):
-        y = py(i) + 12
+        y = py(i) + AY - C / 2
         for q in range(i + K):
-            x = X0 - 18 - (q + 1) * CG
+            x = X0 - 30 - (q + 1) * CG
             if q < i:
-                box(s, x, y, C, C, D_F, D_S, rx=3, sw=1, shadow=False, dash="3,2")
+                s.rect(x, y, C, C, fill="#ffffff", stroke=INK, sw=1.3)
             else:
-                box(s, x, y, C, C, A_F, A_S, rx=3, sw=1.1, shadow=False)
-                s.text(x + C / 2, y + C / 2, sub("a", f"{i}{q - i}"), size=12, color="#1d3f70")
-        s.line([(X0 - 16, y + C / 2), (X0 - 1, y + C / 2)], A_S, sw=1.6)
-    s.add(f'<rect x="{X0 - 18 - (n - 1 + K) * CG - 8}" y="{py(0) + 4}" width="{(n - 1 + K) * CG + 12}" '
-          f'height="{(n - 1) * G + 42}" rx="8" fill="none" stroke="#9db0cc" stroke-dasharray="6,4"/>')
-    s.text(X0 - 18 - (n - 1 + K) * CG - 6, py(n - 1) + 72, "A tile (N×K), one column per cycle",
-           size=12, anchor="start", color=A_S, weight="bold")
-    s.text(X0 - 18 - (n - 1 + K) * CG - 6, py(n - 1) + 90, "row i delayed i cycles (+ v, l)",
-           size=11.5, anchor="start", color="#555")
+                s.rect(x, y, C, C, fill=A_CELL, stroke=INK, sw=1.3)
+                s.text(x + C / 2, y + C / 2, sub("a", f"{i}{q - i}", 15), size=15)
+        s.line([(X0 - 32, py(i) + AY), (X0, py(i) + AY)], C_OP, sw=5, head=14)
+    xl = X0 - 30 - (n - 1 + K) * CG                # left end of the last row
+    hbrace(s, xl, xl + K * CG - 4, py(n - 1) + AY + C / 2 + 6)
+    s.text(xl + (K * CG - 4) / 2, py(n - 1) + AY + 46, "K beats", size=15)
+    s.text(xl, 826, "A Tile (N×K)", size=18, weight="bold", anchor="start")
+    s.text(xl, 850, "row i skewed by i cycles", size=15, anchor="start")
 
-    # ---------------- PE grid
+    # ---------------- PE array
+    s.rect(X0 - 22, Y0 - 22, (n - 1) * G + P + 50, (n - 1) * G + P + 50, fill=ARRAY_F, stroke=INK, sw=1.6)
     for i in range(n):
         for j in range(n):
             x, y = px(j), py(i)
             hl = (i, j) == (1, n - 1)
-            box(s, x, y, P, P, "#d6e4f7" if hl else PE_F, "#c0392b" if hl else PE_S, rx=8,
-                sw=2.2 if hl else 1.4)
-            s.text(x + P / 2, y + P / 2 - 7, "PE", size=14, weight="bold", color="#1d2b4a")
-            s.text(x + P / 2, y + P / 2 + 11, f"{i},{j}", size=11, color="#4a5a78")
+            s.rect(x, y, P, P, fill=REG_F if hl else "#ffffff", stroke=INK, sw=2.2 if hl else 1.8)
+            s.text(x + P / 2, y + P / 2, sub("PE", f"{i}{j}", 20), size=20, weight="bold")
             if j < n - 1:
-                s.line([(x + P + 1, y + 25), (px(j + 1) - 1, y + 25)], A_S, sw=1.6)
+                s.line([(x + P, y + AY), (px(j + 1), y + AY)], C_OP, sw=5, head=14)
             if i < n - 1:
-                s.line([(x + 23, y + P + 1), (x + 23, py(i + 1) - 1)], B_S, sw=1.6)
-                s.line([(x + P - 12, py(i + 1) - 1), (x + P - 12, y + P + 1)], C_R, sw=1.6, dash="5,3")
-        x = px(n - 1) + P
-        s.line([(x + 1, py(i) + 25), (x + 18, py(i) + 25)], A_S, sw=1.6)
-    for j in range(n):
-        x = px(j)
-        s.line([(x + P - 12, py(n - 1) + P + 22), (x + P - 12, py(n - 1) + P + 1)], C_R, sw=1.6, dash="5,3")
-        s.text(x + P - 12, py(n - 1) + P + 32, "0", size=11, color=C_R)
-    s.text(px(0) + ((n - 1) * G + P) / 2, py(n - 1) + P + 54, "N×N PE array (4×4 shown; N = 8 and 16 implemented)",
-           size=12, color="#333")
+                s.line([(x + BX, y + P), (x + BX, py(i + 1))], C_OP, sw=5, head=14)
+                s.line([(x + RX, py(i + 1)), (x + RX, y + P)], C_R, sw=3.5)
+        s.line([(px(n - 1) + P, py(i) + AY), (px(n - 1) + P + 24, py(i) + AY)], C_OP, sw=5, head=14)
+        s.line([(px(i) + BX, py(n - 1) + P), (px(i) + BX, py(n - 1) + P + 24)], C_OP, sw=5, head=14)
+    s.text(X0 + ((n - 1) * G + P) / 2, 846, "N×N PE Array (4×4 shown; N = 8, 16 implemented)",
+           size=17, weight="bold")
 
     # ---------------- tile controller
-    cx, cy = 40, 56
-    box(s, cx, cy, 250, 92, CTL_F, CTL_S, rx=7)
-    s.text(cx + 125, cy + 18, "Tile controller", size=13.5, weight="bold", color="#4a2f6e")
-    s.text(cx + 125, cy + 42, "in_ready = ¬(in_valid ∧ in_last", size=11.5)
-    s.text(cx + 125, cy + 59, "∧ gap &lt; 2N−1)", size=11.5)
-    s.text(cx + 125, cy + 77, "accepted beat → v, l", size=11.5, color="#555")
-    s.line([(cx + 125, cy + 93), (cx + 125, py(0) - 30), (X0 - 40, py(0) - 30), (X0 - 40, py(0) + 8)],
-           C_CTL, sw=1.4, dash="4,3")
-    s.text(cx + 133, py(0) - 42, "v, l travel with a", size=11, anchor="start", color=C_CTL)
+    module(s, 44, 100, 250, 52, "Tile Controller", size=18)
+    s.rect(44, 152, 250, 52, fill="#ffffff", stroke=INK, sw=1.4)
+    s.text(169, 168, "in_ready = ¬(in_valid ∧ in_last", size=15)
+    s.text(169, 188, "∧ gap &lt; 2N−1)", size=15)
+    s.line([(270, 204), (270, 372), (X0 - 12, 372), (X0 - 12, py(0) + AY - 4)], C_CTL, sw=2, dash="6,4")
+    s.text(280, 360, "v, l: travel with a", size=15, anchor="start", color=C_CTL, weight="bold")
 
-    # ---------------- legend (panel a)
-    ly = 860
-    leg = [(A_S, None, "a (9 b), v, l  →"), (B_S, None, "b (9 b)  ↓"), (C_R, "5,3", "result chain sh (33 b)  ↑"),
-           (C_CTL, "4,3", "control")]
-    for (c, d, t), x in zip(leg, (40, 230, 400, 640)):
-        s.line([(x, ly), (x + 34, ly)], c, sw=1.8, dash=d)
-        s.text(x + 42, ly, t, size=12, anchor="start")
-    box(s, 760, ly - 9, 18, 18, D_F, D_S, rx=3, sw=1, shadow=False, dash="3,2")
-    s.text(784, ly, "skew slot (one cycle of delay)", size=12, anchor="start")
+    # ---------------- (b) PE zoom
+    bx, by, bw, bh = 1000, 62, 480, 836
+    hx, hy = px(n - 1) + P, py(1)
+    for (x1, y1), (x2, y2) in (((hx, hy), (bx, by + 40)), ((hx, hy + P), (bx, by + bh - 40))):
+        s.add(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{INK}" stroke-width="1.2" '
+              f'stroke-dasharray="5,4"/>')
+    panel(s, bx, by, bw, bh, "(b)")
+    s.text(1195, 874, "Processing Element", size=24, weight="bold")
 
-    # ---------------- (b) PE callout
-    bx, by, bw, bh = 1030, 120, 400, 640
-    hx, hy = px(n - 1), py(1)
-    for (x1, y1), (x2, y2) in (((hx + P, hy), (bx, by)), ((hx + P, hy + P), (bx, by + bh))):
-        s.add(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="#c0392b" stroke-width="1" '
-              f'stroke-dasharray="4,4" opacity="0.7"/>')
-    box(s, bx, by, bw, bh, "#fbfcfe", "#c0392b", rx=10, sw=1.6)
-    s.text(bx, by - 18, "(b)  Processing element", size=16, weight="bold", anchor="start")
-    cxm = bx + bw / 2
-
-    def blk(y, h, t1, t2="", fill=ARI_F, stroke=ARI_S, w=220, x=None):
-        x = cxm - w / 2 if x is None else x
-        box(s, x, y, w, h, fill, stroke, rx=6)
-        if t2:
-            s.text(x + w / 2, y + h / 2 - 8, t1, size=12.5, weight="bold")
-            s.text(x + w / 2, y + h / 2 + 9, t2, size=10.5, color="#555")
-        else:
-            s.text(x + w / 2, y + h / 2, t1, size=12.5, weight="bold")
-        return x, y, w, h
-
-    # inputs and pipeline registers
-    s.line([(cxm - 60, by - 2), (cxm - 60, by + 26)], B_S, sw=1.6)
-    s.text(cxm - 52, by + 10, "b_in", size=11, anchor="start", color=B_S)
-    blk(by + 28, 26, "b_q", fill=REG_F, stroke=REG_S, w=56, x=cxm - 88)
-    s.line([(bx - 2, by + 98), (bx + 40, by + 98)], A_S, sw=1.6)
-    s.text(bx + 4, by + 86, "a_in", size=11, anchor="start", color=A_S)
-    blk(by + 85, 26, "a_q", fill=REG_F, stroke=REG_S, w=56, x=bx + 42)
-    s.line([(bx + 98, by + 98), (bx + bw + 2, by + 98)], A_S, sw=1.6)
-    s.text(bx + bw - 4, by + 86, "a_out", size=11, anchor="end", color=A_S)
-    s.line([(cxm - 60, by + 54), (cxm - 60, by + 129)], B_S, sw=1.6)
-    s.line([(cxm - 96, by + 54), (cxm - 96, by + 70), (bx + 20, by + 70), (bx + 20, by + bh + 2)], B_S, sw=1.6)
-    s.text(bx + 26, by + bh - 10, "b_out", size=11, anchor="start", color=B_S)
-
-    blk(by + 130, 44, "Booth encoder", "radix-4, 5 digits ∈ {0, ±1, ±2}")
-    s.line([(cxm, by + 174), (cxm, by + 199)])
-    s.line([(bx + 70, by + 111), (bx + 70, by + 222), (cxm - 111, by + 222)], A_S, sw=1.6)
-    blk(by + 200, 44, "Partial products", "5 × 10 b + 5 neg bits")
-    s.line([(cxm, by + 244), (cxm, by + 269)])
-    blk(by + 270, 64, "Dadda tree", "7 rows → 2 · 4 levels · 41 FA + 27 HA")
-    s.line([(cxm - 40, by + 334), (cxm - 40, by + 359)])
-    s.line([(cxm + 40, by + 334), (cxm + 40, by + 359)])
-    blk(by + 360, 44, "Sklansky CPA", "32 b, 5 prefix levels")
-    s.line([(cxm, by + 404), (cxm, by + 432)])
-    s.text(cxm + 8, by + 420, "sum", size=11, anchor="start", color="#444")
-    # acc and sh
-    blk(by + 434, 40, "acc ← v ? (l ? 0 : sum) : acc", fill=REG_F, stroke=REG_S, w=250)
-    s.line([(cxm + 125, by + 454), (cxm + 160, by + 454), (cxm + 160, by + 302), (cxm + 111, by + 302)])
-    s.text(cxm + 172, by + 380, "acc row", size=10.5, anchor="start", color="#444", )
-    s.line([(cxm, by + 474), (cxm, by + 509)])
-    blk(by + 510, 40, "sh ← (v ∧ l) ? sum : sh_in", fill="#fdeedd", stroke=C_R, w=250)
-    s.line([(cxm + 70, by + bh + 2), (cxm + 70, by + 551)], C_R, sw=1.6, dash="5,3")
-    s.text(cxm + 78, by + bh - 10, "sh_in (from below)", size=11, anchor="start", color=C_R)
-    s.line([(cxm + 125, by + 530), (bx + bw - 18, by + 530), (bx + bw - 18, by - 2)], C_R, sw=1.6, dash="5,3")
-    s.text(bx + bw - 24, by + 10, "sh_out", size=11, anchor="end", color=C_R)
-    s.text(cxm, by + 600, "85 flip-flops per PE", size=11.5, color="#555")
+    LB, LA, LS, LO = 1050, 1100, 1340, 1450       # lanes: b_out, a->PP, sh_in, sh_out
+    # operands
+    s.line([(1180, 40), (1180, 100)], C_OP, sw=5, head=14)
+    s.text(1190, 80, "b_in", size=15, weight="bold", anchor="start")
+    reg(s, 1150, 100, 60, 30, "b_q")
+    s.line([(1150, 115), (LB, 115), (LB, 898)], C_OP, sw=5, head=14)
+    s.text(LB + 8, 846, "b_out", size=15, weight="bold", anchor="start")
+    s.line([(986, 175), (1080, 175)], C_OP, sw=5, head=14)
+    s.text(1004, 158, "a_in", size=15, weight="bold", anchor="start")
+    reg(s, 1080, 160, 60, 30, "a_q")
+    s.line([(1140, 175), (1494, 175)], C_OP, sw=5, head=14)
+    s.text(1440, 158, "a_out", size=15, weight="bold", anchor="end")
+    # arithmetic stack
+    MX, MW = 1140, 240
+    s.line([(1180, 130), (1180, 212)], INK, sw=2)
+    module(s, MX, 212, MW, 50, "Booth Encoder", "radix-4, 5 digits")
+    s.line([(LA, 190), (LA, 319), (MX, 319)], INK, sw=2)
+    s.line([(1260, 262), (1260, 294)], INK, sw=2)
+    module(s, MX, 294, MW, 50, "Partial Products", "5 × 10 b + neg bits")
+    s.line([(1260, 344), (1260, 376)], INK, sw=2)
+    module(s, MX, 376, MW, 76, "")
+    s.text(1260, 396, "Dadda Tree", size=16, weight="bold", color="#fff")
+    s.text(1260, 418, "7 rows → 2, 4 levels", size=13, color="#fff")
+    s.text(1260, 436, "41 FA + 27 HA", size=13, color="#fff")
+    s.line([(1080, 414), (MX, 414)], INK, sw=2)
+    s.text(1078, 400, "const", size=14, anchor="start")
+    s.line([(1220, 452), (1220, 484)], INK, sw=2)
+    s.line([(1300, 452), (1300, 484)], INK, sw=2)
+    module(s, MX, 484, MW, 50, "Sklansky CPA", "32 b, 5 prefix levels")
+    reg(s, 1200, 570, 180, 36, "acc (32 b)")
+    s.line([(1290, 534), (1290, 570)], INK, sw=2)
+    s.line([(1380, 588), (1420, 588), (1420, 414), (1380, 414)], INK, sw=2)
+    s.line([(1170, 534), (1170, 654)], INK, sw=2)
+    s.text(1162, 556, "sum", size=14, anchor="end")
+    reg(s, MX, 654, MW, 36, "sh (33 b)", fill=SH_F)
+    # result chain
+    s.line([(LS, 898), (LS, 690)], C_R, sw=3.5)
+    s.text(LS + 8, 846, "sh_in", size=15, weight="bold", anchor="start")
+    s.line([(1380, 672), (LO, 672), (LO, 40)], C_R, sw=3.5)
+    s.text(LO - 8, 120, "sh_out", size=15, weight="bold", anchor="end")
+    s.text(1066, 730, "acc ← v ? (l ? 0 : sum) : acc", size=15, anchor="start", italic=True)
+    s.text(1066, 754, "sh ← (v ∧ l) ? sum : sh_in", size=15, anchor="start", italic=True)
+    s.text(1066, 788, "85 flip-flops per PE", size=15, anchor="start")
     s.save(out / "fig_arch.svg")
 
 
 # ---------------------------------------------------------------------- PE (detailed, with critical path)
 def fig_pe(out: pathlib.Path) -> None:
-    s = Svg(1330, 560)
+    s = Svg(1330, 620)
+    legend(s, 24, [(("arrow", C_OP, 5, None), 30, "Operand Path"),
+                   (("arrow", INK, 2, None), 270, "Datapath"),
+                   (("arrow", C_R, 3.5, None), 470, "Result Chain"),
+                   (("arrow", C_CTL, 2, "6,4"), 710, "Control"),
+                   (("arrow", C_CP, 3.5, "9,4"), 900, "Critical Path")])
+    s.add('<g transform="translate(0,56)">')
 
-    def blk(x, y, w, h, t1, t2="", fill=ARI_F, stroke=ARI_S):
-        box(s, x, y, w, h, fill, stroke, rx=6)
+    def blk(x, y, w, h, t1, t2=""):
+        s.rect(x, y, w, h, fill=MOD_F, stroke=INK, sw=1.4, rx=3)
+        s.text(x + w / 2, y + 22, t1, size=16, weight="bold", color="#fff")
         if t2:
-            s.text(x + w / 2, y + 22, t1, size=13, weight="bold")
-            s.text(x + w / 2, y + 40, t2, size=10.5, color="#555")
-        else:
-            s.text(x + w / 2, y + h / 2, t1, size=13, weight="bold")
+            s.text(x + w / 2, y + 42, t2, size=13, color="#fff")
 
-    def reg(x, y, w, t):
-        box(s, x, y, w, 28, REG_F, REG_S, rx=4)
-        s.add(f'<polyline points="{x},{y + 20} {x + 6},{y + 24} {x},{y + 28}" fill="none" stroke="{REG_S}" '
-              f'stroke-width="1"/>')
-        s.text(x + w / 2, y + 14, t, size=12, weight="bold")
+    def r(x, y, w, t):
+        reg(s, x, y, w, 28, t, size=14)
 
-    def mux(x, y, h, label):
-        s.add(f'<polygon points="{x},{y} {x + 24},{y + 10} {x + 24},{y + h - 10} {x},{y + h}" fill="#ffffff" '
-              f'stroke="#333" stroke-width="1.3" filter="url(#shd)"/>')
-        s.text(x + 12, y + h + 13, label, size=10.5, color="#555")
+    s.rect(60, 50, 1080, 460, fill=PANEL_F, stroke=PANEL_S, sw=1.6, rx=12, dash="8,5")
+    s.text(76, 72, "PE(i, j)", size=20, weight="bold", anchor="start")
 
-    box(s, 60, 50, 1080, 460, "#fbfcfe", "#35507a", rx=12, sw=1.6, shadow=False, dash="8,4")
-    s.text(76, 70, "PE(i, j)", size=15, weight="bold", anchor="start", color="#1d2b4a")
+    # lanes: a (y=112), v/l (y=150) left -> right; b top -> bottom
+    s.text(16, 94, "a_in", size=15, weight="bold", anchor="start")
+    r(92, 98, 48, "a_q")
+    s.line([(16, 112), (92, 112)], C_OP, sw=5, head=14)
+    s.line([(140, 112), (1186, 112)], C_OP, sw=5, head=14)
+    s.text(1190, 112, "a_out", size=15, weight="bold", anchor="start")
+    s.text(16, 131, "v_in, l_in", size=15, weight="bold", anchor="start")
+    r(92, 136, 48, "v, l")
+    s.line([(16, 150), (92, 150)], C_OP, sw=5, head=14)
+    s.line([(140, 150), (1186, 150)], C_OP, sw=5, head=14)
+    s.text(1190, 150, "v_out, l_out", size=15, weight="bold", anchor="start")
+    s.text(242, 8, "b_in", size=15, weight="bold", anchor="start")
+    r(208, 186, 48, "b_q")
+    s.line([(232, -4), (232, 186)], C_OP, sw=5, head=14)
+    s.line([(208, 200), (180, 200), (180, 552)], C_OP, sw=5, head=14)
+    s.text(188, 548, "b_out", size=15, weight="bold", anchor="start")
 
-    # lanes: a (y=112), v/l (y=146) left -> right; b top -> bottom (x=150)
-    s.text(16, 112, "a_in", size=12, color=A_S, anchor="start")
-    reg(92, 98, 48, "a_q")
-    s.line([(48, 112), (91, 112)], A_S, sw=1.6)
-    s.line([(140, 112), (1176, 112)], A_S, sw=1.6)
-    s.text(1182, 112, "a_out", size=12, color=A_S, anchor="start")
-    s.text(16, 150, "v_in, l_in", size=12, color=A_S, anchor="start")
-    reg(92, 136, 48, "v, l")
-    s.line([(76, 150), (91, 150)], A_S, sw=1.6)
-    s.line([(140, 150), (1176, 150)], A_S, sw=1.6)
-    s.text(1182, 150, "v_out, l_out", size=12, color=A_S, anchor="start")
-    s.text(232, 18, "b_in", size=12, color=B_S)
-    reg(208, 186, 48, "b_q")
-    s.line([(232, 28), (232, 185)], B_S, sw=1.6)
-    s.line([(208, 200), (180, 200), (180, 538)], B_S, sw=1.6)
-    s.text(186, 546, "b_out", size=12, color=B_S, anchor="start")
-
-    # datapath row (y = 250..330)
-    blk(208, 250, 120, 72, "Booth enc.", "radix-4, 5 groups")
-    s.line([(232, 214), (232, 249)], B_S, sw=1.6)
-    blk(360, 250, 120, 72, "PP select", "5 × 10 b + neg")
-    s.line([(328, 282), (359, 282)])
-    s.line([(120, 126), (120, 230), (420, 230), (420, 249)], A_S, sw=1.6)
-    blk(512, 236, 150, 100, "Dadda tree", "7 → 2 rows, 4 levels")
-    s.text(587, 293, "41 FA + 27 HA", size=10.5, color="#555")
-    s.line([(480, 282), (511, 282)])
-    s.text(587, 208, "const −Σ2^(9+2g)", size=10.5, color="#555")
-    s.line([(587, 216), (587, 235)])
+    # datapath row
+    blk(208, 250, 120, 72, "Booth Enc.", "radix-4, 5 groups")
+    s.line([(244, 214), (244, 250)], sw=2)
+    blk(360, 250, 120, 72, "PP Select", "5 × 10 b + neg")
+    s.line([(328, 282), (360, 282)], sw=2)
+    s.line([(120, 126), (120, 230), (420, 230), (420, 250)], sw=2)
+    blk(512, 236, 150, 100, "Dadda Tree", "7 → 2 rows, 4 levels")
+    s.text(587, 300, "41 FA + 27 HA", size=13, color="#fff")
+    s.line([(480, 282), (512, 282)], sw=2)
+    s.text(587, 204, "const −Σ2^(9+2g)", size=13)
+    s.line([(587, 214), (587, 236)], sw=2)
     blk(694, 250, 130, 72, "Sklansky CPA", "32 b, 5 levels")
-    s.line([(662, 268), (693, 268)])
-    s.line([(662, 296), (693, 296)])
-    s.text(678, 260, "S", size=10, color="#555")
-    s.text(678, 306, "C", size=10, color="#555")
-    mux(862, 248, 68, "l_q ? 0 : sum")
-    s.line([(824, 282), (861, 282)])
-    s.text(843, 272, "sum", size=10.5, color="#555")
-    s.text(852, 258, "0", size=10.5)
-    s.line([(856, 258), (861, 258)], arrow=False)
-    mux(926, 248, 68, "en = v_q")
-    s.line([(886, 282), (925, 282)])
-    reg(984, 268, 56, "acc")
-    s.line([(950, 282), (983, 282)])
-    s.text(1012, 258, "32 b", size=10.5, color="#555")
-    s.line([(1040, 282), (1064, 282), (1064, 372), (630, 372), (630, 337)])
-    s.text(830, 384, "accumulator = one row of the tree (fused MAC)", size=10.5, color="#555")
+    s.line([(662, 268), (694, 268)], sw=2)
+    s.line([(662, 296), (694, 296)], sw=2)
+    s.text(678, 258, "S", size=13)
+    s.text(678, 308, "C", size=13)
+    mux(s, 862, 248, 68, "l_q ? 0 : sum")
+    s.line([(824, 282), (862, 282)], sw=2)
+    s.text(843, 272, "sum", size=13)
+    s.text(850, 258, "0", size=13)
+    s.line([(856, 258), (862, 258)], arrow=False, sw=1.5)
+    mux(s, 926, 248, 68, "en = v_q")
+    s.line([(886, 282), (926, 282)], sw=2)
+    r(984, 268, 56, "acc")
+    s.line([(950, 282), (984, 282)], sw=2)
+    s.text(1012, 256, "32 b", size=13)
+    s.line([(1040, 282), (1064, 282), (1064, 372), (630, 372), (630, 336)], sw=2)
+    s.text(830, 386, "accumulator = one row of the tree (fused MAC)", size=13)
     # controls from the v/l lane
-    s.line([(874, 150), (874, 251)], C_CTL, sw=1.1, dash="3,3")
-    s.line([(938, 150), (938, 251)], C_CTL, sw=1.1, dash="3,3")
+    s.line([(874, 150), (874, 252)], C_CTL, sw=1.8, dash="5,4")
+    s.line([(938, 150), (938, 252)], C_CTL, sw=1.8, dash="5,4")
     # result chain
-    s.line([(843, 282), (843, 440), (861, 440)])
-    mux(862, 410, 68, "load = v_q ∧ l_q")
-    s.line([(886, 444), (983, 444)])
-    reg(984, 430, 56, "sh")
-    s.line([(1040, 444), (1100, 444), (1100, 22)], C_R, sw=1.6, dash="5,3")
-    s.text(1108, 26, "sh_out, sh_v_out → PE(i−1, j)", size=12, color=C_R, anchor="start")
-    s.line([(760, 538), (760, 468), (861, 468)], C_R, sw=1.6, dash="5,3")
-    s.text(766, 546, "sh_in, sh_v_in ← PE(i+1, j)", size=12, color=C_R, anchor="start")
+    s.line([(843, 282), (843, 440), (862, 440)], sw=2)
+    mux(s, 862, 410, 68, "load = v_q ∧ l_q")
+    s.line([(886, 444), (984, 444)], sw=2)
+    r(984, 430, 56, "sh")
+    s.line([(1040, 444), (1100, 444), (1100, 6)], C_R, sw=3.5)
+    s.text(1108, 16, "sh_out, sh_v_out → PE(i−1, j)", size=15, weight="bold", anchor="start")
+    s.line([(760, 552), (760, 468), (862, 468)], C_R, sw=3.5)
+    s.text(768, 548, "sh_in, sh_v_in ← PE(i+1, j)", size=15, weight="bold", anchor="start")
 
-    # critical path overlay
+    # critical path overlay (white halo keeps it readable on the dark blocks)
     cp = [(214, 214), (214, 312), (360, 312), (512, 312), (662, 312), (694, 312), (824, 312),
-          (850, 312), (850, 296), (983, 290)]
-    s.line(cp, C_CP, sw=3, dash="9,4")
-    pill(s, 344, 344, "Booth + PP 0.21 ns", C_CP)
-    pill(s, 556, 356, "Dadda 0.37 ns", C_CP)
-    pill(s, 759, 344, "CPA 0.35 ns", C_CP)
+          (850, 312), (850, 296), (984, 290)]
+    s.line(cp, "#ffffff", sw=7, arrow=False)
+    s.line(cp, C_CP, sw=3.5, dash="9,4", head=16)
+    pill(s, 344, 346, "Booth + PP 0.21 ns", C_CP)
+    pill(s, 556, 358, "Dadda 0.37 ns", C_CP)
+    pill(s, 759, 346, "CPA 0.35 ns", C_CP)
     pill(s, 1000, 226, "select 0.09 ns", C_CP)
-    s.text(76, 480, "critical path (post-route, 8×8):", size=12, color=C_CP, weight="bold", anchor="start")
-    s.text(76, 498, "b_q → … → acc, 1.02 ns of logic", size=12, color=C_CP, anchor="start")
+    s.text(76, 474, "Critical path (post-route, 8×8):", size=15, color=C_CP, weight="bold", anchor="start")
+    s.text(76, 494, "b_q → … → acc, 1.02 ns of logic", size=15, color=C_CP, anchor="start")
+    s.add("</g>")
     s.save(out / "fig_pe.svg")
 
 
@@ -420,7 +446,7 @@ def fig_chain(out: pathlib.Path) -> None:
                 for x, y in pts:
                     s.add(f'<circle cx="{x}" cy="{y}" r="3.2" fill="{col}"/>')
                 x, y = pts[-1]
-                s.line([(x, y - 2), (x, y - 14)], col, sw=1.2)
+                s.line([(x, y - 2), (x, y - 14)], col, sw=1.4, head=7)
         for (t, row), n in occ.items():
             if n > 1:
                 x, y = ox + t * dx, oy + row * dy

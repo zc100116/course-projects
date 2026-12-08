@@ -1,261 +1,256 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1460 900" width="1460" height="900" font-family="Helvetica, Arial, 'Noto Sans CJK SC', sans-serif"><defs><filter id="shd" x="-10%" y="-10%" width="130%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.3"/><feOffset dy="1.2" result="o"/><feComponentTransfer><feFuncA type="linear" slope="0.22"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter><marker id="ah-3a8a4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3a8a4a"/></marker><marker id="ah-222" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker><marker id="ah-222222" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222222"/></marker><marker id="ah-666666" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#666666"/></marker><marker id="ah-d9711c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9711c"/></marker><marker id="ah-3f6fae" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3f6fae"/></marker></defs><rect width="100%" height="100%" fill="#ffffff"/>
-<text x="40" y="26" font-size="16" text-anchor="start" fill="#111" font-weight="bold" dominant-baseline="middle">(a)  Array</text>
-<rect x="416" y="56" width="382" height="30" rx="5" fill="#fdeedd" stroke="#d9711c" stroke-width="1.3" filter="url(#shd)"/>
-<text x="607.0" y="71" font-size="12" text-anchor="middle" fill="#8a4a10" font-weight="normal" dominant-baseline="middle">column outputs: C[i][j] → out_data[j], one per 2 cycles</text>
-<rect x="440" y="348" width="26" height="26" rx="3" fill="#dcefdc" stroke="#3a8a4a" stroke-width="1.1"/>
-<text x="453.0" y="361.0" font-size="12" text-anchor="middle" fill="#1f4f28" font-weight="normal" dominant-baseline="middle">b<tspan baseline-shift="sub" font-size="8.6">00</tspan></text>
-<rect x="440" y="319" width="26" height="26" rx="3" fill="#dcefdc" stroke="#3a8a4a" stroke-width="1.1"/>
-<text x="453.0" y="332.0" font-size="12" text-anchor="middle" fill="#1f4f28" font-weight="normal" dominant-baseline="middle">b<tspan baseline-shift="sub" font-size="8.6">10</tspan></text>
-<rect x="440" y="290" width="26" height="26" rx="3" fill="#dcefdc" stroke="#3a8a4a" stroke-width="1.1"/>
-<text x="453.0" y="303.0" font-size="12" text-anchor="middle" fill="#1f4f28" font-weight="normal" dominant-baseline="middle">b<tspan baseline-shift="sub" font-size="8.6">20</tspan></text>
-<rect x="440" y="261" width="26" height="26" rx="3" fill="#dcefdc" stroke="#3a8a4a" stroke-width="1.1"/>
-<text x="453.0" y="274.0" font-size="12" text-anchor="middle" fill="#1f4f28" font-weight="normal" dominant-baseline="middle">b<tspan baseline-shift="sub" font-size="8.6">30</tspan></text>
-<polyline points="453.0,379 453.0,394" fill="none" stroke="#3a8a4a" stroke-width="1.6" marker-end="url(#ah-3a8a4a)"/>
-<polyline points="484,394 484,87" fill="none" stroke="#d9711c" stroke-width="1.6" marker-end="url(#ah-d9711c)" stroke-dasharray="5,3"/>
-<rect x="536" y="348" width="26" height="26" rx="3" fill="#f4f4f4" stroke="#a0a0a0" stroke-width="1" stroke-dasharray="3,2"/>
-<rect x="536" y="319" width="26" height="26" rx="3" fill="#dcefdc" stroke="#3a8a4a" stroke-width="1.1"/>
-<text x="549.0" y="332.0" font-size="12" text-anchor="middle" fill="#1f4f28" font-weight="normal" dominant-baseline="middle">b<tspan baseline-shift="sub" font-size="8.6">01</tspan></text>
-<rect x="536" y="290" width="26" height="26" rx="3" fill="#dcefdc" stroke="#3a8a4a" stroke-width="1.1"/>
-<text x="549.0" y="303.0" font-size="12" text-anchor="middle" fill="#1f4f28" font-weight="normal" dominant-baseline="middle">b<tspan baseline-shift="sub" font-size="8.6">11</tspan></text>
-<rect x="536" y="261" width="26" height="26" rx="3" fill="#dcefdc" stroke="#3a8a4a" stroke-width="1.1"/>
-<text x="549.0" y="274.0" font-size="12" text-anchor="middle" fill="#1f4f28" font-weight="normal" dominant-baseline="middle">b<tspan baseline-shift="sub" font-size="8.6">21</tspan></text>
-<rect x="536" y="232" width="26" height="26" rx="3" fill="#dcefdc" stroke="#3a8a4a" stroke-width="1.1"/>
-<text x="549.0" y="245.0" font-size="12" text-anchor="middle" fill="#1f4f28" font-weight="normal" dominant-baseline="middle">b<tspan baseline-shift="sub" font-size="8.6">31</tspan></text>
-<polyline points="549.0,379 549.0,394" fill="none" stroke="#3a8a4a" stroke-width="1.6" marker-end="url(#ah-3a8a4a)"/>
-<polyline points="580,394 580,87" fill="none" stroke="#d9711c" stroke-width="1.6" marker-end="url(#ah-d9711c)" stroke-dasharray="5,3"/>
-<rect x="632" y="348" width="26" height="26" rx="3" fill="#f4f4f4" stroke="#a0a0a0" stroke-width="1" stroke-dasharray="3,2"/>
-<rect x="632" y="319" width="26" height="26" rx="3" fill="#f4f4f4" stroke="#a0a0a0" stroke-width="1" stroke-dasharray="3,2"/>
-<rect x="632" y="290" width="26" height="26" rx="3" fill="#dcefdc" stroke="#3a8a4a" stroke-width="1.1"/>
-<text x="645.0" y="303.0" font-size="12" text-anchor="middle" fill="#1f4f28" font-weight="normal" dominant-baseline="middle">b<tspan baseline-shift="sub" font-size="8.6">02</tspan></text>
-<rect x="632" y="261" width="26" height="26" rx="3" fill="#dcefdc" stroke="#3a8a4a" stroke-width="1.1"/>
-<text x="645.0" y="274.0" font-size="12" text-anchor="middle" fill="#1f4f28" font-weight="normal" dominant-baseline="middle">b<tspan baseline-shift="sub" font-size="8.6">12</tspan></text>
-<rect x="632" y="232" width="26" height="26" rx="3" fill="#dcefdc" stroke="#3a8a4a" stroke-width="1.1"/>
-<text x="645.0" y="245.0" font-size="12" text-anchor="middle" fill="#1f4f28" font-weight="normal" dominant-baseline="middle">b<tspan baseline-shift="sub" font-size="8.6">22</tspan></text>
-<rect x="632" y="203" width="26" height="26" rx="3" fill="#dcefdc" stroke="#3a8a4a" stroke-width="1.1"/>
-<text x="645.0" y="216.0" font-size="12" text-anchor="middle" fill="#1f4f28" font-weight="normal" dominant-baseline="middle">b<tspan baseline-shift="sub" font-size="8.6">32</tspan></text>
-<polyline points="645.0,379 645.0,394" fill="none" stroke="#3a8a4a" stroke-width="1.6" marker-end="url(#ah-3a8a4a)"/>
-<polyline points="676,394 676,87" fill="none" stroke="#d9711c" stroke-width="1.6" marker-end="url(#ah-d9711c)" stroke-dasharray="5,3"/>
-<rect x="728" y="348" width="26" height="26" rx="3" fill="#f4f4f4" stroke="#a0a0a0" stroke-width="1" stroke-dasharray="3,2"/>
-<rect x="728" y="319" width="26" height="26" rx="3" fill="#f4f4f4" stroke="#a0a0a0" stroke-width="1" stroke-dasharray="3,2"/>
-<rect x="728" y="290" width="26" height="26" rx="3" fill="#f4f4f4" stroke="#a0a0a0" stroke-width="1" stroke-dasharray="3,2"/>
-<rect x="728" y="261" width="26" height="26" rx="3" fill="#dcefdc" stroke="#3a8a4a" stroke-width="1.1"/>
-<text x="741.0" y="274.0" font-size="12" text-anchor="middle" fill="#1f4f28" font-weight="normal" dominant-baseline="middle">b<tspan baseline-shift="sub" font-size="8.6">03</tspan></text>
-<rect x="728" y="232" width="26" height="26" rx="3" fill="#dcefdc" stroke="#3a8a4a" stroke-width="1.1"/>
-<text x="741.0" y="245.0" font-size="12" text-anchor="middle" fill="#1f4f28" font-weight="normal" dominant-baseline="middle">b<tspan baseline-shift="sub" font-size="8.6">13</tspan></text>
-<rect x="728" y="203" width="26" height="26" rx="3" fill="#dcefdc" stroke="#3a8a4a" stroke-width="1.1"/>
-<text x="741.0" y="216.0" font-size="12" text-anchor="middle" fill="#1f4f28" font-weight="normal" dominant-baseline="middle">b<tspan baseline-shift="sub" font-size="8.6">23</tspan></text>
-<rect x="728" y="174" width="26" height="26" rx="3" fill="#dcefdc" stroke="#3a8a4a" stroke-width="1.1"/>
-<text x="741.0" y="187.0" font-size="12" text-anchor="middle" fill="#1f4f28" font-weight="normal" dominant-baseline="middle">b<tspan baseline-shift="sub" font-size="8.6">33</tspan></text>
-<polyline points="741.0,379 741.0,394" fill="none" stroke="#3a8a4a" stroke-width="1.6" marker-end="url(#ah-3a8a4a)"/>
-<polyline points="772,394 772,87" fill="none" stroke="#d9711c" stroke-width="1.6" marker-end="url(#ah-d9711c)" stroke-dasharray="5,3"/>
-<rect x="422" y="166" width="338" height="215" rx="8" fill="none" stroke="#9fb7a3" stroke-dasharray="6,4"/>
-<text x="410" y="232" font-size="12" text-anchor="end" fill="#3a8a4a" font-weight="bold" dominant-baseline="middle">B tile (K×N), one row per cycle</text>
-<text x="410" y="250" font-size="11.5" text-anchor="end" fill="#555" font-weight="normal" dominant-baseline="middle">column j delayed j cycles</text>
-<rect x="383" y="407" width="26" height="26" rx="3" fill="#dbe8f7" stroke="#3f6fae" stroke-width="1.1"/>
-<text x="396.0" y="420.0" font-size="12" text-anchor="middle" fill="#1d3f70" font-weight="normal" dominant-baseline="middle">a<tspan baseline-shift="sub" font-size="8.6">00</tspan></text>
-<rect x="354" y="407" width="26" height="26" rx="3" fill="#dbe8f7" stroke="#3f6fae" stroke-width="1.1"/>
-<text x="367.0" y="420.0" font-size="12" text-anchor="middle" fill="#1d3f70" font-weight="normal" dominant-baseline="middle">a<tspan baseline-shift="sub" font-size="8.6">01</tspan></text>
-<rect x="325" y="407" width="26" height="26" rx="3" fill="#dbe8f7" stroke="#3f6fae" stroke-width="1.1"/>
-<text x="338.0" y="420.0" font-size="12" text-anchor="middle" fill="#1d3f70" font-weight="normal" dominant-baseline="middle">a<tspan baseline-shift="sub" font-size="8.6">02</tspan></text>
-<rect x="296" y="407" width="26" height="26" rx="3" fill="#dbe8f7" stroke="#3f6fae" stroke-width="1.1"/>
-<text x="309.0" y="420.0" font-size="12" text-anchor="middle" fill="#1d3f70" font-weight="normal" dominant-baseline="middle">a<tspan baseline-shift="sub" font-size="8.6">03</tspan></text>
-<polyline points="414,420.0 429,420.0" fill="none" stroke="#3f6fae" stroke-width="1.6" marker-end="url(#ah-3f6fae)"/>
-<rect x="383" y="503" width="26" height="26" rx="3" fill="#f4f4f4" stroke="#a0a0a0" stroke-width="1" stroke-dasharray="3,2"/>
-<rect x="354" y="503" width="26" height="26" rx="3" fill="#dbe8f7" stroke="#3f6fae" stroke-width="1.1"/>
-<text x="367.0" y="516.0" font-size="12" text-anchor="middle" fill="#1d3f70" font-weight="normal" dominant-baseline="middle">a<tspan baseline-shift="sub" font-size="8.6">10</tspan></text>
-<rect x="325" y="503" width="26" height="26" rx="3" fill="#dbe8f7" stroke="#3f6fae" stroke-width="1.1"/>
-<text x="338.0" y="516.0" font-size="12" text-anchor="middle" fill="#1d3f70" font-weight="normal" dominant-baseline="middle">a<tspan baseline-shift="sub" font-size="8.6">11</tspan></text>
-<rect x="296" y="503" width="26" height="26" rx="3" fill="#dbe8f7" stroke="#3f6fae" stroke-width="1.1"/>
-<text x="309.0" y="516.0" font-size="12" text-anchor="middle" fill="#1d3f70" font-weight="normal" dominant-baseline="middle">a<tspan baseline-shift="sub" font-size="8.6">12</tspan></text>
-<rect x="267" y="503" width="26" height="26" rx="3" fill="#dbe8f7" stroke="#3f6fae" stroke-width="1.1"/>
-<text x="280.0" y="516.0" font-size="12" text-anchor="middle" fill="#1d3f70" font-weight="normal" dominant-baseline="middle">a<tspan baseline-shift="sub" font-size="8.6">13</tspan></text>
-<polyline points="414,516.0 429,516.0" fill="none" stroke="#3f6fae" stroke-width="1.6" marker-end="url(#ah-3f6fae)"/>
-<rect x="383" y="599" width="26" height="26" rx="3" fill="#f4f4f4" stroke="#a0a0a0" stroke-width="1" stroke-dasharray="3,2"/>
-<rect x="354" y="599" width="26" height="26" rx="3" fill="#f4f4f4" stroke="#a0a0a0" stroke-width="1" stroke-dasharray="3,2"/>
-<rect x="325" y="599" width="26" height="26" rx="3" fill="#dbe8f7" stroke="#3f6fae" stroke-width="1.1"/>
-<text x="338.0" y="612.0" font-size="12" text-anchor="middle" fill="#1d3f70" font-weight="normal" dominant-baseline="middle">a<tspan baseline-shift="sub" font-size="8.6">20</tspan></text>
-<rect x="296" y="599" width="26" height="26" rx="3" fill="#dbe8f7" stroke="#3f6fae" stroke-width="1.1"/>
-<text x="309.0" y="612.0" font-size="12" text-anchor="middle" fill="#1d3f70" font-weight="normal" dominant-baseline="middle">a<tspan baseline-shift="sub" font-size="8.6">21</tspan></text>
-<rect x="267" y="599" width="26" height="26" rx="3" fill="#dbe8f7" stroke="#3f6fae" stroke-width="1.1"/>
-<text x="280.0" y="612.0" font-size="12" text-anchor="middle" fill="#1d3f70" font-weight="normal" dominant-baseline="middle">a<tspan baseline-shift="sub" font-size="8.6">22</tspan></text>
-<rect x="238" y="599" width="26" height="26" rx="3" fill="#dbe8f7" stroke="#3f6fae" stroke-width="1.1"/>
-<text x="251.0" y="612.0" font-size="12" text-anchor="middle" fill="#1d3f70" font-weight="normal" dominant-baseline="middle">a<tspan baseline-shift="sub" font-size="8.6">23</tspan></text>
-<polyline points="414,612.0 429,612.0" fill="none" stroke="#3f6fae" stroke-width="1.6" marker-end="url(#ah-3f6fae)"/>
-<rect x="383" y="695" width="26" height="26" rx="3" fill="#f4f4f4" stroke="#a0a0a0" stroke-width="1" stroke-dasharray="3,2"/>
-<rect x="354" y="695" width="26" height="26" rx="3" fill="#f4f4f4" stroke="#a0a0a0" stroke-width="1" stroke-dasharray="3,2"/>
-<rect x="325" y="695" width="26" height="26" rx="3" fill="#f4f4f4" stroke="#a0a0a0" stroke-width="1" stroke-dasharray="3,2"/>
-<rect x="296" y="695" width="26" height="26" rx="3" fill="#dbe8f7" stroke="#3f6fae" stroke-width="1.1"/>
-<text x="309.0" y="708.0" font-size="12" text-anchor="middle" fill="#1d3f70" font-weight="normal" dominant-baseline="middle">a<tspan baseline-shift="sub" font-size="8.6">30</tspan></text>
-<rect x="267" y="695" width="26" height="26" rx="3" fill="#dbe8f7" stroke="#3f6fae" stroke-width="1.1"/>
-<text x="280.0" y="708.0" font-size="12" text-anchor="middle" fill="#1d3f70" font-weight="normal" dominant-baseline="middle">a<tspan baseline-shift="sub" font-size="8.6">31</tspan></text>
-<rect x="238" y="695" width="26" height="26" rx="3" fill="#dbe8f7" stroke="#3f6fae" stroke-width="1.1"/>
-<text x="251.0" y="708.0" font-size="12" text-anchor="middle" fill="#1d3f70" font-weight="normal" dominant-baseline="middle">a<tspan baseline-shift="sub" font-size="8.6">32</tspan></text>
-<rect x="209" y="695" width="26" height="26" rx="3" fill="#dbe8f7" stroke="#3f6fae" stroke-width="1.1"/>
-<text x="222.0" y="708.0" font-size="12" text-anchor="middle" fill="#1d3f70" font-weight="normal" dominant-baseline="middle">a<tspan baseline-shift="sub" font-size="8.6">33</tspan></text>
-<polyline points="414,708.0 429,708.0" fill="none" stroke="#3f6fae" stroke-width="1.6" marker-end="url(#ah-3f6fae)"/>
-<rect x="201" y="399" width="215" height="330" rx="8" fill="none" stroke="#9db0cc" stroke-dasharray="6,4"/>
-<text x="203" y="755" font-size="12" text-anchor="start" fill="#3f6fae" font-weight="bold" dominant-baseline="middle">A tile (N×K), one column per cycle</text>
-<text x="203" y="773" font-size="11.5" text-anchor="start" fill="#555" font-weight="normal" dominant-baseline="middle">row i delayed i cycles (+ v, l)</text>
-<rect x="430" y="395" width="66" height="66" rx="8" fill="#e8f0fb" stroke="#35507a" stroke-width="1.4" filter="url(#shd)"/>
-<text x="463.0" y="421.0" font-size="14" text-anchor="middle" fill="#1d2b4a" font-weight="bold" dominant-baseline="middle">PE</text>
-<text x="463.0" y="439.0" font-size="11" text-anchor="middle" fill="#4a5a78" font-weight="normal" dominant-baseline="middle">0,0</text>
-<polyline points="497,420 525,420" fill="none" stroke="#3f6fae" stroke-width="1.6" marker-end="url(#ah-3f6fae)"/>
-<polyline points="453,462 453,490" fill="none" stroke="#3a8a4a" stroke-width="1.6" marker-end="url(#ah-3a8a4a)"/>
-<polyline points="484,490 484,462" fill="none" stroke="#d9711c" stroke-width="1.6" marker-end="url(#ah-d9711c)" stroke-dasharray="5,3"/>
-<rect x="526" y="395" width="66" height="66" rx="8" fill="#e8f0fb" stroke="#35507a" stroke-width="1.4" filter="url(#shd)"/>
-<text x="559.0" y="421.0" font-size="14" text-anchor="middle" fill="#1d2b4a" font-weight="bold" dominant-baseline="middle">PE</text>
-<text x="559.0" y="439.0" font-size="11" text-anchor="middle" fill="#4a5a78" font-weight="normal" dominant-baseline="middle">0,1</text>
-<polyline points="593,420 621,420" fill="none" stroke="#3f6fae" stroke-width="1.6" marker-end="url(#ah-3f6fae)"/>
-<polyline points="549,462 549,490" fill="none" stroke="#3a8a4a" stroke-width="1.6" marker-end="url(#ah-3a8a4a)"/>
-<polyline points="580,490 580,462" fill="none" stroke="#d9711c" stroke-width="1.6" marker-end="url(#ah-d9711c)" stroke-dasharray="5,3"/>
-<rect x="622" y="395" width="66" height="66" rx="8" fill="#e8f0fb" stroke="#35507a" stroke-width="1.4" filter="url(#shd)"/>
-<text x="655.0" y="421.0" font-size="14" text-anchor="middle" fill="#1d2b4a" font-weight="bold" dominant-baseline="middle">PE</text>
-<text x="655.0" y="439.0" font-size="11" text-anchor="middle" fill="#4a5a78" font-weight="normal" dominant-baseline="middle">0,2</text>
-<polyline points="689,420 717,420" fill="none" stroke="#3f6fae" stroke-width="1.6" marker-end="url(#ah-3f6fae)"/>
-<polyline points="645,462 645,490" fill="none" stroke="#3a8a4a" stroke-width="1.6" marker-end="url(#ah-3a8a4a)"/>
-<polyline points="676,490 676,462" fill="none" stroke="#d9711c" stroke-width="1.6" marker-end="url(#ah-d9711c)" stroke-dasharray="5,3"/>
-<rect x="718" y="395" width="66" height="66" rx="8" fill="#e8f0fb" stroke="#35507a" stroke-width="1.4" filter="url(#shd)"/>
-<text x="751.0" y="421.0" font-size="14" text-anchor="middle" fill="#1d2b4a" font-weight="bold" dominant-baseline="middle">PE</text>
-<text x="751.0" y="439.0" font-size="11" text-anchor="middle" fill="#4a5a78" font-weight="normal" dominant-baseline="middle">0,3</text>
-<polyline points="741,462 741,490" fill="none" stroke="#3a8a4a" stroke-width="1.6" marker-end="url(#ah-3a8a4a)"/>
-<polyline points="772,490 772,462" fill="none" stroke="#d9711c" stroke-width="1.6" marker-end="url(#ah-d9711c)" stroke-dasharray="5,3"/>
-<polyline points="785,420 802,420" fill="none" stroke="#3f6fae" stroke-width="1.6" marker-end="url(#ah-3f6fae)"/>
-<rect x="430" y="491" width="66" height="66" rx="8" fill="#e8f0fb" stroke="#35507a" stroke-width="1.4" filter="url(#shd)"/>
-<text x="463.0" y="517.0" font-size="14" text-anchor="middle" fill="#1d2b4a" font-weight="bold" dominant-baseline="middle">PE</text>
-<text x="463.0" y="535.0" font-size="11" text-anchor="middle" fill="#4a5a78" font-weight="normal" dominant-baseline="middle">1,0</text>
-<polyline points="497,516 525,516" fill="none" stroke="#3f6fae" stroke-width="1.6" marker-end="url(#ah-3f6fae)"/>
-<polyline points="453,558 453,586" fill="none" stroke="#3a8a4a" stroke-width="1.6" marker-end="url(#ah-3a8a4a)"/>
-<polyline points="484,586 484,558" fill="none" stroke="#d9711c" stroke-width="1.6" marker-end="url(#ah-d9711c)" stroke-dasharray="5,3"/>
-<rect x="526" y="491" width="66" height="66" rx="8" fill="#e8f0fb" stroke="#35507a" stroke-width="1.4" filter="url(#shd)"/>
-<text x="559.0" y="517.0" font-size="14" text-anchor="middle" fill="#1d2b4a" font-weight="bold" dominant-baseline="middle">PE</text>
-<text x="559.0" y="535.0" font-size="11" text-anchor="middle" fill="#4a5a78" font-weight="normal" dominant-baseline="middle">1,1</text>
-<polyline points="593,516 621,516" fill="none" stroke="#3f6fae" stroke-width="1.6" marker-end="url(#ah-3f6fae)"/>
-<polyline points="549,558 549,586" fill="none" stroke="#3a8a4a" stroke-width="1.6" marker-end="url(#ah-3a8a4a)"/>
-<polyline points="580,586 580,558" fill="none" stroke="#d9711c" stroke-width="1.6" marker-end="url(#ah-d9711c)" stroke-dasharray="5,3"/>
-<rect x="622" y="491" width="66" height="66" rx="8" fill="#e8f0fb" stroke="#35507a" stroke-width="1.4" filter="url(#shd)"/>
-<text x="655.0" y="517.0" font-size="14" text-anchor="middle" fill="#1d2b4a" font-weight="bold" dominant-baseline="middle">PE</text>
-<text x="655.0" y="535.0" font-size="11" text-anchor="middle" fill="#4a5a78" font-weight="normal" dominant-baseline="middle">1,2</text>
-<polyline points="689,516 717,516" fill="none" stroke="#3f6fae" stroke-width="1.6" marker-end="url(#ah-3f6fae)"/>
-<polyline points="645,558 645,586" fill="none" stroke="#3a8a4a" stroke-width="1.6" marker-end="url(#ah-3a8a4a)"/>
-<polyline points="676,586 676,558" fill="none" stroke="#d9711c" stroke-width="1.6" marker-end="url(#ah-d9711c)" stroke-dasharray="5,3"/>
-<rect x="718" y="491" width="66" height="66" rx="8" fill="#d6e4f7" stroke="#c0392b" stroke-width="2.2" filter="url(#shd)"/>
-<text x="751.0" y="517.0" font-size="14" text-anchor="middle" fill="#1d2b4a" font-weight="bold" dominant-baseline="middle">PE</text>
-<text x="751.0" y="535.0" font-size="11" text-anchor="middle" fill="#4a5a78" font-weight="normal" dominant-baseline="middle">1,3</text>
-<polyline points="741,558 741,586" fill="none" stroke="#3a8a4a" stroke-width="1.6" marker-end="url(#ah-3a8a4a)"/>
-<polyline points="772,586 772,558" fill="none" stroke="#d9711c" stroke-width="1.6" marker-end="url(#ah-d9711c)" stroke-dasharray="5,3"/>
-<polyline points="785,516 802,516" fill="none" stroke="#3f6fae" stroke-width="1.6" marker-end="url(#ah-3f6fae)"/>
-<rect x="430" y="587" width="66" height="66" rx="8" fill="#e8f0fb" stroke="#35507a" stroke-width="1.4" filter="url(#shd)"/>
-<text x="463.0" y="613.0" font-size="14" text-anchor="middle" fill="#1d2b4a" font-weight="bold" dominant-baseline="middle">PE</text>
-<text x="463.0" y="631.0" font-size="11" text-anchor="middle" fill="#4a5a78" font-weight="normal" dominant-baseline="middle">2,0</text>
-<polyline points="497,612 525,612" fill="none" stroke="#3f6fae" stroke-width="1.6" marker-end="url(#ah-3f6fae)"/>
-<polyline points="453,654 453,682" fill="none" stroke="#3a8a4a" stroke-width="1.6" marker-end="url(#ah-3a8a4a)"/>
-<polyline points="484,682 484,654" fill="none" stroke="#d9711c" stroke-width="1.6" marker-end="url(#ah-d9711c)" stroke-dasharray="5,3"/>
-<rect x="526" y="587" width="66" height="66" rx="8" fill="#e8f0fb" stroke="#35507a" stroke-width="1.4" filter="url(#shd)"/>
-<text x="559.0" y="613.0" font-size="14" text-anchor="middle" fill="#1d2b4a" font-weight="bold" dominant-baseline="middle">PE</text>
-<text x="559.0" y="631.0" font-size="11" text-anchor="middle" fill="#4a5a78" font-weight="normal" dominant-baseline="middle">2,1</text>
-<polyline points="593,612 621,612" fill="none" stroke="#3f6fae" stroke-width="1.6" marker-end="url(#ah-3f6fae)"/>
-<polyline points="549,654 549,682" fill="none" stroke="#3a8a4a" stroke-width="1.6" marker-end="url(#ah-3a8a4a)"/>
-<polyline points="580,682 580,654" fill="none" stroke="#d9711c" stroke-width="1.6" marker-end="url(#ah-d9711c)" stroke-dasharray="5,3"/>
-<rect x="622" y="587" width="66" height="66" rx="8" fill="#e8f0fb" stroke="#35507a" stroke-width="1.4" filter="url(#shd)"/>
-<text x="655.0" y="613.0" font-size="14" text-anchor="middle" fill="#1d2b4a" font-weight="bold" dominant-baseline="middle">PE</text>
-<text x="655.0" y="631.0" font-size="11" text-anchor="middle" fill="#4a5a78" font-weight="normal" dominant-baseline="middle">2,2</text>
-<polyline points="689,612 717,612" fill="none" stroke="#3f6fae" stroke-width="1.6" marker-end="url(#ah-3f6fae)"/>
-<polyline points="645,654 645,682" fill="none" stroke="#3a8a4a" stroke-width="1.6" marker-end="url(#ah-3a8a4a)"/>
-<polyline points="676,682 676,654" fill="none" stroke="#d9711c" stroke-width="1.6" marker-end="url(#ah-d9711c)" stroke-dasharray="5,3"/>
-<rect x="718" y="587" width="66" height="66" rx="8" fill="#e8f0fb" stroke="#35507a" stroke-width="1.4" filter="url(#shd)"/>
-<text x="751.0" y="613.0" font-size="14" text-anchor="middle" fill="#1d2b4a" font-weight="bold" dominant-baseline="middle">PE</text>
-<text x="751.0" y="631.0" font-size="11" text-anchor="middle" fill="#4a5a78" font-weight="normal" dominant-baseline="middle">2,3</text>
-<polyline points="741,654 741,682" fill="none" stroke="#3a8a4a" stroke-width="1.6" marker-end="url(#ah-3a8a4a)"/>
-<polyline points="772,682 772,654" fill="none" stroke="#d9711c" stroke-width="1.6" marker-end="url(#ah-d9711c)" stroke-dasharray="5,3"/>
-<polyline points="785,612 802,612" fill="none" stroke="#3f6fae" stroke-width="1.6" marker-end="url(#ah-3f6fae)"/>
-<rect x="430" y="683" width="66" height="66" rx="8" fill="#e8f0fb" stroke="#35507a" stroke-width="1.4" filter="url(#shd)"/>
-<text x="463.0" y="709.0" font-size="14" text-anchor="middle" fill="#1d2b4a" font-weight="bold" dominant-baseline="middle">PE</text>
-<text x="463.0" y="727.0" font-size="11" text-anchor="middle" fill="#4a5a78" font-weight="normal" dominant-baseline="middle">3,0</text>
-<polyline points="497,708 525,708" fill="none" stroke="#3f6fae" stroke-width="1.6" marker-end="url(#ah-3f6fae)"/>
-<rect x="526" y="683" width="66" height="66" rx="8" fill="#e8f0fb" stroke="#35507a" stroke-width="1.4" filter="url(#shd)"/>
-<text x="559.0" y="709.0" font-size="14" text-anchor="middle" fill="#1d2b4a" font-weight="bold" dominant-baseline="middle">PE</text>
-<text x="559.0" y="727.0" font-size="11" text-anchor="middle" fill="#4a5a78" font-weight="normal" dominant-baseline="middle">3,1</text>
-<polyline points="593,708 621,708" fill="none" stroke="#3f6fae" stroke-width="1.6" marker-end="url(#ah-3f6fae)"/>
-<rect x="622" y="683" width="66" height="66" rx="8" fill="#e8f0fb" stroke="#35507a" stroke-width="1.4" filter="url(#shd)"/>
-<text x="655.0" y="709.0" font-size="14" text-anchor="middle" fill="#1d2b4a" font-weight="bold" dominant-baseline="middle">PE</text>
-<text x="655.0" y="727.0" font-size="11" text-anchor="middle" fill="#4a5a78" font-weight="normal" dominant-baseline="middle">3,2</text>
-<polyline points="689,708 717,708" fill="none" stroke="#3f6fae" stroke-width="1.6" marker-end="url(#ah-3f6fae)"/>
-<rect x="718" y="683" width="66" height="66" rx="8" fill="#e8f0fb" stroke="#35507a" stroke-width="1.4" filter="url(#shd)"/>
-<text x="751.0" y="709.0" font-size="14" text-anchor="middle" fill="#1d2b4a" font-weight="bold" dominant-baseline="middle">PE</text>
-<text x="751.0" y="727.0" font-size="11" text-anchor="middle" fill="#4a5a78" font-weight="normal" dominant-baseline="middle">3,3</text>
-<polyline points="785,708 802,708" fill="none" stroke="#3f6fae" stroke-width="1.6" marker-end="url(#ah-3f6fae)"/>
-<polyline points="484,771 484,750" fill="none" stroke="#d9711c" stroke-width="1.6" marker-end="url(#ah-d9711c)" stroke-dasharray="5,3"/>
-<text x="484" y="781" font-size="11" text-anchor="middle" fill="#d9711c" font-weight="normal" dominant-baseline="middle">0</text>
-<polyline points="580,771 580,750" fill="none" stroke="#d9711c" stroke-width="1.6" marker-end="url(#ah-d9711c)" stroke-dasharray="5,3"/>
-<text x="580" y="781" font-size="11" text-anchor="middle" fill="#d9711c" font-weight="normal" dominant-baseline="middle">0</text>
-<polyline points="676,771 676,750" fill="none" stroke="#d9711c" stroke-width="1.6" marker-end="url(#ah-d9711c)" stroke-dasharray="5,3"/>
-<text x="676" y="781" font-size="11" text-anchor="middle" fill="#d9711c" font-weight="normal" dominant-baseline="middle">0</text>
-<polyline points="772,771 772,750" fill="none" stroke="#d9711c" stroke-width="1.6" marker-end="url(#ah-d9711c)" stroke-dasharray="5,3"/>
-<text x="772" y="781" font-size="11" text-anchor="middle" fill="#d9711c" font-weight="normal" dominant-baseline="middle">0</text>
-<text x="607.0" y="803" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" dominant-baseline="middle">N×N PE array (4×4 shown; N = 8 and 16 implemented)</text>
-<rect x="40" y="56" width="250" height="92" rx="7" fill="#f1eaf8" stroke="#6a4c93" stroke-width="1.3" filter="url(#shd)"/>
-<text x="165" y="74" font-size="13.5" text-anchor="middle" fill="#4a2f6e" font-weight="bold" dominant-baseline="middle">Tile controller</text>
-<text x="165" y="98" font-size="11.5" text-anchor="middle" fill="#111" font-weight="normal" dominant-baseline="middle">in_ready = ¬(in_valid ∧ in_last</text>
-<text x="165" y="115" font-size="11.5" text-anchor="middle" fill="#111" font-weight="normal" dominant-baseline="middle">∧ gap &lt; 2N−1)</text>
-<text x="165" y="133" font-size="11.5" text-anchor="middle" fill="#555" font-weight="normal" dominant-baseline="middle">accepted beat → v, l</text>
-<polyline points="165,149 165,365 390,365 390,403" fill="none" stroke="#666666" stroke-width="1.4" marker-end="url(#ah-666666)" stroke-dasharray="4,3"/>
-<text x="173" y="353" font-size="11" text-anchor="start" fill="#666666" font-weight="normal" dominant-baseline="middle">v, l travel with a</text>
-<polyline points="40,860 74,860" fill="none" stroke="#3f6fae" stroke-width="1.8" marker-end="url(#ah-3f6fae)"/>
-<text x="82" y="860" font-size="12" text-anchor="start" fill="#111" font-weight="normal" dominant-baseline="middle">a (9 b), v, l  →</text>
-<polyline points="230,860 264,860" fill="none" stroke="#3a8a4a" stroke-width="1.8" marker-end="url(#ah-3a8a4a)"/>
-<text x="272" y="860" font-size="12" text-anchor="start" fill="#111" font-weight="normal" dominant-baseline="middle">b (9 b)  ↓</text>
-<polyline points="400,860 434,860" fill="none" stroke="#d9711c" stroke-width="1.8" marker-end="url(#ah-d9711c)" stroke-dasharray="5,3"/>
-<text x="442" y="860" font-size="12" text-anchor="start" fill="#111" font-weight="normal" dominant-baseline="middle">result chain sh (33 b)  ↑</text>
-<polyline points="640,860 674,860" fill="none" stroke="#666666" stroke-width="1.8" marker-end="url(#ah-666666)" stroke-dasharray="4,3"/>
-<text x="682" y="860" font-size="12" text-anchor="start" fill="#111" font-weight="normal" dominant-baseline="middle">control</text>
-<rect x="760" y="851" width="18" height="18" rx="3" fill="#f4f4f4" stroke="#a0a0a0" stroke-width="1" stroke-dasharray="3,2"/>
-<text x="784" y="860" font-size="12" text-anchor="start" fill="#111" font-weight="normal" dominant-baseline="middle">skew slot (one cycle of delay)</text>
-<line x1="784" y1="491" x2="1030" y2="120" stroke="#c0392b" stroke-width="1" stroke-dasharray="4,4" opacity="0.7"/>
-<line x1="784" y1="557" x2="1030" y2="760" stroke="#c0392b" stroke-width="1" stroke-dasharray="4,4" opacity="0.7"/>
-<rect x="1030" y="120" width="400" height="640" rx="10" fill="#fbfcfe" stroke="#c0392b" stroke-width="1.6" filter="url(#shd)"/>
-<text x="1030" y="102" font-size="16" text-anchor="start" fill="#111" font-weight="bold" dominant-baseline="middle">(b)  Processing element</text>
-<polyline points="1170.0,118 1170.0,146" fill="none" stroke="#3a8a4a" stroke-width="1.6" marker-end="url(#ah-3a8a4a)"/>
-<text x="1178.0" y="130" font-size="11" text-anchor="start" fill="#3a8a4a" font-weight="normal" dominant-baseline="middle">b_in</text>
-<rect x="1142.0" y="148" width="56" height="26" rx="6" fill="#fff3cc" stroke="#9a7b1c" stroke-width="1.3" filter="url(#shd)"/>
-<text x="1170.0" y="161.0" font-size="12.5" text-anchor="middle" fill="#111" font-weight="bold" dominant-baseline="middle">b_q</text>
-<polyline points="1028,218 1070,218" fill="none" stroke="#3f6fae" stroke-width="1.6" marker-end="url(#ah-3f6fae)"/>
-<text x="1034" y="206" font-size="11" text-anchor="start" fill="#3f6fae" font-weight="normal" dominant-baseline="middle">a_in</text>
-<rect x="1072" y="205" width="56" height="26" rx="6" fill="#fff3cc" stroke="#9a7b1c" stroke-width="1.3" filter="url(#shd)"/>
-<text x="1100.0" y="218.0" font-size="12.5" text-anchor="middle" fill="#111" font-weight="bold" dominant-baseline="middle">a_q</text>
-<polyline points="1128,218 1432,218" fill="none" stroke="#3f6fae" stroke-width="1.6" marker-end="url(#ah-3f6fae)"/>
-<text x="1426" y="206" font-size="11" text-anchor="end" fill="#3f6fae" font-weight="normal" dominant-baseline="middle">a_out</text>
-<polyline points="1170.0,174 1170.0,249" fill="none" stroke="#3a8a4a" stroke-width="1.6" marker-end="url(#ah-3a8a4a)"/>
-<polyline points="1134.0,174 1134.0,190 1050,190 1050,762" fill="none" stroke="#3a8a4a" stroke-width="1.6" marker-end="url(#ah-3a8a4a)"/>
-<text x="1056" y="750" font-size="11" text-anchor="start" fill="#3a8a4a" font-weight="normal" dominant-baseline="middle">b_out</text>
-<rect x="1120.0" y="250" width="220" height="44" rx="6" fill="#eef2f7" stroke="#44546a" stroke-width="1.3" filter="url(#shd)"/>
-<text x="1230.0" y="264.0" font-size="12.5" text-anchor="middle" fill="#111" font-weight="bold" dominant-baseline="middle">Booth encoder</text>
-<text x="1230.0" y="281.0" font-size="10.5" text-anchor="middle" fill="#555" font-weight="normal" dominant-baseline="middle">radix-4, 5 digits ∈ {0, ±1, ±2}</text>
-<polyline points="1230.0,294 1230.0,319" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#ah-222)"/>
-<polyline points="1100,231 1100,342 1119.0,342" fill="none" stroke="#3f6fae" stroke-width="1.6" marker-end="url(#ah-3f6fae)"/>
-<rect x="1120.0" y="320" width="220" height="44" rx="6" fill="#eef2f7" stroke="#44546a" stroke-width="1.3" filter="url(#shd)"/>
-<text x="1230.0" y="334.0" font-size="12.5" text-anchor="middle" fill="#111" font-weight="bold" dominant-baseline="middle">Partial products</text>
-<text x="1230.0" y="351.0" font-size="10.5" text-anchor="middle" fill="#555" font-weight="normal" dominant-baseline="middle">5 × 10 b + 5 neg bits</text>
-<polyline points="1230.0,364 1230.0,389" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#ah-222)"/>
-<rect x="1120.0" y="390" width="220" height="64" rx="6" fill="#eef2f7" stroke="#44546a" stroke-width="1.3" filter="url(#shd)"/>
-<text x="1230.0" y="414.0" font-size="12.5" text-anchor="middle" fill="#111" font-weight="bold" dominant-baseline="middle">Dadda tree</text>
-<text x="1230.0" y="431.0" font-size="10.5" text-anchor="middle" fill="#555" font-weight="normal" dominant-baseline="middle">7 rows → 2 · 4 levels · 41 FA + 27 HA</text>
-<polyline points="1190.0,454 1190.0,479" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#ah-222)"/>
-<polyline points="1270.0,454 1270.0,479" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#ah-222)"/>
-<rect x="1120.0" y="480" width="220" height="44" rx="6" fill="#eef2f7" stroke="#44546a" stroke-width="1.3" filter="url(#shd)"/>
-<text x="1230.0" y="494.0" font-size="12.5" text-anchor="middle" fill="#111" font-weight="bold" dominant-baseline="middle">Sklansky CPA</text>
-<text x="1230.0" y="511.0" font-size="10.5" text-anchor="middle" fill="#555" font-weight="normal" dominant-baseline="middle">32 b, 5 prefix levels</text>
-<polyline points="1230.0,524 1230.0,552" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#ah-222)"/>
-<text x="1238.0" y="540" font-size="11" text-anchor="start" fill="#444" font-weight="normal" dominant-baseline="middle">sum</text>
-<rect x="1105.0" y="554" width="250" height="40" rx="6" fill="#fff3cc" stroke="#9a7b1c" stroke-width="1.3" filter="url(#shd)"/>
-<text x="1230.0" y="574.0" font-size="12.5" text-anchor="middle" fill="#111" font-weight="bold" dominant-baseline="middle">acc ← v ? (l ? 0 : sum) : acc</text>
-<polyline points="1355.0,574 1390.0,574 1390.0,422 1341.0,422" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#ah-222)"/>
-<text x="1402.0" y="500" font-size="10.5" text-anchor="start" fill="#444" font-weight="normal" dominant-baseline="middle">acc row</text>
-<polyline points="1230.0,594 1230.0,629" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#ah-222)"/>
-<rect x="1105.0" y="630" width="250" height="40" rx="6" fill="#fdeedd" stroke="#d9711c" stroke-width="1.3" filter="url(#shd)"/>
-<text x="1230.0" y="650.0" font-size="12.5" text-anchor="middle" fill="#111" font-weight="bold" dominant-baseline="middle">sh ← (v ∧ l) ? sum : sh_in</text>
-<polyline points="1300.0,762 1300.0,671" fill="none" stroke="#d9711c" stroke-width="1.6" marker-end="url(#ah-d9711c)" stroke-dasharray="5,3"/>
-<text x="1308.0" y="750" font-size="11" text-anchor="start" fill="#d9711c" font-weight="normal" dominant-baseline="middle">sh_in (from below)</text>
-<polyline points="1355.0,650 1412,650 1412,118" fill="none" stroke="#d9711c" stroke-width="1.6" marker-end="url(#ah-d9711c)" stroke-dasharray="5,3"/>
-<text x="1406" y="130" font-size="11" text-anchor="end" fill="#d9711c" font-weight="normal" dominant-baseline="middle">sh_out</text>
-<text x="1230.0" y="720" font-size="11.5" text-anchor="middle" fill="#555" font-weight="normal" dominant-baseline="middle">85 flip-flops per PE</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 910" width="1500" height="910" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', 'Noto Serif CJK SC', serif"><defs><marker id="ah-9eaac0-15" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="3" refY="5" markerWidth="15" markerHeight="15" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9eaac0"/></marker><marker id="ah-e8893a-12" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="3" refY="5" markerWidth="12" markerHeight="12" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e8893a"/></marker><marker id="ah-2b3a55-12" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="3" refY="5" markerWidth="12" markerHeight="12" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b3a55"/></marker><marker id="ah-9eaac0-14" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="3" refY="5" markerWidth="14" markerHeight="14" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9eaac0"/></marker><marker id="ah-e8893a-10" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="3" refY="5" markerWidth="10.5" markerHeight="10.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e8893a"/></marker><marker id="ah-2b3a55-10" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="3" refY="5" markerWidth="10.0" markerHeight="10.0" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b3a55"/></marker><marker id="ah-000000-10" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="3" refY="5" markerWidth="10.0" markerHeight="10.0" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#000000"/></marker></defs><rect width="100%" height="100%" fill="#ffffff"/>
+<polyline points="30.0,26.0 75.5,26.0" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-15)"/>
+<text x="96" y="27" font-size="17" text-anchor="start" fill="#000000" font-weight="bold" dominant-baseline="middle">Operand Path</text>
+<polyline points="270.0,26.0 317.6,26.0" fill="none" stroke="#e8893a" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#ah-e8893a-12)"/>
+<text x="336" y="27" font-size="17" text-anchor="start" fill="#000000" font-weight="bold" dominant-baseline="middle">Result Chain</text>
+<polyline points="500.0,26.0 547.6,26.0" fill="none" stroke="#2b3a55" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah-2b3a55-12)" stroke-dasharray="6,4"/>
+<text x="566" y="27" font-size="17" text-anchor="start" fill="#000000" font-weight="bold" dominant-baseline="middle">Control Path</text>
+<rect x="740" y="16" width="20" height="20" rx="0" fill="#aab0ef" stroke="#000000" stroke-width="1.4"/>
+<text x="768" y="27" font-size="17" text-anchor="start" fill="#000000" font-weight="bold" dominant-baseline="middle">A Element</text>
+<rect x="900" y="16" width="20" height="20" rx="0" fill="#c5e0a5" stroke="#000000" stroke-width="1.4"/>
+<text x="928" y="27" font-size="17" text-anchor="start" fill="#000000" font-weight="bold" dominant-baseline="middle">B Element</text>
+<rect x="1060" y="16" width="20" height="20" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+<text x="1088" y="27" font-size="17" text-anchor="start" fill="#000000" font-weight="bold" dominant-baseline="middle">Skew Slot (1-cycle delay)</text>
+<rect x="20" y="62" width="960" height="836" rx="12" fill="#ececec" stroke="#555555" stroke-width="1.6" stroke-dasharray="8,5"/>
+<text x="34" y="84" font-size="18" text-anchor="start" fill="#000000" font-weight="bold" dominant-baseline="middle">(a)</text>
+<text x="36" y="874" font-size="24" text-anchor="start" fill="#000000" font-weight="bold" dominant-baseline="middle">Systolic Array</text>
+<rect x="460" y="110" width="402" height="38" rx="0" fill="#fbe4a6" stroke="#000000" stroke-width="1.6"/>
+<text x="661.0" y="130" font-size="17" text-anchor="middle" fill="#000000" font-weight="bold" dominant-baseline="middle">Output Ports: out_data[j], out_valid[j]</text>
+<rect x="479.0" y="350" width="26" height="26" rx="0" fill="#c5e0a5" stroke="#000000" stroke-width="1.3"/>
+<text x="492.0" y="363.0" font-size="15" text-anchor="middle" fill="#000000" font-weight="normal" dominant-baseline="middle">b<tspan baseline-shift="sub" font-size="10.5">00</tspan></text>
+<rect x="479.0" y="320" width="26" height="26" rx="0" fill="#c5e0a5" stroke="#000000" stroke-width="1.3"/>
+<text x="492.0" y="333.0" font-size="15" text-anchor="middle" fill="#000000" font-weight="normal" dominant-baseline="middle">b<tspan baseline-shift="sub" font-size="10.5">10</tspan></text>
+<rect x="479.0" y="290" width="26" height="26" rx="0" fill="#c5e0a5" stroke="#000000" stroke-width="1.3"/>
+<text x="492.0" y="303.0" font-size="15" text-anchor="middle" fill="#000000" font-weight="normal" dominant-baseline="middle">b<tspan baseline-shift="sub" font-size="10.5">20</tspan></text>
+<rect x="479.0" y="260" width="26" height="26" rx="0" fill="#c5e0a5" stroke="#000000" stroke-width="1.3"/>
+<text x="492.0" y="273.0" font-size="15" text-anchor="middle" fill="#000000" font-weight="normal" dominant-baseline="middle">b<tspan baseline-shift="sub" font-size="10.5">30</tspan></text>
+<polyline points="492.0,378.0 492.0,400.2" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<polyline points="524.0,410.0 524.0,155.3" fill="none" stroke="#e8893a" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#ah-e8893a-10)"/>
+<rect x="583.0" y="350" width="26" height="26" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<rect x="583.0" y="320" width="26" height="26" rx="0" fill="#c5e0a5" stroke="#000000" stroke-width="1.3"/>
+<text x="596.0" y="333.0" font-size="15" text-anchor="middle" fill="#000000" font-weight="normal" dominant-baseline="middle">b<tspan baseline-shift="sub" font-size="10.5">01</tspan></text>
+<rect x="583.0" y="290" width="26" height="26" rx="0" fill="#c5e0a5" stroke="#000000" stroke-width="1.3"/>
+<text x="596.0" y="303.0" font-size="15" text-anchor="middle" fill="#000000" font-weight="normal" dominant-baseline="middle">b<tspan baseline-shift="sub" font-size="10.5">11</tspan></text>
+<rect x="583.0" y="260" width="26" height="26" rx="0" fill="#c5e0a5" stroke="#000000" stroke-width="1.3"/>
+<text x="596.0" y="273.0" font-size="15" text-anchor="middle" fill="#000000" font-weight="normal" dominant-baseline="middle">b<tspan baseline-shift="sub" font-size="10.5">21</tspan></text>
+<rect x="583.0" y="230" width="26" height="26" rx="0" fill="#c5e0a5" stroke="#000000" stroke-width="1.3"/>
+<text x="596.0" y="243.0" font-size="15" text-anchor="middle" fill="#000000" font-weight="normal" dominant-baseline="middle">b<tspan baseline-shift="sub" font-size="10.5">31</tspan></text>
+<polyline points="596.0,378.0 596.0,400.2" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<polyline points="628.0,410.0 628.0,155.3" fill="none" stroke="#e8893a" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#ah-e8893a-10)"/>
+<rect x="687.0" y="350" width="26" height="26" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<rect x="687.0" y="320" width="26" height="26" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<rect x="687.0" y="290" width="26" height="26" rx="0" fill="#c5e0a5" stroke="#000000" stroke-width="1.3"/>
+<text x="700.0" y="303.0" font-size="15" text-anchor="middle" fill="#000000" font-weight="normal" dominant-baseline="middle">b<tspan baseline-shift="sub" font-size="10.5">02</tspan></text>
+<rect x="687.0" y="260" width="26" height="26" rx="0" fill="#c5e0a5" stroke="#000000" stroke-width="1.3"/>
+<text x="700.0" y="273.0" font-size="15" text-anchor="middle" fill="#000000" font-weight="normal" dominant-baseline="middle">b<tspan baseline-shift="sub" font-size="10.5">12</tspan></text>
+<rect x="687.0" y="230" width="26" height="26" rx="0" fill="#c5e0a5" stroke="#000000" stroke-width="1.3"/>
+<text x="700.0" y="243.0" font-size="15" text-anchor="middle" fill="#000000" font-weight="normal" dominant-baseline="middle">b<tspan baseline-shift="sub" font-size="10.5">22</tspan></text>
+<rect x="687.0" y="200" width="26" height="26" rx="0" fill="#c5e0a5" stroke="#000000" stroke-width="1.3"/>
+<text x="700.0" y="213.0" font-size="15" text-anchor="middle" fill="#000000" font-weight="normal" dominant-baseline="middle">b<tspan baseline-shift="sub" font-size="10.5">32</tspan></text>
+<polyline points="700.0,378.0 700.0,400.2" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<polyline points="732.0,410.0 732.0,155.3" fill="none" stroke="#e8893a" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#ah-e8893a-10)"/>
+<rect x="791.0" y="350" width="26" height="26" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<rect x="791.0" y="320" width="26" height="26" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<rect x="791.0" y="290" width="26" height="26" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<rect x="791.0" y="260" width="26" height="26" rx="0" fill="#c5e0a5" stroke="#000000" stroke-width="1.3"/>
+<text x="804.0" y="273.0" font-size="15" text-anchor="middle" fill="#000000" font-weight="normal" dominant-baseline="middle">b<tspan baseline-shift="sub" font-size="10.5">03</tspan></text>
+<rect x="791.0" y="230" width="26" height="26" rx="0" fill="#c5e0a5" stroke="#000000" stroke-width="1.3"/>
+<text x="804.0" y="243.0" font-size="15" text-anchor="middle" fill="#000000" font-weight="normal" dominant-baseline="middle">b<tspan baseline-shift="sub" font-size="10.5">13</tspan></text>
+<rect x="791.0" y="200" width="26" height="26" rx="0" fill="#c5e0a5" stroke="#000000" stroke-width="1.3"/>
+<text x="804.0" y="213.0" font-size="15" text-anchor="middle" fill="#000000" font-weight="normal" dominant-baseline="middle">b<tspan baseline-shift="sub" font-size="10.5">23</tspan></text>
+<rect x="791.0" y="170" width="26" height="26" rx="0" fill="#c5e0a5" stroke="#000000" stroke-width="1.3"/>
+<text x="804.0" y="183.0" font-size="15" text-anchor="middle" fill="#000000" font-weight="normal" dominant-baseline="middle">b<tspan baseline-shift="sub" font-size="10.5">33</tspan></text>
+<polyline points="804.0,378.0 804.0,400.2" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<polyline points="836.0,410.0 836.0,155.3" fill="none" stroke="#e8893a" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#ah-e8893a-10)"/>
+<text x="448" y="250" font-size="18" text-anchor="end" fill="#000000" font-weight="bold" dominant-baseline="middle">B Tile (K×N)</text>
+<text x="448" y="274" font-size="15" text-anchor="end" fill="#000000" font-weight="normal" dominant-baseline="middle">column j skewed by j cycles</text>
+<rect x="410" y="432.0" width="26" height="26" rx="0" fill="#aab0ef" stroke="#000000" stroke-width="1.3"/>
+<text x="423.0" y="445.0" font-size="15" text-anchor="middle" fill="#000000" font-weight="normal" dominant-baseline="middle">a<tspan baseline-shift="sub" font-size="10.5">00</tspan></text>
+<rect x="380" y="432.0" width="26" height="26" rx="0" fill="#aab0ef" stroke="#000000" stroke-width="1.3"/>
+<text x="393.0" y="445.0" font-size="15" text-anchor="middle" fill="#000000" font-weight="normal" dominant-baseline="middle">a<tspan baseline-shift="sub" font-size="10.5">01</tspan></text>
+<rect x="350" y="432.0" width="26" height="26" rx="0" fill="#aab0ef" stroke="#000000" stroke-width="1.3"/>
+<text x="363.0" y="445.0" font-size="15" text-anchor="middle" fill="#000000" font-weight="normal" dominant-baseline="middle">a<tspan baseline-shift="sub" font-size="10.5">02</tspan></text>
+<rect x="320" y="432.0" width="26" height="26" rx="0" fill="#aab0ef" stroke="#000000" stroke-width="1.3"/>
+<text x="333.0" y="445.0" font-size="15" text-anchor="middle" fill="#000000" font-weight="normal" dominant-baseline="middle">a<tspan baseline-shift="sub" font-size="10.5">03</tspan></text>
+<polyline points="438.0,445.0 460.2,445.0" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<rect x="410" y="536.0" width="26" height="26" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<rect x="380" y="536.0" width="26" height="26" rx="0" fill="#aab0ef" stroke="#000000" stroke-width="1.3"/>
+<text x="393.0" y="549.0" font-size="15" text-anchor="middle" fill="#000000" font-weight="normal" dominant-baseline="middle">a<tspan baseline-shift="sub" font-size="10.5">10</tspan></text>
+<rect x="350" y="536.0" width="26" height="26" rx="0" fill="#aab0ef" stroke="#000000" stroke-width="1.3"/>
+<text x="363.0" y="549.0" font-size="15" text-anchor="middle" fill="#000000" font-weight="normal" dominant-baseline="middle">a<tspan baseline-shift="sub" font-size="10.5">11</tspan></text>
+<rect x="320" y="536.0" width="26" height="26" rx="0" fill="#aab0ef" stroke="#000000" stroke-width="1.3"/>
+<text x="333.0" y="549.0" font-size="15" text-anchor="middle" fill="#000000" font-weight="normal" dominant-baseline="middle">a<tspan baseline-shift="sub" font-size="10.5">12</tspan></text>
+<rect x="290" y="536.0" width="26" height="26" rx="0" fill="#aab0ef" stroke="#000000" stroke-width="1.3"/>
+<text x="303.0" y="549.0" font-size="15" text-anchor="middle" fill="#000000" font-weight="normal" dominant-baseline="middle">a<tspan baseline-shift="sub" font-size="10.5">13</tspan></text>
+<polyline points="438.0,549.0 460.2,549.0" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<rect x="410" y="640.0" width="26" height="26" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<rect x="380" y="640.0" width="26" height="26" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<rect x="350" y="640.0" width="26" height="26" rx="0" fill="#aab0ef" stroke="#000000" stroke-width="1.3"/>
+<text x="363.0" y="653.0" font-size="15" text-anchor="middle" fill="#000000" font-weight="normal" dominant-baseline="middle">a<tspan baseline-shift="sub" font-size="10.5">20</tspan></text>
+<rect x="320" y="640.0" width="26" height="26" rx="0" fill="#aab0ef" stroke="#000000" stroke-width="1.3"/>
+<text x="333.0" y="653.0" font-size="15" text-anchor="middle" fill="#000000" font-weight="normal" dominant-baseline="middle">a<tspan baseline-shift="sub" font-size="10.5">21</tspan></text>
+<rect x="290" y="640.0" width="26" height="26" rx="0" fill="#aab0ef" stroke="#000000" stroke-width="1.3"/>
+<text x="303.0" y="653.0" font-size="15" text-anchor="middle" fill="#000000" font-weight="normal" dominant-baseline="middle">a<tspan baseline-shift="sub" font-size="10.5">22</tspan></text>
+<rect x="260" y="640.0" width="26" height="26" rx="0" fill="#aab0ef" stroke="#000000" stroke-width="1.3"/>
+<text x="273.0" y="653.0" font-size="15" text-anchor="middle" fill="#000000" font-weight="normal" dominant-baseline="middle">a<tspan baseline-shift="sub" font-size="10.5">23</tspan></text>
+<polyline points="438.0,653.0 460.2,653.0" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<rect x="410" y="744.0" width="26" height="26" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<rect x="380" y="744.0" width="26" height="26" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<rect x="350" y="744.0" width="26" height="26" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<rect x="320" y="744.0" width="26" height="26" rx="0" fill="#aab0ef" stroke="#000000" stroke-width="1.3"/>
+<text x="333.0" y="757.0" font-size="15" text-anchor="middle" fill="#000000" font-weight="normal" dominant-baseline="middle">a<tspan baseline-shift="sub" font-size="10.5">30</tspan></text>
+<rect x="290" y="744.0" width="26" height="26" rx="0" fill="#aab0ef" stroke="#000000" stroke-width="1.3"/>
+<text x="303.0" y="757.0" font-size="15" text-anchor="middle" fill="#000000" font-weight="normal" dominant-baseline="middle">a<tspan baseline-shift="sub" font-size="10.5">31</tspan></text>
+<rect x="260" y="744.0" width="26" height="26" rx="0" fill="#aab0ef" stroke="#000000" stroke-width="1.3"/>
+<text x="273.0" y="757.0" font-size="15" text-anchor="middle" fill="#000000" font-weight="normal" dominant-baseline="middle">a<tspan baseline-shift="sub" font-size="10.5">32</tspan></text>
+<rect x="230" y="744.0" width="26" height="26" rx="0" fill="#aab0ef" stroke="#000000" stroke-width="1.3"/>
+<text x="243.0" y="757.0" font-size="15" text-anchor="middle" fill="#000000" font-weight="normal" dominant-baseline="middle">a<tspan baseline-shift="sub" font-size="10.5">33</tspan></text>
+<polyline points="438.0,757.0 460.2,757.0" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<path d="M230,776.0 Q230,782.0 242,782.0 L276.0,782.0 Q288.0,782.0 288.0,788.0 Q288.0,782.0 300.0,782.0 L334,782.0 Q346,782.0 346,776.0" fill="none" stroke="#000000" stroke-width="1.5"/>
+<text x="288.0" y="803" font-size="15" text-anchor="middle" fill="#000000" font-weight="normal" dominant-baseline="middle">K beats</text>
+<text x="230" y="826" font-size="18" text-anchor="start" fill="#000000" font-weight="bold" dominant-baseline="middle">A Tile (N×K)</text>
+<text x="230" y="850" font-size="15" text-anchor="start" fill="#000000" font-weight="normal" dominant-baseline="middle">row i skewed by i cycles</text>
+<rect x="448" y="388" width="432" height="432" rx="0" fill="#a9d8f0" stroke="#000000" stroke-width="1.6"/>
+<rect x="470" y="410" width="70" height="70" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.8"/>
+<text x="505.0" y="445.0" font-size="20" text-anchor="middle" fill="#000000" font-weight="bold" dominant-baseline="middle">PE<tspan baseline-shift="sub" font-size="14.0">00</tspan></text>
+<polyline points="540.0,445.0 564.2,445.0" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<polyline points="492.0,480.0 492.0,504.2" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<polyline points="524.0,514.0 524.0,487.4" fill="none" stroke="#e8893a" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#ah-e8893a-10)"/>
+<rect x="574" y="410" width="70" height="70" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.8"/>
+<text x="609.0" y="445.0" font-size="20" text-anchor="middle" fill="#000000" font-weight="bold" dominant-baseline="middle">PE<tspan baseline-shift="sub" font-size="14.0">01</tspan></text>
+<polyline points="644.0,445.0 668.2,445.0" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<polyline points="596.0,480.0 596.0,504.2" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<polyline points="628.0,514.0 628.0,487.4" fill="none" stroke="#e8893a" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#ah-e8893a-10)"/>
+<rect x="678" y="410" width="70" height="70" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.8"/>
+<text x="713.0" y="445.0" font-size="20" text-anchor="middle" fill="#000000" font-weight="bold" dominant-baseline="middle">PE<tspan baseline-shift="sub" font-size="14.0">02</tspan></text>
+<polyline points="748.0,445.0 772.2,445.0" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<polyline points="700.0,480.0 700.0,504.2" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<polyline points="732.0,514.0 732.0,487.4" fill="none" stroke="#e8893a" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#ah-e8893a-10)"/>
+<rect x="782" y="410" width="70" height="70" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.8"/>
+<text x="817.0" y="445.0" font-size="20" text-anchor="middle" fill="#000000" font-weight="bold" dominant-baseline="middle">PE<tspan baseline-shift="sub" font-size="14.0">03</tspan></text>
+<polyline points="804.0,480.0 804.0,504.2" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<polyline points="836.0,514.0 836.0,487.4" fill="none" stroke="#e8893a" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#ah-e8893a-10)"/>
+<polyline points="852.0,445.0 866.2,445.0" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<polyline points="492.0,792.0 492.0,806.2" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<rect x="470" y="514" width="70" height="70" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.8"/>
+<text x="505.0" y="549.0" font-size="20" text-anchor="middle" fill="#000000" font-weight="bold" dominant-baseline="middle">PE<tspan baseline-shift="sub" font-size="14.0">10</tspan></text>
+<polyline points="540.0,549.0 564.2,549.0" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<polyline points="492.0,584.0 492.0,608.2" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<polyline points="524.0,618.0 524.0,591.4" fill="none" stroke="#e8893a" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#ah-e8893a-10)"/>
+<rect x="574" y="514" width="70" height="70" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.8"/>
+<text x="609.0" y="549.0" font-size="20" text-anchor="middle" fill="#000000" font-weight="bold" dominant-baseline="middle">PE<tspan baseline-shift="sub" font-size="14.0">11</tspan></text>
+<polyline points="644.0,549.0 668.2,549.0" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<polyline points="596.0,584.0 596.0,608.2" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<polyline points="628.0,618.0 628.0,591.4" fill="none" stroke="#e8893a" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#ah-e8893a-10)"/>
+<rect x="678" y="514" width="70" height="70" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.8"/>
+<text x="713.0" y="549.0" font-size="20" text-anchor="middle" fill="#000000" font-weight="bold" dominant-baseline="middle">PE<tspan baseline-shift="sub" font-size="14.0">12</tspan></text>
+<polyline points="748.0,549.0 772.2,549.0" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<polyline points="700.0,584.0 700.0,608.2" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<polyline points="732.0,618.0 732.0,591.4" fill="none" stroke="#e8893a" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#ah-e8893a-10)"/>
+<rect x="782" y="514" width="70" height="70" rx="0" fill="#fbe4a6" stroke="#000000" stroke-width="2.2"/>
+<text x="817.0" y="549.0" font-size="20" text-anchor="middle" fill="#000000" font-weight="bold" dominant-baseline="middle">PE<tspan baseline-shift="sub" font-size="14.0">13</tspan></text>
+<polyline points="804.0,584.0 804.0,608.2" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<polyline points="836.0,618.0 836.0,591.4" fill="none" stroke="#e8893a" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#ah-e8893a-10)"/>
+<polyline points="852.0,549.0 866.2,549.0" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<polyline points="596.0,792.0 596.0,806.2" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<rect x="470" y="618" width="70" height="70" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.8"/>
+<text x="505.0" y="653.0" font-size="20" text-anchor="middle" fill="#000000" font-weight="bold" dominant-baseline="middle">PE<tspan baseline-shift="sub" font-size="14.0">20</tspan></text>
+<polyline points="540.0,653.0 564.2,653.0" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<polyline points="492.0,688.0 492.0,712.2" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<polyline points="524.0,722.0 524.0,695.4" fill="none" stroke="#e8893a" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#ah-e8893a-10)"/>
+<rect x="574" y="618" width="70" height="70" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.8"/>
+<text x="609.0" y="653.0" font-size="20" text-anchor="middle" fill="#000000" font-weight="bold" dominant-baseline="middle">PE<tspan baseline-shift="sub" font-size="14.0">21</tspan></text>
+<polyline points="644.0,653.0 668.2,653.0" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<polyline points="596.0,688.0 596.0,712.2" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<polyline points="628.0,722.0 628.0,695.4" fill="none" stroke="#e8893a" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#ah-e8893a-10)"/>
+<rect x="678" y="618" width="70" height="70" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.8"/>
+<text x="713.0" y="653.0" font-size="20" text-anchor="middle" fill="#000000" font-weight="bold" dominant-baseline="middle">PE<tspan baseline-shift="sub" font-size="14.0">22</tspan></text>
+<polyline points="748.0,653.0 772.2,653.0" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<polyline points="700.0,688.0 700.0,712.2" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<polyline points="732.0,722.0 732.0,695.4" fill="none" stroke="#e8893a" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#ah-e8893a-10)"/>
+<rect x="782" y="618" width="70" height="70" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.8"/>
+<text x="817.0" y="653.0" font-size="20" text-anchor="middle" fill="#000000" font-weight="bold" dominant-baseline="middle">PE<tspan baseline-shift="sub" font-size="14.0">23</tspan></text>
+<polyline points="804.0,688.0 804.0,712.2" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<polyline points="836.0,722.0 836.0,695.4" fill="none" stroke="#e8893a" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#ah-e8893a-10)"/>
+<polyline points="852.0,653.0 866.2,653.0" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<polyline points="700.0,792.0 700.0,806.2" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<rect x="470" y="722" width="70" height="70" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.8"/>
+<text x="505.0" y="757.0" font-size="20" text-anchor="middle" fill="#000000" font-weight="bold" dominant-baseline="middle">PE<tspan baseline-shift="sub" font-size="14.0">30</tspan></text>
+<polyline points="540.0,757.0 564.2,757.0" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<rect x="574" y="722" width="70" height="70" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.8"/>
+<text x="609.0" y="757.0" font-size="20" text-anchor="middle" fill="#000000" font-weight="bold" dominant-baseline="middle">PE<tspan baseline-shift="sub" font-size="14.0">31</tspan></text>
+<polyline points="644.0,757.0 668.2,757.0" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<rect x="678" y="722" width="70" height="70" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.8"/>
+<text x="713.0" y="757.0" font-size="20" text-anchor="middle" fill="#000000" font-weight="bold" dominant-baseline="middle">PE<tspan baseline-shift="sub" font-size="14.0">32</tspan></text>
+<polyline points="748.0,757.0 772.2,757.0" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<rect x="782" y="722" width="70" height="70" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.8"/>
+<text x="817.0" y="757.0" font-size="20" text-anchor="middle" fill="#000000" font-weight="bold" dominant-baseline="middle">PE<tspan baseline-shift="sub" font-size="14.0">33</tspan></text>
+<polyline points="852.0,757.0 866.2,757.0" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<polyline points="804.0,792.0 804.0,806.2" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<text x="661.0" y="846" font-size="17" text-anchor="middle" fill="#000000" font-weight="bold" dominant-baseline="middle">N×N PE Array (4×4 shown; N = 8, 16 implemented)</text>
+<rect x="44" y="100" width="250" height="52" rx="3" fill="#7f7f7f" stroke="#000000" stroke-width="1.4"/>
+<text x="169.0" y="126.0" font-size="18" text-anchor="middle" fill="#fff" font-weight="bold" dominant-baseline="middle">Tile Controller</text>
+<rect x="44" y="152" width="250" height="52" rx="0" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+<text x="169" y="168" font-size="15" text-anchor="middle" fill="#000000" font-weight="normal" dominant-baseline="middle">in_ready = ¬(in_valid ∧ in_last</text>
+<text x="169" y="188" font-size="15" text-anchor="middle" fill="#000000" font-weight="normal" dominant-baseline="middle">∧ gap &lt; 2N−1)</text>
+<polyline points="270.0,204.0 270.0,372.0 458.0,372.0 458.0,434.0" fill="none" stroke="#2b3a55" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah-2b3a55-10)" stroke-dasharray="6,4"/>
+<text x="280" y="360" font-size="15" text-anchor="start" fill="#2b3a55" font-weight="bold" dominant-baseline="middle">v, l: travel with a</text>
+<line x1="852" y1="514" x2="1000" y2="102" stroke="#000000" stroke-width="1.2" stroke-dasharray="5,4"/>
+<line x1="852" y1="584" x2="1000" y2="858" stroke="#000000" stroke-width="1.2" stroke-dasharray="5,4"/>
+<rect x="1000" y="62" width="480" height="836" rx="12" fill="#ececec" stroke="#555555" stroke-width="1.6" stroke-dasharray="8,5"/>
+<text x="1014" y="84" font-size="18" text-anchor="start" fill="#000000" font-weight="bold" dominant-baseline="middle">(b)</text>
+<text x="1195" y="874" font-size="24" text-anchor="middle" fill="#000000" font-weight="bold" dominant-baseline="middle">Processing Element</text>
+<polyline points="1180.0,40.0 1180.0,90.2" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<text x="1190" y="80" font-size="15" text-anchor="start" fill="#000000" font-weight="bold" dominant-baseline="middle">b_in</text>
+<rect x="1150" y="100" width="60" height="30" rx="0" fill="#fbe4a6" stroke="#000000" stroke-width="1.6"/>
+<polyline points="1150,120 1157,125 1150,130" fill="none" stroke="#000000" stroke-width="1.3"/>
+<text x="1180.0" y="115.0" font-size="15" text-anchor="middle" fill="#000000" font-weight="bold" dominant-baseline="middle">b_q</text>
+<polyline points="1150.0,115.0 1050.0,115.0 1050.0,888.2" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<text x="1058" y="846" font-size="15" text-anchor="start" fill="#000000" font-weight="bold" dominant-baseline="middle">b_out</text>
+<polyline points="986.0,175.0 1070.2,175.0" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<text x="1004" y="158" font-size="15" text-anchor="start" fill="#000000" font-weight="bold" dominant-baseline="middle">a_in</text>
+<rect x="1080" y="160" width="60" height="30" rx="0" fill="#fbe4a6" stroke="#000000" stroke-width="1.6"/>
+<polyline points="1080,180 1087,185 1080,190" fill="none" stroke="#000000" stroke-width="1.3"/>
+<text x="1110.0" y="175.0" font-size="15" text-anchor="middle" fill="#000000" font-weight="bold" dominant-baseline="middle">a_q</text>
+<polyline points="1140.0,175.0 1484.2,175.0" fill="none" stroke="#9eaac0" stroke-width="5" stroke-linejoin="round" marker-end="url(#ah-9eaac0-14)"/>
+<text x="1440" y="158" font-size="15" text-anchor="end" fill="#000000" font-weight="bold" dominant-baseline="middle">a_out</text>
+<polyline points="1180.0,130.0 1180.0,205.0" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah-000000-10)"/>
+<rect x="1140" y="212" width="240" height="50" rx="3" fill="#7f7f7f" stroke="#000000" stroke-width="1.4"/>
+<text x="1260.0" y="228.0" font-size="16" text-anchor="middle" fill="#fff" font-weight="bold" dominant-baseline="middle">Booth Encoder</text>
+<text x="1260.0" y="248.0" font-size="13" text-anchor="middle" fill="#fff" font-weight="normal" dominant-baseline="middle">radix-4, 5 digits</text>
+<polyline points="1100.0,190.0 1100.0,319.0 1133.0,319.0" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah-000000-10)"/>
+<polyline points="1260.0,262.0 1260.0,287.0" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah-000000-10)"/>
+<rect x="1140" y="294" width="240" height="50" rx="3" fill="#7f7f7f" stroke="#000000" stroke-width="1.4"/>
+<text x="1260.0" y="310.0" font-size="16" text-anchor="middle" fill="#fff" font-weight="bold" dominant-baseline="middle">Partial Products</text>
+<text x="1260.0" y="330.0" font-size="13" text-anchor="middle" fill="#fff" font-weight="normal" dominant-baseline="middle">5 × 10 b + neg bits</text>
+<polyline points="1260.0,344.0 1260.0,369.0" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah-000000-10)"/>
+<rect x="1140" y="376" width="240" height="76" rx="3" fill="#7f7f7f" stroke="#000000" stroke-width="1.4"/>
+<text x="1260.0" y="414.0" font-size="16" text-anchor="middle" fill="#fff" font-weight="bold" dominant-baseline="middle"></text>
+<text x="1260" y="396" font-size="16" text-anchor="middle" fill="#fff" font-weight="bold" dominant-baseline="middle">Dadda Tree</text>
+<text x="1260" y="418" font-size="13" text-anchor="middle" fill="#fff" font-weight="normal" dominant-baseline="middle">7 rows → 2, 4 levels</text>
+<text x="1260" y="436" font-size="13" text-anchor="middle" fill="#fff" font-weight="normal" dominant-baseline="middle">41 FA + 27 HA</text>
+<polyline points="1080.0,414.0 1133.0,414.0" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah-000000-10)"/>
+<text x="1078" y="400" font-size="14" text-anchor="start" fill="#000000" font-weight="normal" dominant-baseline="middle">const</text>
+<polyline points="1220.0,452.0 1220.0,477.0" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah-000000-10)"/>
+<polyline points="1300.0,452.0 1300.0,477.0" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah-000000-10)"/>
+<rect x="1140" y="484" width="240" height="50" rx="3" fill="#7f7f7f" stroke="#000000" stroke-width="1.4"/>
+<text x="1260.0" y="500.0" font-size="16" text-anchor="middle" fill="#fff" font-weight="bold" dominant-baseline="middle">Sklansky CPA</text>
+<text x="1260.0" y="520.0" font-size="13" text-anchor="middle" fill="#fff" font-weight="normal" dominant-baseline="middle">32 b, 5 prefix levels</text>
+<rect x="1200" y="570" width="180" height="36" rx="0" fill="#fbe4a6" stroke="#000000" stroke-width="1.6"/>
+<polyline points="1200,596 1207,601 1200,606" fill="none" stroke="#000000" stroke-width="1.3"/>
+<text x="1290.0" y="588.0" font-size="15" text-anchor="middle" fill="#000000" font-weight="bold" dominant-baseline="middle">acc (32 b)</text>
+<polyline points="1290.0,534.0 1290.0,563.0" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah-000000-10)"/>
+<polyline points="1380.0,588.0 1420.0,588.0 1420.0,414.0 1387.0,414.0" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah-000000-10)"/>
+<polyline points="1170.0,534.0 1170.0,647.0" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah-000000-10)"/>
+<text x="1162" y="556" font-size="14" text-anchor="end" fill="#000000" font-weight="normal" dominant-baseline="middle">sum</text>
+<rect x="1140" y="654" width="240" height="36" rx="0" fill="#f3c79a" stroke="#000000" stroke-width="1.6"/>
+<polyline points="1140,680 1147,685 1140,690" fill="none" stroke="#000000" stroke-width="1.3"/>
+<text x="1260.0" y="672.0" font-size="15" text-anchor="middle" fill="#000000" font-weight="bold" dominant-baseline="middle">sh (33 b)</text>
+<polyline points="1340.0,898.0 1340.0,697.4" fill="none" stroke="#e8893a" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#ah-e8893a-10)"/>
+<text x="1348" y="846" font-size="15" text-anchor="start" fill="#000000" font-weight="bold" dominant-baseline="middle">sh_in</text>
+<polyline points="1380.0,672.0 1450.0,672.0 1450.0,47.4" fill="none" stroke="#e8893a" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#ah-e8893a-10)"/>
+<text x="1442" y="120" font-size="15" text-anchor="end" fill="#000000" font-weight="bold" dominant-baseline="middle">sh_out</text>
+<text x="1066" y="730" font-size="15" text-anchor="start" fill="#000000" font-weight="normal" font-style="italic" dominant-baseline="middle">acc ← v ? (l ? 0 : sum) : acc</text>
+<text x="1066" y="754" font-size="15" text-anchor="start" fill="#000000" font-weight="normal" font-style="italic" dominant-baseline="middle">sh ← (v ∧ l) ? sum : sh_in</text>
+<text x="1066" y="788" font-size="15" text-anchor="start" fill="#000000" font-weight="normal" dominant-baseline="middle">85 flip-flops per PE</text>
 </svg>
