@@ -7,15 +7,15 @@
 #   3. RTL with an injected clock-gating bug (the sh clock enable misses sh_v_in, so a
 #      result shifting up from below is dropped) vs the synthesized netlist: must FAIL
 #
-#   [VARIANT=n8_t1p2_v2] [TAG=s6-v2] [N=8] formal/run_lec_top.sh
+#   [VARIANT=n8_t1p2_v2] [TAG=01_最终版_V2_8x8与16x16] [N=8] formal/run_lec_top.sh
 set -uo pipefail
 cd "$(dirname "$0")/.."
 source /opt/eda-open/env.sh
 VARIANT=${VARIANT:-n8_t1p2_v2}
-TAG=${TAG:-s6-v2}
+TAG=${TAG:-01_最终版_V2_8x8与16x16}
 N=${N:-8}
 R=build/orfs/results/nangate45/sa_top/$VARIANT
-F=outputs/evidence/$TAG/formal
+F=outputs/evidence/$TAG/形式等价验证
 mkdir -p $F build/lec_top/rtl/pe
 export CHPARAM="N $N"
 sed 's/wire        sh_en = load | sh_v_in;/wire        sh_en = load;/' rtl/pe/sa_pe.v > build/lec_top/rtl/pe/sa_pe.v

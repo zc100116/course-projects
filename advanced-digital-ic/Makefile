@@ -1,7 +1,7 @@
 # Project entry points. Run on the EDA VM, normally through scripts/vm.sh:
 #
-#   scripts/vm.sh make sim   BENCH=mac_ref WAVES=1 TAG=s0-smoke
-#   scripts/vm.sh make pnr   DESIGN=mac_ref PLATFORM=nangate45 TAG=s0-smoke
+#   scripts/vm.sh make sim   BENCH=mac_ref WAVES=1 TAG=08_参考MAC流程测试
+#   scripts/vm.sh make pnr   DESIGN=mac_ref PLATFORM=nangate45 TAG=08_参考MAC流程测试
 #   scripts/vm.sh make index
 #
 # Evidence (logs, screenshots, reports, layout images) goes to outputs/evidence/$(TAG)/.
@@ -37,25 +37,27 @@ model-test:
 	$(PY) model/golden.py
 
 sim:
-	@mkdir -p $(EVID)/$(TAG)/sim
+	@mkdir -p $(EVID)/$(TAG)/仿真日志与波形
 	set -o pipefail; $(PY) tb/run.py $(BENCH) --sim $(SIM) $(if $(WAVES),--waves) \
 	    $(if $(TESTCASE),--testcase $(TESTCASE)) $(foreach p,$(PLUSARGS),--plusarg $(p)) \
-	    2>&1 | tee $(EVID)/$(TAG)/sim/$(BENCH)$(SUFFIX)_sim.log
-	$(PLOTPY) scripts/log2png.py $(EVID)/$(TAG)/sim/$(BENCH)$(SUFFIX)_sim.log \
-	    $(EVID)/$(TAG)/sim/$(BENCH)$(SUFFIX)_sim_log.png --title "cocotb simulation: $(BENCH)$(SUFFIX) ($(SIM))" \
+	    2>&1 | tee $(EVID)/$(TAG)/仿真日志与波形/$(BENCH)$(SUFFIX)_sim.log
+	$(PLOTPY) scripts/log2png.py $(EVID)/$(TAG)/仿真日志与波形/$(BENCH)$(SUFFIX)_sim.log \
+	    $(EVID)/$(TAG)/仿真日志与波形/$(BENCH)$(SUFFIX)_sim_log.png --title "cocotb simulation: $(BENCH)$(SUFFIX) ($(SIM))" \
 	    --from "Running tests|running .*test" --max-lines 60
 ifdef WAVES
-	$(PLOTPY) scripts/wave2png.py build/sim/$(BENCH) $(EVID)/$(TAG)/sim --top $(BENCH)
+	$(PLOTPY) scripts/wave2png.py build/sim/$(BENCH) $(EVID)/$(TAG)/仿真日志与波形 --top $(BENCH)
 endif
 
+pnr: PNR_DIR = $(shell python3 scripts/evidence_paths.py "$(PLATFORM)" "$(DESIGN)" "$(VARIANT)")
 pnr:
+	@test -n "$(PNR_DIR)"
 	@mkdir -p build/orfs
 	cd build/orfs && set -o pipefail && orfs-make \
 	    DESIGN_CONFIG=$(ROOT)/flow/$(PLATFORM)/$(DESIGN)/config.mk FLOW_VARIANT=$(VARIANT) $(ORFS_ARGS) \
 	    2>&1 | tee $(ROOT)/build/orfs/$(PLATFORM)_$(DESIGN)_$(VARIANT).log
 	scripts/collect_orfs.sh $(ROOT)/build/orfs $(PLATFORM) $(DESIGN) $(VARIANT) \
-	    $(EVID)/$(TAG)/pnr_$(PLATFORM)_$(DESIGN)_$(VARIANT)
-	cp -f build/orfs/$(PLATFORM)_$(DESIGN)_$(VARIANT).log $(EVID)/$(TAG)/pnr_$(PLATFORM)_$(DESIGN)_$(VARIANT)/logs/orfs_console.log
+	    $(EVID)/$(TAG)/$(PNR_DIR)
+	cp -f build/orfs/$(PLATFORM)_$(DESIGN)_$(VARIANT).log $(EVID)/$(TAG)/$(PNR_DIR)/运行日志/orfs_console.log
 
 index:
 	$(PY) scripts/evidence_index.py

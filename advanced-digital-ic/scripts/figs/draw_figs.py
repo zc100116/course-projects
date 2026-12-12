@@ -432,7 +432,7 @@ def fig_pe(out: pathlib.Path) -> None:
 
 # ---------------------------------------------------------------------- Dadda
 def fig_dadda(out: pathlib.Path) -> None:
-    st = json.loads((ROOT / "outputs/evidence/s2-pe/gen_stats.json").read_text())["trees"]["sa_tree_mac"]
+    st = json.loads((ROOT / "outputs/evidence/06_运算单元生成与穷举验证/gen_stats.json").read_text())["trees"]["sa_tree_mac"]
     H = st["heights"]
     cols = len(H[0])
     dx, dy, r = 22, 11, 4
