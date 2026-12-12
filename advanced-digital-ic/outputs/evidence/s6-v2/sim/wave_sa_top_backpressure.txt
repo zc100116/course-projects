@@ -1,0 +1,2 @@
+GTKWave screenshot of sa_top.fst, 725-1065 ns
+K = 1..4 tiles back to back: in_ready drops while the last beat would end an even distance <= 2N-2 after an earlier tile; the valid bits walk up the result chain

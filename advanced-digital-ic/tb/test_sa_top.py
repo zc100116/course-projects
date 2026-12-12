@@ -2,11 +2,14 @@
 
 Driver : streams tiles beat by beat (column k of A + row k of B), optionally with
          random bubbles, honouring in_ready (sampled once the inputs have settled).
-Monitor: collects out_valid/out_data per column; within a tile column j delivers
-         rows 0..N-1 in order (spec 3.2 rule 5).
+Monitor: attributes every valid out_data[j] to (tile, row) by its output time; two
+         tiles may drain interleaved on alternate cycles (odd distance between
+         their last beats), each column still delivers a tile's rows in order.
 Checks : every result against model/golden.py, and every output time against the
          spec 3.3 formula  t_out = t_L + 2 + 2i + j  (cycles after the edge that
-         accepted the tile's last beat).
+         accepted the tile's last beat); every in_ready value against the exact
+         collision rule (a last beat is refused iff it would end an even number
+         d <= 2N-2 of cycles after an earlier last beat, spec 5.4).
 """
 from __future__ import annotations
 
@@ -27,12 +30,30 @@ CLK_NS = float(os.environ.get("SA_CLK_NS", "10"))
 ACC_W = 32
 
 
+def chain_conflict(ends: list[int], t: int, n: int) -> bool:
+    """True if a tile ending at cycle t would collide with one of the earlier ends."""
+    return any(0 < t - e <= 2 * n - 2 and (t - e) % 2 == 0 for e in ends)
+
+
+def model_ends(ks: list[int], n: int) -> list[int]:
+    """Cycle of each tile's last beat for a bubble-free stream (greedy controller)."""
+    ends: list[int] = []
+    t = 0
+    for k in ks:
+        t += k
+        while chain_conflict(ends, t, n):
+            t += 1
+        ends.append(t)
+    return ends
+
+
 class Tile:
     def __init__(self, a, b, sa: bool, sb: bool):
         self.a, self.b, self.sa, self.sb = a, b, sa, sb       # raw codes, A: N x K, B: K x N
         self.k = a.shape[1]
         self.expect = golden.to_unsigned(golden.matmul(a, b, sa, sb, ACC_W), ACC_W)
         self.t_last = None                                    # ns of the edge accepting the last beat
+        self.seen: set[tuple[int, int]] = set()               # (i, j) already delivered
 
 
 class Bench:
@@ -40,11 +61,11 @@ class Bench:
         self.dut = dut
         self.n = int(os.environ.get("SA_N", "8"))
         self.tiles: list[Tile] = []
-        self.col_ptr = [0] * self.n              # next (tile, row) index per column, flattened
         self.errors = 0
         self.timing_errors = 0
         self.results = 0
         self.stall_cycles = 0
+        self.ctl_errors = 0
         self.last_accepts: list[float] = []
 
     # ------------------------------------------------------------------ setup
@@ -90,6 +111,15 @@ class Bench:
                 d.in_a.value = self.pack(t.a[:, k])
                 d.in_b.value = self.pack(t.b[k, :])
                 await ReadOnly()
+                t_edge = round((now_ns() + CLK_NS / 2) / CLK_NS)
+                last = k == t.k - 1
+                ends = [round(x / CLK_NS) for x in self.last_accepts]
+                want = not (last and chain_conflict(ends, t_edge, self.n))
+                if int(d.in_ready.value) != int(want):
+                    self.ctl_errors += 1
+                    if self.ctl_errors < 10:
+                        d._log.error("in_ready=%d at cycle %d (last=%d), the collision rule says %d",
+                                     int(d.in_ready.value), t_edge, int(last), int(want))
                 if int(d.in_ready.value):
                     if k == t.k - 1:
                         t.t_last = now_ns() + CLK_NS / 2          # the next rising edge
@@ -103,6 +133,11 @@ class Bench:
 
     # ------------------------------------------------------------------ monitor
     async def monitor(self):
+        """Attribute every valid output by its time: C[i][j] of the tile whose last beat was
+        accepted at t_L appears on column j right after edge t_L + 2 + 2i + j (spec 3.3).
+        With odd distances between last beats two tiles drain at once, interleaved on
+        alternate cycles, so the time is the only (and an exact) way to tell them apart.
+        Exactly one candidate (tile, i) must match each valid output."""
         d = self.dut
         n = self.n
         while True:
@@ -118,32 +153,39 @@ class Bench:
             for j in range(n):
                 if not (ov >> j) & 1:
                     continue
+                cands = []
+                for ti in range(max(0, len(self.tiles) - 8), len(self.tiles)):   # <= 2 tiles in flight
+                    tile = self.tiles[ti]
+                    if tile.t_last is None:
+                        continue
+                    lat = round((t_now - tile.t_last) / CLK_NS) - 2 - j
+                    if lat >= 0 and lat % 2 == 0 and lat // 2 < n:
+                        cands.append((ti, lat // 2))
+                if len(cands) != 1:
+                    self.timing_errors += 1
+                    if self.timing_errors < 10:
+                        d._log.error("column %d at %.1f ns: %d tiles match the output time %s",
+                                     j, t_now, len(cands), cands)
+                    continue
+                ti, i = cands[0]
+                tile = self.tiles[ti]
+                if (i, j) in tile.seen:
+                    self.timing_errors += 1
+                    d._log.error("tile %d C[%d][%d] delivered twice", ti, i, j)
+                    continue
+                tile.seen.add((i, j))
                 word = bits[len(bits) - 32 * (j + 1): len(bits) - 32 * j]
                 if set(word) - {"0", "1"}:
                     self.errors += 1
                     d._log.error("column %d: valid result contains X/Z: %s", j, word)
-                    self.col_ptr[j] += 1
                     continue
                 got = int(word, 2)
-                idx = self.col_ptr[j]
-                self.col_ptr[j] += 1
-                ti, i = divmod(idx, n)
-                if ti >= len(self.tiles):
-                    d._log.error("column %d produced an unexpected result", j)
-                    self.errors += 1
-                    continue
-                tile = self.tiles[ti]
                 self.results += 1
                 if got != int(tile.expect[i, j]):
                     self.errors += 1
                     if self.errors < 10:
                         d._log.error("tile %d C[%d][%d]: got %d expected %d", ti, i, j,
                                      golden.wrap(got, 32), golden.wrap(int(tile.expect[i, j]), 32))
-                lat = round((t_now - tile.t_last) / CLK_NS)
-                if lat != 2 + 2 * i + j:
-                    self.timing_errors += 1
-                    if self.timing_errors < 10:
-                        d._log.error("tile %d C[%d][%d] at +%d cycles, spec says +%d", ti, i, j, lat, 2 + 2 * i + j)
 
     async def drain(self):
         """Wait until every expected result has come out (or time out)."""
@@ -160,9 +202,11 @@ class Bench:
         d = self.dut
         need = len(self.tiles) * self.n * self.n
         missing = need - self.results
-        d._log.info("%s: tiles=%d results=%d/%d value_errors=%d timing_errors=%d stall_cycles=%d",
-                    name, len(self.tiles), self.results, need, self.errors, self.timing_errors, self.stall_cycles)
+        d._log.info("%s: tiles=%d results=%d/%d value_errors=%d timing_errors=%d stall_cycles=%d "
+                    "controller_errors=%d", name, len(self.tiles), self.results, need, self.errors,
+                    self.timing_errors, self.stall_cycles, self.ctl_errors)
         assert self.errors == 0, f"{self.errors} wrong results"
+        assert self.ctl_errors == 0, f"{self.ctl_errors} in_ready values off the collision rule"
         assert self.timing_errors == 0, f"{self.timing_errors} results off the spec timing"
         assert missing == 0, f"{missing} results missing"
 
@@ -236,15 +280,16 @@ async def t3_random_stream(dut):
     tiles = [rand_tile(b.n, int(rng.integers(1, 49)), rng, *MODES[int(rng.integers(4))]) for _ in range(150)]
     await b.send(tiles, bubble=0.2, rng=prng)
     await b.drain()
-    gaps = np.diff(b.last_accepts) / CLK_NS
-    dut._log.info("min distance between last beats: %d cycles (P_MIN = %d)", int(gaps.min()), 2 * b.n - 1)
-    assert gaps.min() >= 2 * b.n - 1
+    gaps = (np.diff(b.last_accepts) / CLK_NS).astype(int)
+    odd_short = int(((gaps < 2 * b.n - 1) & (gaps % 2 == 1)).sum())
+    dut._log.info("distances between last beats: min %d, %d of %d below 2N-1 (all odd)",
+                  int(gaps.min()), odd_short, len(gaps))
     b.finish("t3_random_stream")
 
 
 @cocotb.test()
 async def t4_backpressure(dut):
-    """Short tiles (K = 1..4) back to back: in_ready must enforce P_MIN = 2N-1 exactly."""
+    """Short tiles (K = 1..4) back to back: in_ready follows the collision rule exactly."""
     b = Bench(dut)
     await b.reset()
     rng = np.random.default_rng(4)
@@ -253,8 +298,9 @@ async def t4_backpressure(dut):
     await b.send(tiles)
     await b.drain()
     gaps = (np.diff(b.last_accepts) / CLK_NS).astype(int)
-    dut._log.info("distances between last beats: %s (expected all = P_MIN = %d)", [int(g) for g in gaps], 2 * b.n - 1)
-    assert (gaps == 2 * b.n - 1).all()
+    want = np.diff(model_ends([t.k for t in tiles], b.n))
+    dut._log.info("distances between last beats: %s (model %s)", [int(g) for g in gaps], [int(g) for g in want])
+    assert (gaps == want).all()
     pe = "u_array.row[{}].col[{}].u_pe.{}"
     # ~2 periods of 2N-1 cycles: in_ready drops on each early last beat
     WaveMarks().add("sa_top_backpressure", t0 + 20, t0 + 20 + 2 * (2 * b.n - 1) * CLK_NS + 40,
@@ -263,8 +309,8 @@ async def t4_backpressure(dut):
                      "out_valid:bin",
                      pe.format(7, 0, "sh_v"), pe.format(4, 0, "sh_v"), pe.format(1, 0, "sh_v"),
                      pe.format(0, 0, "sh_v")],
-                    "K = 1..4 tiles back to back: in_ready drops until 2N-1 cycles have passed since the "
-                    "previous last beat; the valid bits walk up the result chain", hier=4, width=2700)
+                    "K = 1..4 tiles back to back: in_ready drops while the last beat would end an even "
+                    "distance <= 2N-2 after an earlier tile; the valid bits walk up the result chain", hier=4, width=2700)
     b.finish("t4_backpressure")
 
 
@@ -305,6 +351,30 @@ async def t6_long_accumulation(dut):
     dut._log.info("K=%d: C[0][0] = %d = 65025*K (2^31-1 = %d)", k, golden.wrap(int(t.expect[0, 0]), 32), 2**31 - 1)
     assert golden.wrap(int(t.expect[0, 0]), 32) == 65025 * k
     b.finish("t6_long_accumulation")
+
+
+@cocotb.test()
+async def t7_small_k_throughput(dut):
+    """Bubble-free streams of K = 2..2N-2 tiles: the distances between last beats must equal
+    the greedy collision-rule model (odd distances below 2N-1 are used)."""
+    b = Bench(dut)
+    await b.reset()
+    n = b.n
+    rng = np.random.default_rng(7)
+    ks = [k for k in range(2, 2 * n - 1) for _ in range(6)]
+    tiles = [rand_tile(n, k, rng, *MODES[int(rng.integers(4))]) for k in ks]
+    await b.send(tiles)
+    await b.drain()
+    gaps = (np.diff(b.last_accepts) / CLK_NS).astype(int)
+    want = np.diff(model_ends(ks, n))
+    assert (gaps == want).all(), f"gaps {list(gaps)} != model {list(want)}"
+    for k in sorted(set(ks)):
+        e = model_ends([k] * 64, n)                       # long uniform stream: steady state
+        avg = (e[-1] - e[31]) / 32
+        g = [int(x) for x, kk in zip(gaps, ks[1:]) if kk == k]
+        dut._log.info("K=%2d: distances %s, steady-state utilization %.1f%% (fixed 2N-1 rule: %.1f%%)",
+                      k, g, 100 * k / avg, 100 * k / max(k, 2 * n - 1))
+    b.finish("t7_small_k_throughput")
 
 
 @cocotb.test()

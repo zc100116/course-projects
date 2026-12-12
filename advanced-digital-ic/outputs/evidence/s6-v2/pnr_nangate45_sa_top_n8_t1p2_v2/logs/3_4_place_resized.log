@@ -1,0 +1,88 @@
+OpenROAD 93e80ff 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 16 thread(s).
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/sa_top/n8_t1p2_v2/3_3_place_gp.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/sa_top/n8_t1p2_v2/3_3_place_gp.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+estimate_parasitics
+Perform buffer insertion and gate resizing...
+repair_design -verbose
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |     51915
+     1000 |     +0.0% |       0 |       0 |             0 |     50915
+     2000 |     +0.0% |       0 |       0 |             0 |     49915
+     3000 |     +0.0% |       0 |       0 |             0 |     48915
+     4000 |     +0.0% |       0 |       0 |             0 |     47915
+     5000 |     +0.0% |       0 |       0 |             0 |     46915
+     6000 |     +0.0% |       0 |       0 |             0 |     45915
+     7000 |     +0.0% |       0 |       0 |             0 |     44915
+     8000 |     +0.0% |       0 |       0 |             0 |     43915
+     9000 |     +0.0% |       0 |       0 |             0 |     42915
+    10000 |     +0.0% |       0 |       0 |             0 |     41915
+    11000 |     +0.0% |       0 |       0 |             0 |     40915
+    12000 |     +0.0% |       0 |       0 |             0 |     39915
+    13000 |     +0.0% |       0 |       0 |             0 |     38915
+    14000 |     +0.0% |       0 |       0 |             0 |     37915
+    15000 |     +0.0% |       0 |       0 |             0 |     36915
+    16000 |     +0.0% |       0 |       0 |             0 |     35915
+    17000 |     +0.0% |       0 |       0 |             0 |     34915
+    18000 |     +0.0% |       0 |       0 |             0 |     33915
+    19000 |     +0.0% |       0 |       0 |             0 |     32915
+    20000 |     +0.0% |       0 |       0 |             0 |     31915
+    21000 |     +0.0% |       0 |       0 |             0 |     30915
+    22000 |     +0.0% |       0 |       0 |             0 |     29915
+    23000 |     +0.0% |       0 |       0 |             0 |     28915
+    24000 |     +0.0% |       0 |       0 |             0 |     27915
+    25000 |     +0.0% |       0 |       0 |             0 |     26915
+    26000 |     +0.0% |       0 |       0 |             0 |     25915
+    27000 |     +0.0% |       0 |       0 |             0 |     24915
+    28000 |     +0.0% |       0 |       0 |             0 |     23915
+    29000 |     +0.0% |       0 |       0 |             0 |     22915
+    30000 |     +0.0% |       0 |       0 |             0 |     21915
+    31000 |     +0.0% |       0 |       0 |             0 |     20915
+    32000 |     +0.0% |       0 |       0 |             0 |     19915
+    33000 |     +0.0% |       0 |       0 |             0 |     18915
+    34000 |     +0.0% |       0 |       0 |             0 |     17915
+    35000 |     +0.0% |       0 |       0 |             0 |     16915
+    36000 |     +0.0% |       0 |       0 |             0 |     15915
+    37000 |     +0.0% |       0 |       0 |             0 |     14915
+    38000 |     +0.0% |       0 |       0 |             0 |     13915
+    39000 |     +0.0% |       0 |       0 |             0 |     12915
+    40000 |     +0.0% |       0 |       0 |             0 |     11915
+    41000 |     +0.0% |       0 |       0 |             0 |     10915
+    42000 |     +0.0% |       0 |       0 |             0 |      9915
+    43000 |     +0.0% |       0 |       0 |             0 |      8915
+    44000 |     +0.0% |       0 |       0 |             0 |      7915
+    45000 |     +0.0% |       0 |       0 |             0 |      6915
+    46000 |     +0.0% |       0 |       0 |             0 |      5915
+    47000 |     +0.0% |       0 |       1 |             1 |      4915
+    48000 |     +0.0% |       0 |       2 |             2 |      3915
+    49000 |     +0.0% |       0 |       2 |             2 |      2915
+    50000 |     +0.0% |       0 |       2 |             2 |      1915
+    51000 |     +0.0% |       0 |       2 |             2 |       915
+    final |     +0.0% |       0 |       2 |             2 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0036] Found 2 capacitance violations.
+[INFO RSZ-0038] Inserted 2 buffers in 2 nets.
+[INFO RSZ-0504] Runtime: 6.74s
+Took 7 seconds: repair_design -verbose
+Floating nets: 
+Report metrics stage 3, resizer...
+
+==========================================================================
+resizer report_design_area
+--------------------------------------------------------------------------
+Design area 80391 um^2 70% utilization.
+Instance count before 40946, after 40948
+Pin count before 148277, after 148281
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/sa_top/n8_t1p2_v2/3_4_place_resized.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/sa_top/n8_t1p2_v2/3_4_place_resized.odb
+Elapsed time: 0:25.47[h:]min:sec. CPU time: user 27.78 sys 38.75 (261%). Peak memory: 439100KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+3_4_place_resized      .odb         25       67     2.61      428 9826dd9f5c
+3_4_place_resized      .sdc                                       19f09f91ae

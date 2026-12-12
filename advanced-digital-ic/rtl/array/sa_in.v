@@ -1,10 +1,11 @@
 // -----------------------------------------------------------------------------
 // sa_in: array input stage (spec sec. 5.1, 5.2)
 //
-//   * tile controller: in_ready is pulled low only when the beat on the input is
-//     the LAST beat of a tile and fewer than P_MIN = 2N-1 cycles have passed since
-//     the previous tile's last beat was accepted. This keeps consecutive results
-//     on the upward result chain from colliding (spec sec. 5.4).
+//   * tile controller (parity-aware): two tiles whose last beats are accepted d
+//     cycles apart collide on the upward result chain iff d is even and
+//     d <= 2N-2 (spec sec. 5.4). in_ready is pulled low only when the beat on the
+//     input is the LAST beat of a tile and it would end at such a distance from an
+//     earlier tile; odd distances are always allowed.
 //   * operand extension: INT8 -> 9-bit two's complement per the mode bits.
 //   * skew: row i of A (with its v / l control bits) is delayed by i cycles,
 //     column j of B by j cycles, so that A[i][k] and B[k][j] meet in PE(i,j).
@@ -32,21 +33,31 @@ module sa_in #(
     output wire [N-1:0]   l_edge,     // row i last beat
     output wire [N*9-1:0] b_edge      // column j operand into PE(0,j)
 );
-    localparam integer          P_MIN = 2 * N - 1;
-    localparam integer          GW    = $clog2(P_MIN + 1);
-    localparam [GW-1:0]         P_MIN_V = P_MIN;
-    localparam [GW-1:0]         ONE_V   = 1;
+    localparam integer HW = 2 * N - 2;     // collision window (cycles)
 
     // ---------------------------------------------------------------- tile controller
-    reg  [GW-1:0] gap;                 // cycles since the last "last beat", saturating at P_MIN
-    wire          too_soon = (gap < P_MIN_V);
-    assign in_ready = ~(in_valid & in_last & too_soon);
-    wire          accept   = in_valid & in_ready;
+    // hist[d-1] = 1: a tile's last beat was accepted d cycles ago (d = 1 .. 2N-2)
+    reg  [HW-1:0] hist;
+    wire [HW-1:0] even_hit;
+
+    genvar d;
+    generate
+        for (d = 0; d < HW; d = d + 1) begin : g_par
+            if (d % 2 == 1) begin : g_even          // bit d holds distance d+1 (even)
+                assign even_hit[d] = hist[d];
+            end else begin : g_odd
+                assign even_hit[d] = 1'b0;
+            end
+        end
+    endgenerate
+
+    wire conflict = |even_hit;
+    assign in_ready = ~(in_valid & in_last & conflict);
+    wire accept     = in_valid & in_ready;
 
     always @(posedge clk or negedge rst_n) begin
-        if (!rst_n)                 gap <= P_MIN_V;
-        else if (accept & in_last)  gap <= ONE_V;
-        else if (too_soon)          gap <= gap + 1'b1;
+        if (!rst_n) hist <= {HW{1'b0}};
+        else        hist <= {hist[HW-2:0], accept & in_last};
     end
 
     // ---------------------------------------------------------------- input register

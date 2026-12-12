@@ -1,4 +1,5 @@
 # ORFS config: the INT8 systolic-array core (spec v1.0), nangate45.
+# Clock gating: two CLKGATE_X1 per PE, instantiated in the RTL (rtl/pe/sa_cells.v sa_icg).
 PROJ_ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST)))/../../..)
 
 export SA_N   ?= 8
@@ -20,7 +21,8 @@ export VERILOG_FILES = $(PROJ_ROOT)/rtl/pe/sa_cells.v \
 export VERILOG_TOP_PARAMS = N $(SA_N) CPA_ARCH 1
 export SDC_FILE           = $(PROJ_ROOT)/flow/nangate45/sa_top/constraint.sdc
 
-export CORE_UTILIZATION ?= 50
+# v1: 50 %. v2: 70 % (core area ~ -29 %; the design is not routing-limited, DRC 0 at 50 %)
+export CORE_UTILIZATION ?= 70
 export PLACE_DENSITY_LB_ADDON ?= 0.10
 export TNS_END_PERCENT = 100
 # Over-fix setup by 20 ps during repair_timing: the first 1.2 ns run closed at

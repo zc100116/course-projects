@@ -1,0 +1,99 @@
+=== corner tt: NangateOpenCellLibrary_typical.lib, clock period 1.200000 ns
+slack max reg2reg 0.0209
+slack max in2reg  0.9937
+slack max reg2out 0.4069
+slack min reg2reg 0.0737
+slack min in2reg  0.0422
+slack min reg2out 0.6286
+worst slack max 0.0209
+worst slack min 0.0422
+tns max 0.0000
+tns min 0.0000
+Clock core_clock
+ 0.2847 source latency u_array.row[7].col[6].u_pe.b_q[3]$_DFF_P_/CK ^
+-0.3115 target latency u_array.row[7].col[6].u_pe.acc[13]$_DFFE_PN0P_/CK ^
+ 0.0000 CRPR
+--------------
+-0.0268 setup skew
+
+Startpoint: u_array.row[1].col[3].u_pe.b_q[1]$_DFF_P_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: u_array.row[1].col[3].u_pe.acc[26]$_DFFE_PN0P_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                            0.000    0.000   clock core_clock (rise edge)
+                            0.295    0.295   clock network delay (propagated)
+                   0.012    0.000    0.295 ^ u_array.row[1].col[3].u_pe.b_q[1]$_DFF_P_/CK (DFF_X1)
+     5   13.723    0.033    0.116    0.411 ^ u_array.row[1].col[3].u_pe.b_q[1]$_DFF_P_/Q (DFF_X1)
+    19   38.393    0.024    0.045    0.457 ^ place7815/Z (BUF_X4)
+     1    1.502    0.016    0.022    0.478 v _64874_/ZN (OAI22_X1)
+     1    2.177    0.018    0.029    0.507 ^ _64876_/ZN (NOR2_X1)
+     1    1.870    0.016    0.013    0.520 v _64877_/ZN (NOR2_X1)
+     1    4.567    0.061    0.096    0.616 ^ _64878_/ZN (AOI221_X1)
+     1    3.357    0.017    0.109    0.725 v _67834_/S (FA_X1)
+     1    3.230    0.016    0.092    0.817 v _67847_/S (FA_X1)
+     1    3.809    0.015    0.118    0.935 ^ _67863_/S (FA_X1)
+     3    4.103    0.032    0.059    0.994 ^ _71035_/S (HA_X1)
+     2    3.985    0.015    0.055    1.049 ^ _39726_/ZN (AND3_X1)
+     1    3.388    0.020    0.027    1.076 v _39737_/ZN (NAND3_X1)
+     3    7.664    0.042    0.071    1.147 ^ _39738_/ZN (NOR3_X2)
+     3    6.537    0.022    0.039    1.186 v _39739_/ZN (OAI211_X2)
+     3    7.190    0.049    0.065    1.251 ^ _39759_/ZN (AOI22_X1)
+     2    4.161    0.019    0.029    1.280 v _48167_/ZN (AOI21_X1)
+     1    2.975    0.024    0.037    1.317 ^ _48181_/ZN (OAI21_X1)
+     2    3.044    0.013    0.024    1.341 v _48182_/ZN (XNOR2_X1)
+     1    1.044    0.006    0.032    1.373 v _48183_/ZN (AND2_X1)
+     1    1.155    0.010    0.055    1.428 v _48184_/Z (MUX2_X1)
+                   0.010    0.000    1.428 v u_array.row[1].col[3].u_pe.acc[26]$_DFFE_PN0P_/D (DFFR_X1)
+                                     1.428   data arrival time
+
+                            1.200    1.200   clock core_clock (rise edge)
+                            0.287    1.487   clock network delay (propagated)
+                            0.000    1.487   clock reconvergence pessimism
+                                     1.487 ^ u_array.row[1].col[3].u_pe.acc[26]$_DFFE_PN0P_/CK (DFFR_X1)
+                           -0.037    1.449   library setup time
+                                     1.449   data required time
+---------------------------------------------------------------------------------
+                                     1.449   data required time
+                                    -1.428   data arrival time
+---------------------------------------------------------------------------------
+                                     0.021   slack (MET)
+
+
+Startpoint: in_a[44] (input port clocked by core_clock)
+Endpoint: u_in.a0[49]$_DFF_P_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                            0.000    0.000   clock core_clock (rise edge)
+                            0.000    0.000   clock network delay (propagated)
+                            0.240    0.240 ^ input external delay
+     1    1.253    0.000    0.000    0.240 ^ in_a[44] (in)
+     1    1.472    0.006    0.018    0.258 ^ hold8750/Z (BUF_X1)
+     1    1.371    0.006    0.020    0.278 ^ hold8455/Z (BUF_X1)
+     1    1.418    0.006    0.020    0.298 ^ hold8751/Z (BUF_X1)
+     1    1.058    0.006    0.019    0.317 ^ input39/Z (BUF_X1)
+     1    1.597    0.007    0.020    0.337 ^ hold8456/Z (BUF_X1)
+                   0.007    0.000    0.337 ^ u_in.a0[49]$_DFF_P_/D (DFF_X1)
+                                     0.337   data arrival time
+
+                            0.000    0.000   clock core_clock (rise edge)
+                            0.287    0.287   clock network delay (propagated)
+                            0.000    0.287   clock reconvergence pessimism
+                                     0.287 ^ u_in.a0[49]$_DFF_P_/CK (DFF_X1)
+                            0.009    0.295   library hold time
+                                     0.295   data required time
+---------------------------------------------------------------------------------
+                                     0.295   data required time
+                                    -0.337   data arrival time
+---------------------------------------------------------------------------------
+                                     0.042   slack (MET)
+
+

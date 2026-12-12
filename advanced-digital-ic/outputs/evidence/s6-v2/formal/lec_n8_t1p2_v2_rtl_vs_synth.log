@@ -1,0 +1,320 @@
+LEC  gold = RTL (flow/nangate45/sa_top/rtl.f), gate = build/orfs/results/nangate45/sa_top/n8_t1p2_v2/1_2_yosys.v, top = sa_top
+     method: clock gates folded into enables, register correspondence by name + combinational check of every compare point (ABC iprove)
+gold: [icg_fold] sa_top: 128 clock gates folded into 128 enable flip-flops
+Warning: Treating undriven bit sa_top.\rst_n like $anyseq.
+Warning: Treating undriven bit sa_top.\in_valid like $anyseq.
+Warning: Treating undriven bit sa_top.\in_last like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a_signed like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b_signed like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [0] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [1] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [2] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [3] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [4] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [5] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [6] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [7] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [8] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [9] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [10] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [11] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [12] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [13] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [14] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [15] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [16] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [17] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [18] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [19] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [20] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [21] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [22] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [23] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [24] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [25] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [26] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [27] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [28] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [29] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [30] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [31] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [32] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [33] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [34] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [35] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [36] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [37] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [38] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [39] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [40] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [41] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [42] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [43] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [44] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [45] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [46] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [47] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [48] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [49] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [50] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [51] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [52] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [53] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [54] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [55] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [56] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [57] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [58] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [59] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [60] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [61] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [62] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [63] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [0] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [1] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [2] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [3] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [4] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [5] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [6] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [7] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [8] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [9] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [10] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [11] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [12] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [13] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [14] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [15] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [16] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [17] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [18] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [19] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [20] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [21] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [22] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [23] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [24] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [25] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [26] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [27] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [28] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [29] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [30] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [31] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [32] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [33] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [34] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [35] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [36] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [37] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [38] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [39] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [40] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [41] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [42] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [43] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [44] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [45] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [46] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [47] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [48] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [49] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [50] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [51] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [52] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [53] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [54] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [55] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [56] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [57] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [58] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [59] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [60] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [61] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [62] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [63] like $anyseq.
+Warning: Treating a total of 133 undriven bits in sa_top like $anyseq.
+gate: [icg_fold] sa_top: 128 clock gates folded into 5120 enable flip-flops
+Warning: Treating undriven bit sa_top.\rst_n like $anyseq.
+Warning: Treating undriven bit sa_top.\in_valid like $anyseq.
+Warning: Treating undriven bit sa_top.\in_last like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a_signed like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b_signed like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [0] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [1] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [2] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [3] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [4] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [5] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [6] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [7] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [8] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [9] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [10] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [11] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [12] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [13] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [14] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [15] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [16] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [17] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [18] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [19] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [20] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [21] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [22] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [23] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [24] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [25] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [26] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [27] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [28] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [29] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [30] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [31] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [32] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [33] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [34] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [35] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [36] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [37] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [38] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [39] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [40] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [41] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [42] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [43] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [44] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [45] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [46] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [47] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [48] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [49] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [50] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [51] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [52] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [53] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [54] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [55] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [56] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [57] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [58] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [59] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [60] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [61] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [62] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_a [63] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [0] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [1] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [2] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [3] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [4] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [5] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [6] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [7] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [8] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [9] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [10] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [11] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [12] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [13] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [14] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [15] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [16] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [17] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [18] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [19] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [20] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [21] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [22] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [23] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [24] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [25] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [26] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [27] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [28] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [29] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [30] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [31] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [32] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [33] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [34] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [35] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [36] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [37] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [38] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [39] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [40] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [41] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [42] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [43] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [44] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [45] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [46] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [47] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [48] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [49] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [50] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [51] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [52] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [53] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [54] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [55] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [56] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [57] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [58] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [59] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [60] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [61] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [62] like $anyseq.
+Warning: Treating undriven bit sa_top.\in_b [63] like $anyseq.
+Warning: Treating a total of 133 undriven bits in sa_top like $anyseq.
+yosys: 199.0 s
+registers: gold 6160 latches, gate 7016 latches; matched by name: 5992 registers; one-sided latches: gold 168, gate 0 (merged registers, or the QN copy inside a liberty cell model)
+one-sided latches paired by simulation: gold 168, gate 0 (each pairing is a compare point)
+  e.g. gold u_array.row[1].col[0].u_pe.v_in == u_in.skew[7].g_delay.v_d[0]
+  e.g. gold u_array.row[2].col[0].u_pe.v_in == u_in.skew[7].g_delay.v_d[1]
+  e.g. gold u_array.row[3].col[0].u_pe.v_in == u_in.skew[7].g_delay.v_d[2]
+compare points: 7449 (2326 already identical by structural hashing); miter: 6126 inputs, 183833 AND nodes
+======== ABC command line "read outputs/evidence/s6-v2/formal/lec_n8_t1p2_v2_rtl_vs_synth_miter.aig; strash; print_stats; iprove -v"
+outputs/evidence/s6-v2/formal/lec_n8_t1p2_v2_rtl_vs_synth_miter: i/o = 6126/ 7449  lat =    0  and = 183723  lev = 49
+RESOURCE LIMITS: Iterations = 6. Rewriting = no. Fraiging = yes.
+Miter = 5000 (2.0).  Rwr = 3 (1.0).  Fraig = 2 (8.0).  Last = 0.
+ITERATION  1 : Confs =   5000. FraigBTL =   2. 
+SimWords = 32. Rounds = 4. Mem = 16.28 MB.  Classes: Beg = 20907. End = 20907.
+Proof = 2955. Counter-example = 0. Fail = 27157. FailReal = 5972. Zero = 10772.
+Final = 107901. Miter = 118720. Total = 119813. Mux = 0. (Exor = 0.) SatVars = 85724.
+starts        :            11918
+conflicts     :            35240
+decisions     :           372958
+propagations  :          5681644
+AIG simulation   =     0.01 sec
+AIG traversal    =     0.33 sec
+SAT solving      =     5.12 sec
+    Unsat        =     0.50 sec
+    Sat          =     0.00 sec
+    Fail         =     4.62 sec
+Class refining   =     0.38 sec
+TOTAL RUNTIME    =     6.10 sec
+Nodes =  107901.  Levels =   59.  Fraiging    =     6.12 sec
+ITERATION  2 : Confs =  10000. FraigBTL =  16. 
+SimWords = 32. Rounds = 51. Mem = 14.83 MB.  Classes: Beg = 16962. End = 16975.
+Proof = 6286. Counter-example = 47. Fail = 947. FailReal = 454. Zero = 10726.
+Final = 0. Miter = 86228. Total = 107901. Mux = 0. (Exor = 0.) SatVars = 61914.
+starts        :            11348
+conflicts     :            44756
+decisions     :           266535
+propagations  :          3646092
+AIG simulation   =     0.67 sec
+AIG traversal    =     0.10 sec
+SAT solving      =     2.57 sec
+    Unsat        =     2.01 sec
+    Sat          =     0.22 sec
+    Fail         =     0.34 sec
+Class refining   =     0.35 sec
+TOTAL RUNTIME    =     3.89 sec
+Nodes =       0.  Levels =    0.  Fraiging    =     3.91 sec
+UNSATISFIABLE  Time =    25.38 sec
+RESULT: EQUIVALENT (all compare points proven)
+runtime: 243.1 s

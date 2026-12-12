@@ -144,6 +144,25 @@ def mux(s, x, y, h, label=""):
         s.text(x + 11, y + h + 13, label, size=13)
 
 
+def icg(s, x, y, xr, en, lab_left=False):
+    """clock gate attached to the register whose left edge is at xr (same row, height 26)"""
+    s.rect(x, y + 3, 32, 20, fill="#e7e6e6", stroke=INK, sw=1.1)
+    s.text(x + 16, y + 13, "ICG", size=11, weight="bold")
+    s.line([(x + 32, y + 13), (xr, y + 13)], INK, sw=1.1, head=7)
+    if lab_left:
+        s.text(x - 4, y + 13, en, size=12, anchor="end", color=C_CTL)
+    else:
+        s.text(x + 16, y - 6, en, size=12, color=C_CTL)
+
+
+def pe_icg(s, x, y, y_reg, en):
+    """clock gate below a register: box at (x, y), gated clock up into the register at y_reg"""
+    s.rect(x, y, 34, 20, fill="#e7e6e6", stroke=INK, sw=1.1)
+    s.text(x + 17, y + 10, "ICG", size=11, weight="bold")
+    s.line([(x + 17, y), (x + 17, y_reg)], INK, sw=1.1, head=7)
+    s.text(x + 40, y + 10, en, size=13, anchor="start", color=C_CTL)
+
+
 def pill(s, x, y, t, color):
     w = 10 + 7.6 * len(t)
     s.add(f'<rect x="{x - w / 2}" y="{y - 11}" width="{w}" height="22" rx="3" fill="#fff" '
@@ -246,7 +265,7 @@ def fig_arch(out: pathlib.Path) -> None:
     s.text(878, 490, "out_valid", size=14, anchor="start")
 
     # ---------------- controller
-    block(s, 176, 84, 170, 58, "Tile Controller", "gap ≥ 2N−1 check", fill=CTL_F)
+    block(s, 176, 84, 170, 58, "Tile Controller", "refuse even d ≤ 2N−2", fill=CTL_F)
     s.line([(40, 100), (176, 100)])
     s.text(40, 86, "in_valid, in_last", size=14, anchor="start")
     s.line([(176, 128), (40, 128)])
@@ -299,11 +318,13 @@ def fig_arch(out: pathlib.Path) -> None:
     block(s, 1140, 466, 100, 28, "Sklansky", size=14)
     s.line([(1190, 494), (1190, 540)])
     s.text(1198, 520, "sum", size=13, anchor="start")
-    reg(s, 1160, 540, 120, 26, "acc (32 b)")
+    reg(s, 1190, 540, 90, 26, "acc (32 b)", size=13)
+    icg(s, 1150, 540, 1190, "v")
     s.line([(1280, 553), (1310, 553), (1310, 432), (1244, 432)])
-    s.line([(1190, 508), (1110, 508), (1110, 604)])
+    s.line([(1190, 508), (1140, 508), (1140, 604)])
     s.dot(1190, 508)
-    reg(s, 1090, 604, 190, 26, "sh (33 b)", fill=OUT_F)
+    reg(s, 1130, 604, 150, 26, "sh (33 b)", fill=OUT_F, size=13)
+    icg(s, 1090, 604, 1130, "sh_en")
     # result chain
     s.line([(1250, 720), (1250, 630)], C_R)
     s.text(1258, 708, "from lower PE (sh)", size=14, anchor="start", color=C_R)
@@ -370,37 +391,37 @@ def fig_pe(out: pathlib.Path) -> None:
     s.text(843, 272, "sum", size=13)
     s.text(850, 258, "0", size=13)
     s.line([(856, 258), (862, 258)], arrow=False)
-    mux(s, 926, 248, 68, "en = v_q")
-    s.line([(884, 282), (926, 282)])
     r(984, 268, 56, "acc")
-    s.line([(948, 282), (984, 282)])
+    s.line([(884, 282), (984, 282)])
+    pe_icg(s, 996, 318, 296, "v_q")
     s.text(1012, 256, "32 b", size=13)
     s.line([(1040, 282), (1064, 282), (1064, 372), (600, 372), (600, 336)])
     s.text(830, 386, "accumulator = one row of the tree (fused MAC)", size=13)
     # controls from the v/l lane
     s.line([(874, 150), (874, 252)], C_CTL, dash="5,4")
-    s.line([(938, 150), (938, 252)], C_CTL, dash="5,4")
     # result chain
     s.line([(843, 282), (843, 440), (862, 440)])
     s.dot(843, 282)
     mux(s, 862, 410, 68, "load = v_q ∧ l_q")
     s.line([(884, 444), (984, 444)])
     r(984, 430, 56, "sh", fill=OUT_F)
+    pe_icg(s, 996, 480, 458, "sh_en")
     s.line([(1040, 444), (1100, 444), (1100, 6)], C_R, sw=1.8)
     s.text(1108, 16, "sh_out, sh_v_out → PE(i−1, j)", size=15, anchor="start", color=C_R)
     s.line([(760, 562), (760, 468), (862, 468)], C_R, sw=1.8)
     s.text(768, 556, "sh_in, sh_v_in ← PE(i+1, j)", size=15, anchor="start", color=C_R)
 
-    # critical path overlay
+    # critical path overlay (v2, post-route 8x8, TT): b_q -> Booth/PP -> Dadda -> CPA -> load select -> sh
     cp = [(214, 214), (214, 312), (360, 312), (512, 312), (662, 312), (694, 312), (824, 312),
-          (850, 312), (850, 296), (984, 290)]
-    s.line(cp, C_CP, sw=3, dash="9,4", head=14)
-    pill(s, 344, 346, "Booth + PP 0.21 ns", C_CP)
-    pill(s, 540, 356, "Dadda 0.37 ns", C_CP)
-    pill(s, 759, 346, "CPA 0.35 ns", C_CP)
-    pill(s, 1000, 226, "select 0.09 ns", C_CP)
-    s.text(76, 474, "critical path (post-route, 8×8):", size=15, color=C_CP, weight="bold", anchor="start")
-    s.text(76, 494, "b_q → … → acc, 1.02 ns of logic", size=15, color=C_CP, anchor="start")
+          (834, 312), (834, 456), (862, 456)]
+    s.line(cp, C_CP, sw=3, dash="9,4", arrow=False)
+    s.line([(886, 452), (984, 452)], C_CP, sw=3, dash="9,4", head=14)
+    pill(s, 344, 346, "Booth + PP 0.19 ns", C_CP)
+    pill(s, 540, 356, "Dadda 0.40 ns", C_CP)
+    pill(s, 759, 346, "CPA 0.43 ns", C_CP)
+    pill(s, 936, 412, "select 0.03 ns", C_CP)
+    s.text(76, 474, "critical path (post-route, 8×8, TT):", size=15, color=C_CP, weight="bold", anchor="start")
+    s.text(76, 494, "b_q → … → sh, 1.04 ns of logic", size=15, color=C_CP, anchor="start")
 
     legend_box(s, 300, 590, [("arrow", (C_A, None), "a, v, l"), ("arrow", (C_B, None), "b"),
                              ("arrow", (INK, None), "datapath"), ("arrow", (C_R, None), "result chain"),
@@ -441,53 +462,58 @@ def fig_dadda(out: pathlib.Path) -> None:
 
 # ---------------------------------------------------------------------- result chain
 def fig_chain(out: pathlib.Path) -> None:
+    """Space-time diagram of one column of the result chain for two tiles whose last
+    beats are `gap` cycles apart: in order (gap = 2N-1), interleaved (odd gap), collision
+    (even gap <= 2N-2)."""
     N = 8
-    tmax = 40
-    dx, dy = 15, 24
+    tmax = 34
+    dx, dy = 23, 19
     W = tmax * dx
-    s = Svg(2 * (W + 90) + 40, N * dy + 150)
-    for p, gap in enumerate((2 * N - 1, 2 * N - 2)):
-        ox, oy = 60 + p * (W + 110), 50
-        s.text(ox + W / 2, 22, f"({'ab'[p]})  gap between tile ends = {gap}"
-               + ("  (= 2N−1, no collision)" if p == 0 else "  (even, ≤ 2N−2: collision)"),
-               size=13, weight="bold", color="#111")
+    PH = N * dy + 78                                   # panel pitch
+    cases = [(2 * N - 1, "(a) d = 15 = 2N−1: tile 2 starts after tile 1 has left, outputs in tile order"),
+             (9, "(b) d = 9 (odd): the two tiles interleave on alternate cycles, no collision"),
+             (2 * N - 2, "(c) d = 14 (even, ≤ 2N−2): collision, the controller refuses this end time")]
+    s = Svg(W + 130, len(cases) * PH + 60)
+    for p, (gap, title) in enumerate(cases):
+        ox, oy = 70, 50 + p * PH
+        s.text(ox - 50, oy - 28, title, size=15, weight="bold", anchor="start")
         for i in range(N):
-            s.text(ox - 10, oy + i * dy, f"row {i}", size=10, anchor="end", color="#555")
+            s.text(ox - 10, oy + i * dy, f"row {i}", size=12, anchor="end", color="#555")
             s.line([(ox, oy + i * dy), (ox + W, oy + i * dy)], "#e3e3e3", sw=0.8, arrow=False)
-        for t in range(0, tmax + 1, 5):
-            s.text(ox + t * dx, oy + N * dy + 2, str(t), size=10, color="#555")
-            s.line([(ox + t * dx, oy - 6), (ox + t * dx, oy + (N - 1) * dy + 6)], "#f0f0f0", sw=0.8,
+        for t in range(0, tmax + 1, 2):
+            s.line([(ox + t * dx, oy - 6), (ox + t * dx, oy + (N - 1) * dy + 6)], "#f2f2f2", sw=0.8,
                    arrow=False)
-        s.text(ox + W / 2, oy + N * dy + 22, "cycles after the last beat of tile 1 (column 0)", size=11,
-               color="#555")
+            if t % 4 == 0:
+                s.text(ox + t * dx, oy + N * dy - 2, str(t), size=12, color="#555")
         occ: dict[tuple[int, int], int] = {}
-        for tile, L, col in ((1, 0, C_A), (2, gap, C_R)):
+        for L, col in ((0, C_A), (gap, C_R)):
             for i in range(N):
                 pts = []
                 for m in range(i + 1):               # loaded at row i, t = L+2+i; moves up 1 row/cycle
                     t, row = L + 2 + i + m, i - m
                     pts.append((ox + t * dx, oy + row * dy))
-                    occ.setdefault((t, row), 0)
-                    occ[(t, row)] += 1
+                    occ[(t, row)] = occ.get((t, row), 0) + 1
                 if len(pts) > 1:
                     s.line(pts, col, sw=1.8, arrow=False)
                 for x, y in pts:
-                    s.add(f'<circle cx="{x}" cy="{y}" r="3.2" fill="{col}"/>')
+                    s.dot(x, y, col, 3.2)
                 x, y = pts[-1]
-                s.line([(x, y - 2), (x, y - 14)], col, sw=1.4, head=7)
+                s.line([(x, y - 2), (x, y - 13)], col, sw=1.4, head=7)
         for (t, row), n in occ.items():
             if n > 1:
                 x, y = ox + t * dx, oy + row * dy
                 s.add(f'<circle cx="{x}" cy="{y}" r="8" fill="none" stroke="{C_CP}" stroke-width="2.2"/>')
-    lx, ly = 60, N * dy + 128
+    s.text(70 + W / 2, len(cases) * PH + 8, "cycles after the last beat of tile 1 (column 0)", size=13,
+           color="#555")
+    lx, ly = 20, len(cases) * PH + 40
     s.line([(lx, ly), (lx + 30, ly)], C_A, arrow=False)
-    s.text(lx + 36, ly, "tile 1 results R_i", size=11.5, anchor="start")
-    s.line([(lx + 200, ly), (lx + 230, ly)], C_R, arrow=False)
-    s.text(lx + 236, ly, "tile 2 results", size=11.5, anchor="start")
-    s.add(f'<circle cx="{lx + 400}" cy="{ly}" r="7" fill="none" stroke="{C_CP}" stroke-width="2.2"/>')
-    s.text(lx + 414, ly, "two results in one register (collision)", size=11.5, anchor="start")
-    s.text(lx + 700, ly, "R_i: loaded into row i, moves up one row per cycle, leaves at row 0 (↑)",
-           size=11.5, anchor="start", color="#444")
+    s.text(lx + 36, ly, "tile 1 results", size=13, anchor="start")
+    s.line([(lx + 160, ly), (lx + 190, ly)], C_R, arrow=False)
+    s.text(lx + 196, ly, "tile 2 results", size=13, anchor="start")
+    s.add(f'<circle cx="{lx + 330}" cy="{ly}" r="7" fill="none" stroke="{C_CP}" stroke-width="2.2"/>')
+    s.text(lx + 344, ly, "collision", size=13, anchor="start")
+    s.text(lx + 440, ly, "row i: loaded at t_L+2+i, leaves row 0 (↑) at t_L+2+2i",
+           size=13, anchor="start", color="#444")
     s.save(out / "fig_chain.svg")
 
 

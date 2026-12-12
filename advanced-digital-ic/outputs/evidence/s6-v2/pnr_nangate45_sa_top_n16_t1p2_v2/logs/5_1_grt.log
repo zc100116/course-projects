@@ -1,0 +1,1567 @@
+OpenROAD 93e80ff 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 16 thread(s).
+read_liberty /home/userone/sa_proj/build/orfs/objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1796398158-3600ca72.blib
+read_db /home/userone/sa_proj/build/orfs/results/nangate45/sa_top/n16_t1p2_v2/4_cts.odb
+read_sdc /home/userone/sa_proj/build/orfs/results/nangate45/sa_top/n16_t1p2_v2/4_cts.sdc
+source /opt/eda-open/current/flow/platforms/nangate45/setRC.tcl
+pin_access
+[INFO DRT-0149] Reading tech and libs.
+
+Units:                2000
+Number of layers:     21
+Number of macros:     135
+Number of vias:       33
+Number of viarulegen: 19
+
+[INFO DRT-0150] Reading design.
+
+Design:                   sa_top
+Die area:                 ( 0 0 ) ( 1355800 1355800 )
+Number of track patterns: 20
+Number of DEF vias:       0
+Number of components:     169493
+Number of terminals:      793
+Number of snets:          2
+Number of nets:           212592
+
+[INFO DRT-0167] List of default vias:
+  Layer via2
+    default via: via2_5
+  Layer via3
+    default via: via3_2
+  Layer via4
+    default via: via4_0
+  Layer via5
+    default via: via5_0
+  Layer via6
+    default via: via6_0
+  Layer via7
+    default via: via7_0
+  Layer via8
+    default via: via8_0
+  Layer via9
+    default via: via9_0
+[INFO DRT-0162] Library cell analysis.
+[INFO DRT-0163] Instance analysis.
+  Complete 100000 instances.
+[INFO DRT-0164] Number of unique instances = 159.
+[INFO DRT-0168] Init region query.
+[INFO DRT-0018]   Complete 100000 insts.
+[INFO DRT-0024]   Complete active.
+[INFO DRT-0024]   Complete Fr_VIA.
+[INFO DRT-0024]   Complete metal1.
+[INFO DRT-0024]   Complete via1.
+[INFO DRT-0024]   Complete metal2.
+[INFO DRT-0024]   Complete via2.
+[INFO DRT-0024]   Complete metal3.
+[INFO DRT-0024]   Complete via3.
+[INFO DRT-0024]   Complete metal4.
+[INFO DRT-0024]   Complete via4.
+[INFO DRT-0024]   Complete metal5.
+[INFO DRT-0024]   Complete via5.
+[INFO DRT-0024]   Complete metal6.
+[INFO DRT-0024]   Complete via6.
+[INFO DRT-0024]   Complete metal7.
+[INFO DRT-0024]   Complete via7.
+[INFO DRT-0024]   Complete metal8.
+[INFO DRT-0024]   Complete via8.
+[INFO DRT-0024]   Complete metal9.
+[INFO DRT-0024]   Complete via9.
+[INFO DRT-0024]   Complete metal10.
+[INFO DRT-0033] active shape region query size = 0.
+[INFO DRT-0033] FR_VIA shape region query size = 0.
+[INFO DRT-0033] metal1 shape region query size = 3658576.
+[INFO DRT-0033] via1 shape region query size = 18114.
+[INFO DRT-0033] metal2 shape region query size = 12076.
+[INFO DRT-0033] via2 shape region query size = 18114.
+[INFO DRT-0033] metal3 shape region query size = 12076.
+[INFO DRT-0033] via3 shape region query size = 18114.
+[INFO DRT-0033] metal4 shape region query size = 6626.
+[INFO DRT-0033] via4 shape region query size = 5630.
+[INFO DRT-0033] metal5 shape region query size = 1684.
+[INFO DRT-0033] via5 shape region query size = 5630.
+[INFO DRT-0033] metal6 shape region query size = 1359.
+[INFO DRT-0033] via6 shape region query size = 2252.
+[INFO DRT-0033] metal7 shape region query size = 653.
+[INFO DRT-0033] via7 shape region query size = 0.
+[INFO DRT-0033] metal8 shape region query size = 0.
+[INFO DRT-0033] via8 shape region query size = 0.
+[INFO DRT-0033] metal9 shape region query size = 0.
+[INFO DRT-0033] via9 shape region query size = 0.
+[INFO DRT-0033] metal10 shape region query size = 0.
+[INFO DRT-0165] Start pin access.
+[INFO DRT-0078]   Complete 929 pins.
+[INFO DRT-0079]   Complete 100 unique inst patterns.
+[INFO DRT-0081]   Complete 159 unique inst patterns.
+[INFO DRT-0082]   Complete 10000 groups.
+[INFO DRT-0082]   Complete 20000 groups.
+[INFO DRT-0082]   Complete 30000 groups.
+[INFO DRT-0082]   Complete 40000 groups.
+[INFO DRT-0082]   Complete 50000 groups.
+[INFO DRT-0082]   Complete 60000 groups.
+[INFO DRT-0082]   Complete 70000 groups.
+[INFO DRT-0082]   Complete 80000 groups.
+[INFO DRT-0084]   Complete 80170 groups.
+#scanned instances     = 169493
+#unique  instances     = 159
+#stdCellGenAp          = 5510
+#stdCellValidPlanarAp  = 0
+#stdCellValidViaAp     = 3801
+#stdCellPinNoAp        = 0
+#stdCellPinCnt         = 605605
+#instTermValidViaApCnt = 0
+#macroGenAp            = 0
+#macroValidPlanarAp    = 0
+#macroValidViaAp       = 0
+#macroNoAp             = 0
+[INFO DRT-0166] Complete pin access.
+[INFO DRT-0267] cpu time = 00:26:58, elapsed time = 00:02:05, memory = 755.63 (MB), peak = 854.57 (MB)
+Took 128 seconds: pin_access
+set_global_routing_layer_adjustment metal2 0.25
+set_global_routing_layer_adjustment metal3 0.25
+set_global_routing_layer_adjustment metal4 0.125
+set_global_routing_layer_adjustment metal5 0.125
+set_global_routing_layer_adjustment metal6 0.125
+set_global_routing_layer_adjustment metal7 0.125
+set_global_routing_layer_adjustment metal8 0.125
+set_global_routing_layer_adjustment metal9 0.125
+set_global_routing_layer_adjustment metal10 0.125
+global_route -congestion_report_file /home/userone/sa_proj/build/orfs/reports/nangate45/sa_top/n16_t1p2_v2/congestion.rpt -congestion_iterations 10 -congestion_report_iter_step 5 -verbose -use_cugr
+[INFO GRT-0020] Min routing layer: metal2
+[INFO GRT-0021] Max routing layer: metal10
+[INFO GRT-0022] Global adjustment: 0%
+[INFO GRT-0023] Grid origin: (0, 0)
+[INFO GRT-0088] Layer metal1  Track-Pitch = 0.1400  line-2-Via Pitch: 0.1350
+[INFO GRT-0088] Layer metal2  Track-Pitch = 0.1900  line-2-Via Pitch: 0.1400
+[INFO GRT-0088] Layer metal3  Track-Pitch = 0.1400  line-2-Via Pitch: 0.1400
+[INFO GRT-0088] Layer metal4  Track-Pitch = 0.2800  line-2-Via Pitch: 0.2800
+[INFO GRT-0088] Layer metal5  Track-Pitch = 0.2800  line-2-Via Pitch: 0.2800
+[INFO GRT-0088] Layer metal6  Track-Pitch = 0.2800  line-2-Via Pitch: 0.2800
+[INFO GRT-0088] Layer metal7  Track-Pitch = 0.8000  line-2-Via Pitch: 0.8000
+[INFO GRT-0088] Layer metal8  Track-Pitch = 0.8000  line-2-Via Pitch: 0.8000
+[INFO GRT-0088] Layer metal9  Track-Pitch = 1.6000  line-2-Via Pitch: 1.6000
+[INFO GRT-0088] Layer metal10 Track-Pitch = 1.6000  line-2-Via Pitch: 1.6000
+[INFO GRT-0003] Macros: 0
+[INFO GRT-0004] Blockages: 0
+[INFO GRT-0019] Found 2821 clock nets.
+[INFO GRT-0001] Minimum degree: 2
+[INFO GRT-0002] Maximum degree: 51
+Design statistics
+Nets:                192928
+Special nets:        2
+Routing layers:      10
+
+[INFO GRT-0053] Routing resources analysis:
+          Routing      Original      Derated      Resource
+Layer     Direction    Resources     Resources    Reduction (%)
+---------------------------------------------------------------
+metal1     Horizontal          0             0          0.00%
+metal2     Vertical       835832        626874          25.00%
+metal3     Horizontal    1137548        853161          25.00%
+metal4     Vertical       547756        479287          12.50%
+metal5     Horizontal     569847        498616          12.50%
+metal6     Vertical       569737        498520          12.50%
+metal7     Horizontal     151984        133665          12.05%
+metal8     Vertical       199892        174906          12.50%
+metal9     Horizontal      99828         88884          10.96%
+metal10    Vertical        99828         88884          10.96%
+---------------------------------------------------------------
+
+Stage 1: Pattern routing.
+Stage 3: Pattern routing with detours.
+Routing statistics
+Wire length:           9548507
+Total via count:       841298
+Total congestion:      0.00
+Min resource:          0.00
+Bottleneck:            (6, 0, 6)
+[INFO GRT-0130] CUGR congestion report:
+Layer   Dir     Resource     Wire Dmd      Via Dmd    Total Dmd  Usage (%)
+--------------------------------------------------------------------------
+metal1    H         0.00         0.00         0.00         0.00       0.00
+metal2    V    626873.85    220235.00     46556.65    266791.65      42.56
+metal3    H    853160.98    321282.00     33290.93    354572.93      41.56
+metal4    V    479286.50     39684.00      4199.15     43883.15       9.16
+metal5    H    498616.20     41123.50      1848.96     42972.46       8.62
+metal6    V    498519.75     13769.00       520.27     14289.27       2.87
+metal7    H    133664.50         2.00         0.95         2.95       0.00
+metal8    V    174905.50        14.00         0.56        14.56       0.01
+metal9    H     88883.50         0.00         0.00         0.00       0.00
+metal10   V     88883.50         0.00         0.00         0.00       0.00
+--------------------------------------------------------------------------
+Total         3442794.28    636109.50     86417.48    722526.98      20.99
+[INFO GRT-0018] Total wirelength: 2836499 um
+[INFO GRT-0014] Routed nets: 192928
+[INFO GRT-0303] Global routing runtime = 00:00:36
+Took 36 seconds: global_route -congestion_report_file /home/userone/sa_proj/build/orfs/reports/nangate45/sa_top/n16_t1p2_v2/congestion.rpt -congestion_iterations 10 -congestion_report_iter_step 5 -verbose -use_cugr
+estimate_parasitics
+Perform buffer insertion and gate resizing...
+repair_design -verbose
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |    213613
+     1000 |     +0.0% |       0 |       0 |             0 |    212613
+     2000 |     +0.0% |       0 |       0 |             0 |    211613
+     3000 |     +0.0% |       0 |       0 |             0 |    210613
+     4000 |     +0.0% |       0 |       0 |             0 |    209613
+     5000 |     +0.0% |       0 |       0 |             0 |    208613
+     6000 |     +0.0% |       0 |       0 |             0 |    207613
+     7000 |     +0.0% |       0 |       0 |             0 |    206613
+     8000 |     +0.0% |       0 |       0 |             0 |    205613
+     9000 |     +0.0% |       0 |       0 |             0 |    204613
+    10000 |     +0.0% |       0 |       0 |             0 |    203613
+    11000 |     +0.0% |       0 |       0 |             0 |    202613
+    12000 |     +0.0% |       0 |       0 |             0 |    201613
+    13000 |     +0.0% |       0 |       0 |             0 |    200613
+    14000 |     +0.0% |       0 |       0 |             0 |    199613
+    15000 |     +0.0% |       0 |       0 |             0 |    198613
+    16000 |     +0.0% |       0 |       0 |             0 |    197613
+    17000 |     +0.0% |       0 |       0 |             0 |    196613
+    18000 |     +0.0% |       0 |       0 |             0 |    195613
+    19000 |     +0.0% |       0 |       0 |             0 |    194613
+    20000 |     +0.0% |       0 |       0 |             0 |    193613
+    21000 |     +0.0% |       0 |       0 |             0 |    192613
+    22000 |     +0.0% |       0 |       0 |             0 |    191613
+    23000 |     +0.0% |       0 |       0 |             0 |    190613
+    24000 |     +0.0% |       0 |       0 |             0 |    189613
+    25000 |     +0.0% |       0 |       0 |             0 |    188613
+    26000 |     +0.0% |       0 |       0 |             0 |    187613
+    27000 |     +0.0% |       0 |       0 |             0 |    186613
+    28000 |     +0.0% |       0 |       0 |             0 |    185613
+    29000 |     +0.0% |       0 |       0 |             0 |    184613
+    30000 |     +0.0% |       0 |       0 |             0 |    183613
+    31000 |     +0.0% |       0 |       0 |             0 |    182613
+    32000 |     +0.0% |       0 |       0 |             0 |    181613
+    33000 |     +0.0% |       0 |       0 |             0 |    180613
+    34000 |     +0.0% |       0 |       0 |             0 |    179613
+    35000 |     +0.0% |       0 |       0 |             0 |    178613
+    36000 |     +0.0% |       0 |       0 |             0 |    177613
+    37000 |     +0.0% |       0 |       0 |             0 |    176613
+    38000 |     +0.0% |       0 |       0 |             0 |    175613
+    39000 |     +0.0% |       0 |       0 |             0 |    174613
+    40000 |     +0.0% |       0 |       0 |             0 |    173613
+    41000 |     +0.0% |       0 |       0 |             0 |    172613
+    42000 |     +0.0% |       0 |       0 |             0 |    171613
+    43000 |     +0.0% |       0 |       0 |             0 |    170613
+    44000 |     +0.0% |       0 |       0 |             0 |    169613
+    45000 |     +0.0% |       0 |       0 |             0 |    168613
+    46000 |     +0.0% |       0 |       0 |             0 |    167613
+    47000 |     +0.0% |       0 |       0 |             0 |    166613
+    48000 |     +0.0% |       0 |       0 |             0 |    165613
+    49000 |     +0.0% |       0 |       0 |             0 |    164613
+    50000 |     +0.0% |       0 |       0 |             0 |    163613
+    51000 |     +0.0% |       0 |       0 |             0 |    162613
+    52000 |     +0.0% |       0 |       0 |             0 |    161613
+    53000 |     +0.0% |       0 |       0 |             0 |    160613
+    54000 |     +0.0% |       0 |       0 |             0 |    159613
+    55000 |     +0.0% |       0 |       0 |             0 |    158613
+    56000 |     +0.0% |       0 |       0 |             0 |    157613
+    57000 |     +0.0% |       0 |       0 |             0 |    156613
+    58000 |     +0.0% |       0 |       0 |             0 |    155613
+    59000 |     +0.0% |       0 |       0 |             0 |    154613
+    60000 |     +0.0% |       0 |       0 |             0 |    153613
+    61000 |     +0.0% |       0 |       0 |             0 |    152613
+    62000 |     +0.0% |       0 |       0 |             0 |    151613
+    63000 |     +0.0% |       0 |       0 |             0 |    150613
+    64000 |     +0.0% |       0 |       0 |             0 |    149613
+    65000 |     +0.0% |       0 |       0 |             0 |    148613
+    66000 |     +0.0% |       0 |       0 |             0 |    147613
+    67000 |     +0.0% |       0 |       0 |             0 |    146613
+    68000 |     +0.0% |       0 |       0 |             0 |    145613
+    69000 |     +0.0% |       0 |       0 |             0 |    144613
+    70000 |     +0.0% |       0 |       0 |             0 |    143613
+    71000 |     +0.0% |       0 |       0 |             0 |    142613
+    72000 |     +0.0% |       0 |       0 |             0 |    141613
+    73000 |     +0.0% |       0 |       0 |             0 |    140613
+    74000 |     +0.0% |       0 |       0 |             0 |    139613
+    75000 |     +0.0% |       0 |       0 |             0 |    138613
+    76000 |     +0.0% |       0 |       0 |             0 |    137613
+    77000 |     +0.0% |       0 |       0 |             0 |    136613
+    78000 |     +0.0% |       0 |       0 |             0 |    135613
+    79000 |     +0.0% |       0 |       0 |             0 |    134613
+    80000 |     +0.0% |       0 |       0 |             0 |    133613
+    81000 |     +0.0% |       0 |       0 |             0 |    132613
+    82000 |     +0.0% |       0 |       0 |             0 |    131613
+    83000 |     +0.0% |       0 |       0 |             0 |    130613
+    84000 |     +0.0% |       0 |       0 |             0 |    129613
+    85000 |     +0.0% |       0 |       0 |             0 |    128613
+    86000 |     +0.0% |       0 |       0 |             0 |    127613
+    87000 |     +0.0% |       0 |       0 |             0 |    126613
+    88000 |     +0.0% |       0 |       0 |             0 |    125613
+    89000 |     +0.0% |       0 |       0 |             0 |    124613
+    90000 |     +0.0% |       0 |       0 |             0 |    123613
+    91000 |     +0.0% |       0 |       0 |             0 |    122613
+    92000 |     +0.0% |       0 |       0 |             0 |    121613
+    93000 |     +0.0% |       0 |       0 |             0 |    120613
+    94000 |     +0.0% |       0 |       0 |             0 |    119613
+    95000 |     +0.0% |       0 |       0 |             0 |    118613
+    96000 |     +0.0% |       0 |       0 |             0 |    117613
+    97000 |     +0.0% |       0 |       0 |             0 |    116613
+    98000 |     +0.0% |       0 |       0 |             0 |    115613
+    99000 |     +0.0% |       0 |       0 |             0 |    114613
+   100000 |     +0.0% |       0 |       0 |             0 |    113613
+   101000 |     +0.0% |       0 |       0 |             0 |    112613
+   102000 |     +0.0% |       0 |       0 |             0 |    111613
+   103000 |     +0.0% |       0 |       0 |             0 |    110613
+   104000 |     +0.0% |       0 |       0 |             0 |    109613
+   105000 |     +0.0% |       0 |       0 |             0 |    108613
+   106000 |     +0.0% |       0 |       0 |             0 |    107613
+   107000 |     +0.0% |       0 |       0 |             0 |    106613
+   108000 |     +0.0% |       0 |       0 |             0 |    105613
+   109000 |     +0.0% |       0 |       0 |             0 |    104613
+   110000 |     +0.0% |       0 |       0 |             0 |    103613
+   111000 |     +0.0% |       0 |       0 |             0 |    102613
+   112000 |     +0.0% |       0 |       0 |             0 |    101613
+   113000 |     +0.0% |       0 |       0 |             0 |    100613
+   114000 |     +0.0% |       0 |       0 |             0 |     99613
+   115000 |     +0.0% |       0 |       0 |             0 |     98613
+   116000 |     +0.0% |       0 |       0 |             0 |     97613
+   117000 |     +0.0% |       0 |       0 |             0 |     96613
+   118000 |     +0.0% |       0 |       0 |             0 |     95613
+   119000 |     +0.0% |       0 |       0 |             0 |     94613
+   120000 |     +0.0% |       0 |       0 |             0 |     93613
+   121000 |     +0.0% |       0 |       0 |             0 |     92613
+   122000 |     +0.0% |       0 |       0 |             0 |     91613
+   123000 |     +0.0% |       0 |       0 |             0 |     90613
+   124000 |     +0.0% |       0 |       0 |             1 |     89613
+   125000 |     +0.0% |       0 |       0 |             1 |     88613
+[WARNING RSZ-0104] Net _124337_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124325_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124305_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124285_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124265_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124241_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124237_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124225_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124221_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124201_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124181_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124177_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124169_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124157_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124133_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124129_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124121_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124093_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124089_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124073_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124065_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124037_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124033_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124029_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124021_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124001_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123989_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123981_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123977_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123973_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123965_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123957_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123937_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123881_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123861_ only has one pin. Check if it is intended to be dangling.
+   126000 |     +0.0% |       0 |       0 |             1 |     87613
+[WARNING RSZ-0104] Net _123845_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123821_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123801_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123781_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123777_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123773_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123769_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123749_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123733_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123709_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123705_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123701_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123697_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123681_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123677_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123673_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123665_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123653_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123637_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123633_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123625_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123601_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123597_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123593_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123589_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123577_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123573_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123565_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123561_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123529_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123525_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123517_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123513_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123501_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123497_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123457_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123441_ only has one pin. Check if it is intended to be dangling.
+   127000 |     +0.0% |       0 |       0 |             1 |     86613
+   128000 |     +0.0% |       0 |       0 |             1 |     85613
+   129000 |     +0.0% |       0 |       0 |             1 |     84613
+   130000 |     +0.0% |       0 |       0 |             1 |     83613
+   131000 |     +0.0% |       0 |       0 |             1 |     82613
+   132000 |     +0.0% |       0 |       0 |             1 |     81613
+   133000 |     +0.0% |       0 |       0 |             1 |     80613
+   134000 |     +0.0% |       0 |       0 |             1 |     79613
+   135000 |     +0.0% |       0 |       0 |             1 |     78613
+   136000 |     +0.0% |       0 |       0 |             1 |     77613
+   137000 |     +0.0% |       0 |       0 |             1 |     76613
+   138000 |     +0.0% |       0 |       0 |             1 |     75613
+   139000 |     +0.0% |       0 |       0 |             1 |     74613
+   140000 |     +0.0% |       0 |       0 |             1 |     73613
+   141000 |     +0.0% |       0 |       0 |             1 |     72613
+   142000 |     +0.0% |       0 |       0 |             1 |     71613
+   143000 |     +0.0% |       0 |       0 |             3 |     70613
+   144000 |     +0.0% |       0 |       4 |             8 |     69613
+   145000 |     +0.0% |       0 |       4 |             8 |     68613
+   146000 |     +0.0% |       0 |       4 |             8 |     67613
+   147000 |     +0.0% |       0 |       4 |             8 |     66613
+   148000 |     +0.0% |       0 |       4 |             8 |     65613
+   149000 |     +0.0% |       0 |       5 |             9 |     64613
+   150000 |     +0.0% |       0 |       5 |             9 |     63613
+   151000 |     +0.0% |       0 |       5 |             9 |     62613
+[WARNING RSZ-0104] Net _124373_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124369_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124365_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124361_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124357_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124353_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124349_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124345_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124341_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124333_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124329_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124321_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124317_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124313_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124309_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124301_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124297_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124293_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124289_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124281_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124277_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124273_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124269_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124261_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124257_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124253_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124249_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124245_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124233_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124229_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124217_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124213_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124209_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124205_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124197_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124193_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124189_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124185_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124173_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124165_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124161_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124153_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124149_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124145_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124141_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124137_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124125_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124117_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124113_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124109_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124105_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124101_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124097_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124085_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124081_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124077_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124069_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124061_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124057_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124053_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124049_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124045_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124041_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124025_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124017_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124013_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124009_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _124005_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123997_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123993_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123985_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123969_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123961_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123953_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123949_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123945_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123941_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123933_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123929_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123925_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123921_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123917_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123913_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123909_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123905_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123901_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123897_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123893_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123889_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123885_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123877_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123873_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123869_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123865_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123857_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123853_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123849_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123841_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123837_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123833_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123829_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123825_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123817_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123813_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123809_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123805_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123797_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123793_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123789_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123785_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123765_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123761_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123757_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123753_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123745_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123741_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123737_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123729_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123725_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123721_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123717_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123713_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123693_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123689_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123685_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123669_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123661_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123657_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123649_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123645_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123641_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123629_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123621_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123617_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123613_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123609_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123605_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123585_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123581_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123569_ only has one pin. Check if it is intended to be dangling.
+   152000 |     +0.0% |       0 |       5 |             9 |     61613
+[WARNING RSZ-0104] Net _123557_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123553_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123549_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123545_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123541_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123537_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123533_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123521_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123509_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123505_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123493_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123489_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123485_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123481_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123477_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123473_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123469_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123465_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123461_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123453_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123449_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123445_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123437_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123433_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123429_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123425_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123421_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123417_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123413_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123409_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123405_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123401_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123397_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123393_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123389_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123385_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123381_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123377_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123373_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123369_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123365_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123361_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123357_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _123353_ only has one pin. Check if it is intended to be dangling.
+   153000 |     +0.0% |       0 |       5 |             9 |     60613
+   154000 |     +0.0% |       0 |       5 |             9 |     59613
+   155000 |     +0.0% |       0 |       5 |             9 |     58613
+   156000 |     +0.0% |       0 |       5 |             9 |     57613
+   157000 |     +0.0% |       0 |       5 |             9 |     56613
+   158000 |     +0.0% |       0 |       5 |             9 |     55613
+   159000 |     +0.0% |       0 |       5 |            10 |     54613
+[WARNING RSZ-0104] Net _117617_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107662_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107661_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _117596_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107660_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107763_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107762_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107761_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107760_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107759_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107758_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107757_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107756_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107755_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107754_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107659_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107753_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107752_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107751_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107750_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107749_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107748_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107747_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107746_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107745_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107744_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107656_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107743_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107742_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107737_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107736_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107731_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107730_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107725_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107724_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107719_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107718_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107655_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107713_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107712_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107707_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107706_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107705_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107704_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107703_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107702_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107701_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107700_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107650_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107699_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107698_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107697_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107696_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107695_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107694_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107693_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107692_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107688_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107687_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107649_ only has one pin. Check if it is intended to be dangling.
+   160000 |     +0.0% |       0 |       5 |            10 |     53613
+[WARNING RSZ-0104] Net _107686_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107685_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107684_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107683_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107682_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107681_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107680_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107679_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107678_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107677_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107644_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107676_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107675_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107674_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107673_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107672_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107671_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107670_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107669_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107668_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107667_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107643_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107780_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107779_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _117595_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _112846_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107900_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107899_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107898_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107897_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107896_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107895_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107894_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107893_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107892_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107891_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107778_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107890_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107889_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107887_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107886_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107881_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107880_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107875_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107874_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107869_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107868_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107777_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107863_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107862_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107861_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107860_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107855_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107854_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107853_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107852_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107847_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107846_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107776_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107845_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107844_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107843_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107842_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107841_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107840_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107839_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107838_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107836_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107835_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107774_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107830_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107829_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107824_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107823_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107818_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107817_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107812_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107811_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107808_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107807_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107773_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107806_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107805_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _112844_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107804_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107803_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107802_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _112842_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _112841_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _112847_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107801_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107768_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107799_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107797_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107795_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107787_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107786_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107785_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107784_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107783_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107782_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107781_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107767_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107409_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107408_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107407_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _117598_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107477_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107406_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107476_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107475_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107474_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107473_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107472_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107471_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107470_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107469_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107468_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107467_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107405_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107466_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _112852_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107465_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107464_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _112850_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _112849_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107462_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107460_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107458_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107452_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107404_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107451_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107450_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107449_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107448_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107447_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107446_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107445_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107444_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107443_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107442_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107402_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107440_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107439_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107438_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107437_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107436_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107434_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107433_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107432_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107431_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107430_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107401_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107429_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107428_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107427_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107426_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107425_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107424_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107423_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107422_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107421_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107420_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107400_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107419_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107418_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107417_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107416_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107415_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107414_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107413_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107412_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107411_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107410_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107399_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107487_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107486_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107485_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _117597_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107592_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107484_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107591_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107590_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107589_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107588_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107587_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107586_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107584_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107583_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107578_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107577_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107483_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107573_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107572_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107571_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107570_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107565_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107564_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107559_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107558_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107553_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107552_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107482_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107551_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107550_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107549_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107548_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107547_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107546_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107545_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107544_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107543_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107542_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107481_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107537_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107536_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107531_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107530_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107525_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107524_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107519_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107518_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107513_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107512_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107480_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107507_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107506_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107505_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107504_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107503_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107502_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107501_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107500_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107499_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107498_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107479_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107497_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107496_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107495_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107494_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107493_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107492_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107491_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107490_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107489_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107488_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107478_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107270_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107269_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107268_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107267_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _117600_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107324_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107323_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107265_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107322_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107321_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107320_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107319_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107318_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107317_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107316_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107315_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107314_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107313_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107264_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107312_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107311_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107310_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107309_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107308_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107307_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107306_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107305_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107304_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107303_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107263_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107302_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107301_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107300_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107299_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107298_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107297_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107296_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107295_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107294_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107292_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107262_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107291_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107290_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107289_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107288_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107287_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107286_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107285_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107283_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107282_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107281_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107261_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107280_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107279_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107278_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107277_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107276_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107275_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107274_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107273_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107272_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107271_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107260_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107340_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107337_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107336_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107333_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _117599_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107390_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107389_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107332_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107388_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107387_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107386_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107385_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107384_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107383_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107382_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107381_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107380_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107379_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107330_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107378_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107377_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107376_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107375_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107374_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107373_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107372_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107371_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107370_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107369_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107329_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107368_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107367_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107366_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107365_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107364_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107363_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107362_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107361_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107360_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107359_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107327_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107358_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107357_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107356_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107354_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107353_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107352_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107351_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _112855_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107350_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107349_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107326_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107348_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107347_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107346_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107345_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _112854_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _112074_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _112853_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _112268_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107343_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107341_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107325_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107144_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107142_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107141_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107140_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107139_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _117602_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107190_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107188_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107186_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107138_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107185_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107184_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107183_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107182_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107181_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107180_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107179_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107178_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107177_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107175_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107137_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107174_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107173_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107172_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107171_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107170_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107169_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107168_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107167_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107166_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107165_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107136_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107164_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107163_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107162_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107161_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107160_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107159_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107158_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107157_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107156_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107155_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107135_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107154_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107153_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107152_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107151_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107150_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107149_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107148_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107147_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107146_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107145_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107134_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107200_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107199_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107198_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107197_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107196_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _117601_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107248_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107247_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107246_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107195_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107245_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107244_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107243_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107242_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107241_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107240_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107239_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107238_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107237_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107236_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107194_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107235_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107234_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107233_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107232_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107231_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107230_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107229_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _112822_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107228_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107226_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107193_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107225_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107224_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107221_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107220_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107216_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107215_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107214_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107213_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107212_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107211_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107192_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107210_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107209_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107208_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107207_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107206_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107205_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107204_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107203_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107202_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107201_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _107191_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106902_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106901_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106900_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106899_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106898_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106897_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _117606_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106935_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106934_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106933_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106932_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106896_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106931_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106930_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106929_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106928_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106927_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106185_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106926_ only has one pin. Check if it is intended to be dangling.
+   161000 |     +0.0% |       0 |       5 |            10 |     52613
+[WARNING RSZ-0104] Net _106925_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106924_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106923_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106895_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106922_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106921_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106920_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106919_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106918_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106917_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106916_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106915_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106914_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106913_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106894_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106912_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106911_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106910_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106909_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106908_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106907_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106906_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106905_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106904_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106903_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106893_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106945_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106944_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106943_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106942_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106941_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106940_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _117605_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106980_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106979_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106978_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106977_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106939_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106976_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106975_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106974_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106973_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106972_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106971_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106970_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106969_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106967_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106966_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106938_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106965_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106964_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106963_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106962_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106961_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106960_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106959_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106958_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106957_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106956_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106937_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106955_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106954_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106953_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106952_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106951_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106950_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106949_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106948_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106947_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106946_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106936_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106680_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106679_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106678_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106677_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106676_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106674_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106673_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _117608_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106705_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106703_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106702_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106701_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106700_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106672_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106699_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106698_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106697_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106696_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106695_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106694_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106693_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106692_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106691_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106690_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106671_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106689_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106688_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106687_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106176_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106686_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106685_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106684_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106683_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106682_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106681_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106670_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106715_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106714_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106713_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106712_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106711_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106710_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106709_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _117607_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106740_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106739_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106738_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106737_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106736_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106708_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106735_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106175_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106734_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106733_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106731_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106730_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106729_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106728_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106727_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106726_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106707_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106725_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106724_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106723_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106722_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106721_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106720_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106719_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106718_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106717_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106716_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _106706_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _108920_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _108919_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _108918_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _108917_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _108916_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _108915_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _108914_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _108913_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _117610_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _108936_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _108935_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _108934_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _108933_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _108932_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _108931_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _108912_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _108930_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _108929_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _108928_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _108927_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _108926_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _108925_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _108924_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _108923_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _108922_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _108921_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _108911_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _112813_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _112069_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _109206_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _109204_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _109203_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _109202_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _109201_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _109200_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _117609_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _109223_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _109222_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _109221_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _109220_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _109219_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] message limit (1000) reached. This message will no longer print.
+   162000 |     +0.0% |       0 |       8 |            14 |     51613
+   163000 |     +0.0% |       0 |       8 |            14 |     50613
+   164000 |     +0.0% |       0 |       8 |            14 |     49613
+   165000 |     +0.0% |       0 |       8 |            14 |     48613
+   166000 |     +0.0% |       0 |       8 |            14 |     47613
+   167000 |     +0.0% |       0 |       8 |            14 |     46613
+   168000 |     +0.0% |       0 |       8 |            14 |     45613
+   169000 |     +0.0% |       0 |       8 |            14 |     44613
+   170000 |     +0.0% |       0 |       8 |            14 |     43613
+   171000 |     +0.0% |       0 |       8 |            14 |     42613
+   172000 |     +0.0% |       0 |       8 |            14 |     41613
+   173000 |     +0.0% |       0 |       8 |            14 |     40613
+   174000 |     +0.0% |       0 |       8 |            14 |     39613
+   175000 |     +0.0% |       0 |       8 |            14 |     38613
+   176000 |     +0.0% |       0 |       8 |            14 |     37613
+   177000 |     +0.0% |       0 |       8 |            14 |     36613
+   178000 |     +0.0% |       0 |       8 |            14 |     35613
+   179000 |     +0.0% |       0 |       8 |            14 |     34613
+   180000 |     +0.0% |       0 |       8 |            14 |     33613
+   181000 |     +0.0% |       0 |       8 |            14 |     32613
+   182000 |     +0.0% |       0 |       8 |            14 |     31613
+   183000 |     +0.0% |       0 |       8 |            14 |     30613
+   184000 |     +0.0% |       0 |       8 |            14 |     29613
+   185000 |     +0.0% |       0 |       8 |            14 |     28613
+   186000 |     +0.0% |       0 |       8 |            14 |     27613
+   187000 |     +0.0% |       0 |       8 |            14 |     26613
+   188000 |     +0.0% |       0 |       8 |            14 |     25613
+   189000 |     +0.0% |       0 |       8 |            14 |     24613
+   190000 |     +0.0% |       0 |       8 |            14 |     23613
+   191000 |     +0.0% |       0 |       8 |            14 |     22613
+   192000 |     +0.0% |       0 |       8 |            14 |     21613
+   193000 |     +0.0% |       0 |       8 |            14 |     20613
+   194000 |     +0.0% |       0 |       8 |            14 |     19613
+   195000 |     +0.0% |       0 |       8 |            14 |     18613
+   196000 |     +0.0% |       0 |       8 |            14 |     17613
+   197000 |     +0.0% |       0 |       8 |            14 |     16613
+   198000 |     +0.0% |       0 |       8 |            14 |     15613
+   199000 |     +0.0% |       0 |       8 |            14 |     14613
+   200000 |     +0.0% |       0 |       8 |            14 |     13613
+   201000 |     +0.0% |       0 |       9 |            15 |     12613
+   202000 |     +0.0% |       0 |       9 |            15 |     11613
+   203000 |     +0.0% |       0 |       9 |            15 |     10613
+   204000 |     +0.0% |       0 |      12 |            18 |      9613
+   205000 |     +0.0% |       1 |      13 |            20 |      8613
+   206000 |     +0.0% |       1 |      13 |            20 |      7613
+   207000 |     +0.0% |       1 |      13 |            20 |      6613
+   208000 |     +0.0% |       1 |      13 |            20 |      5613
+   209000 |     +0.0% |       1 |      13 |            20 |      4613
+   210000 |     +0.0% |       1 |      13 |            20 |      3613
+   211000 |     +0.0% |       1 |      13 |            20 |      2613
+   212000 |     +0.0% |       1 |      13 |            20 |      1613
+   213000 |     +0.0% |       1 |      13 |            20 |       613
+    final |     +0.0% |       1 |      13 |            20 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0034] Found 1 slew violations.
+[INFO RSZ-0036] Found 19 capacitance violations.
+[INFO RSZ-0039] Resized 1 instances.
+[INFO RSZ-0038] Inserted 13 buffers in 20 nets.
+[INFO RSZ-0504] Runtime: 23.70s
+Took 24 seconds: repair_design -verbose
+global_route -start_incremental
+detailed_placement -quiet
+[INFO DPL-0009] Utilization: 72.3%
+[INFO DPL-0501] Legalized with 896 moves: displacement total 33.4 u, max 5.3 u; HPWL 1613064.2 -> 1613077.3 u (+0.0 %).
+[INFO DPL-0500] Runtime: 1.73s
+global_route -end_incremental -congestion_report_file /home/userone/sa_proj/build/orfs/reports/nangate45/sa_top/n16_t1p2_v2/congestion_post_repair_design.rpt
+Repair setup and hold violations...
+estimate_parasitics
+repair_timing -setup_margin 0.02 -hold_margin 0 -repair_tns 100 -verbose
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
+[INFO RSZ-0094] Found 53 endpoints with setup violations.
+[INFO RSZ-0099] Repairing 53 out of 53 (100.00%) violating endpoints...
+   Iter   | Removed | Resized | Inserted | Cloned |  Pin  |   Area   |    WNS   |    TNS     |  Viol  |  Worst
+          | Buffers |  Gates  | Buffers  |  Gates | Swaps |          |          |            | Endpts | Endpoint
+------------------------------------------------------------------------------------------------------------------------------
+       0* |       0 |       0 |        0 |      0 |     0 |    +0.0% |    0.006 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+       2* |       0 |       0 |        0 |      0 |     0 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+      10* |       0 |       4 |        1 |      0 |     2 |    +0.0% |   -0.002 |       -0.0 |     53 | u_array.row\[3\].col\[1\].u_pe.sh\[30\]$_DFF_P_/D
+      13* |       0 |       2 |        1 |      0 |     0 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+      15* |       0 |       2 |        2 |      0 |     0 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+      19* |       0 |       4 |        3 |      0 |     0 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+      20* |       0 |       4 |        3 |      0 |     0 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+      21* |       0 |       5 |        3 |      0 |     0 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+      24* |       0 |       5 |        3 |      0 |     0 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+      30* |       0 |       7 |        4 |      0 |     2 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+      30* |       0 |       7 |        4 |      0 |     2 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+      40* |       0 |      12 |        4 |      0 |     6 |    +0.0% |   -0.004 |       -0.0 |     53 | u_array.row\[3\].col\[1\].u_pe.sh\[30\]$_DFF_P_/D
+      49* |       0 |       8 |        4 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+      50* |       0 |       8 |        4 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+      51* |       0 |       9 |        4 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+      53* |       0 |      10 |        4 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+      54* |       0 |      10 |        4 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+      57* |       0 |      10 |        6 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+      59* |       0 |      10 |        7 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+      60* |       0 |      10 |        7 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+      61* |       0 |      10 |        8 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+      63* |       0 |      11 |        8 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+      70* |       0 |      16 |        9 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+      70* |       0 |      16 |        9 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+      79* |       0 |      16 |        9 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+      80* |       0 |      16 |        9 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+      81* |       0 |      16 |       10 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+      83* |       0 |      17 |       10 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+      85* |       0 |      18 |       10 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+      87* |       0 |      18 |       11 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+      89* |       0 |      19 |       11 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+      90* |       0 |      19 |       11 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+      91* |       0 |      19 |       12 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+      93* |       0 |      19 |       13 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+      95* |       0 |      19 |       14 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+      97* |       0 |      20 |       14 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+      99* |       0 |      21 |       14 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+     100* |       0 |      21 |       14 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+     102* |       0 |      21 |       14 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+     104* |       0 |      21 |       16 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+     106* |       0 |      21 |       17 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+     109* |       0 |      22 |       18 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+     110* |       0 |      22 |       18 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+     111* |       0 |      23 |       18 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+     113* |       0 |      24 |       18 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+     115* |       0 |      25 |       18 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+     117* |       0 |      25 |       20 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+     118* |       0 |      25 |       20 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+     119* |       0 |      25 |       20 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+     120* |       0 |      25 |       20 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+     120* |       0 |      25 |       20 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+     123* |       0 |      25 |       20 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+     124* |       0 |      25 |       20 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+     126* |       0 |      26 |       20 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+     127* |       0 |      26 |       20 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+     129* |       0 |      27 |       20 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+     130* |       0 |      27 |       20 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+     131* |       0 |      28 |       20 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+     133* |       0 |      29 |       20 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+     135* |       0 |      30 |       20 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+     137* |       0 |      30 |       21 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+     138* |       0 |      30 |       21 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+     140* |       0 |      31 |       21 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+     140* |       0 |      31 |       21 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+     142* |       0 |      32 |       21 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+     145* |       0 |      34 |       21 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+     147* |       0 |      35 |       21 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+     148* |       0 |      35 |       21 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+     148* |       0 |      35 |       21 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     53 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+    final |       0 |      35 |       21 |      0 |     3 |    +0.0% |    0.005 |        0.0 |     10 | u_array.row\[15\].col\[9\].u_pe.acc\[31\]$_DFF_PN0_/D
+------------------------------------------------------------------------------------------------------------------------------
+[INFO RSZ-0045] Inserted 21 buffers, 1 to split loads.
+[INFO RSZ-0051] Resized 35 instances: 35 up, 0 up match, 0 down, 0 VT
+[INFO RSZ-0043] Swapped pins on 3 instances.
+[WARNING RSZ-0062] Unable to repair all setup violations.
+[INFO RSZ-0505] Runtime: 9.75s
+[INFO RSZ-0046] Found 66 endpoints with hold violations.
+Iteration | Resized | Buffers | Cloned Gates |   Area   |   WNS   |   TNS   | Endpoint
+--------------------------------------------------------------------------------------
+        0 |       0 |       0 |            0 |    +0.0% |  -0.012 |  -0.278 | u_in.a0[30]$_DFF_P_/D
+       10 |       0 |       9 |            0 |    +0.0% |  -0.007 |  -0.193 | u_in.a0[29]$_DFF_P_/D
+       20 |       0 |      19 |            0 |    +0.0% |  -0.006 |  -0.127 | u_in.a0[7]$_DFF_P_/D
+       30 |       0 |      29 |            0 |    +0.0% |  -0.004 |  -0.078 | u_in.a0[25]$_DFF_P_/D
+       40 |       0 |      39 |            0 |    +0.0% |  -0.003 |  -0.045 | u_in.a0[10]$_DFF_P_/D
+       50 |       0 |      49 |            0 |    +0.0% |  -0.002 |  -0.020 | u_in.a0[18]$_DFF_P_/D
+       60 |       0 |      59 |            0 |    +0.0% |  -0.001 |  -0.004 | u_in.b0[94]$_DFF_P_/D
+    final |       0 |      65 |            0 |    +0.0% |   0.000 |   0.000 | u_in.b0[77]$_DFF_P_/D
+--------------------------------------------------------------------------------------
+[INFO RSZ-0032] Inserted 65 hold buffers.
+[INFO RSZ-0506] Runtime: 2.00s
+Took 12 seconds: repair_timing -setup_margin 0.02 -hold_margin 0 -repair_tns 100 -verbose
+global_route -start_incremental
+detailed_placement -quiet
+[INFO DPL-0009] Utilization: 72.4%
+[INFO DPL-0501] Legalized with 6278 moves: displacement total 910.4 u, max 14.2 u; HPWL 1613161.3 -> 1613894.0 u (+0.0 %).
+[INFO DPL-0500] Runtime: 15.44s
+Took 16 seconds: detailed_placement -quiet
+check_placement -placeable -verbose
+global_route -end_incremental -congestion_report_file /home/userone/sa_proj/build/orfs/reports/nangate45/sa_top/n16_t1p2_v2/congestion_post_repair_timing.rpt
+estimate_parasitics
+Repair antennas...
+[WARNING GRT-0246] No diode with LEF class CORE ANTENNACELL found.
+check_placement -placeable -verbose
+[INFO ANT-0002] Found 0 net violations.
+[INFO ANT-0001] Found 0 pin violations.
+Estimate parasitics...
+estimate_parasitics
+Report metrics stage 5, global route...
+
+==========================================================================
+global route report_design_area
+--------------------------------------------------------------------------
+Design area 329866 um^2 72% utilization.
+[INFO FLW-0007] clock core_clock period 1.200000
+[INFO FLW-0008] Clock core_clock period 1.135
+[INFO FLW-0009] Clock core_clock slack 0.005
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/sa_top/n16_t1p2_v2/updated_clks.sdc
+[INFO FLW-0011] Path endpoint path count 54787
+write_sdc -no_timestamp /home/userone/sa_proj/build/orfs/results/nangate45/sa_top/n16_t1p2_v2/5_1_grt.sdc
+write_db /home/userone/sa_proj/build/orfs/results/nangate45/sa_top/n16_t1p2_v2/5_1_grt.odb
+Elapsed time: 5:24.15[h:]min:sec. CPU time: user 2094.98 sys 419.31 (775%). Peak memory: 2514612KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+5_1_grt                .odb        324     2514     7.76     2455 388fb4152d
+5_1_grt                .sdc                                       fa08d8d30d

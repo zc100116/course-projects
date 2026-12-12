@@ -37,4 +37,26 @@ for mod in re.split(r"(?<=endmodule\n)", src):
     out.append(mod)
 open(p, "w").write("".join(out))
 EOF
+# Integrated clock gates: their liberty statetable is not read by yosys, so the
+# models are written here (latch transparent while CK is low, GCK = CK & latch).
+for x in 1 2 4 8; do
+  cat >> "$OUT" <<EOV
+
+module CLKGATE_X$x (CK, E, GCK);
+  input CK, E;
+  output GCK;
+  reg IQ;
+  always @(CK or E) if (!CK) IQ = E;
+  assign GCK = CK & IQ;
+endmodule
+
+module CLKGATETST_X$x (CK, E, SE, GCK);
+  input CK, E, SE;
+  output GCK;
+  reg IQ;
+  always @(CK or E or SE) if (!CK) IQ = E | SE;
+  assign GCK = CK & IQ;
+endmodule
+EOV
+done
 echo "[gen_cell_models] $OUT ($(grep -c '^module' "$OUT") cells, $(grep -c 'reg \[8\*8:1\] gl_init_mode' "$OUT") flop types with power-up init)"

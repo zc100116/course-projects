@@ -12,6 +12,10 @@
 //   if (v_q && l_q)   {sh, sh_v} <= {sum, 1}      (load this tile's result)
 //   else              {sh, sh_v} <= {sh_in, sh_v_in}  (shift the chain up)
 //
+// Clock gating (two sa_icg per PE): acc is clocked only when v_q = 1 (a beat is
+// present); sh only when it is loaded or a valid result arrives from below
+// (load | sh_v_in), so an idle chain register gets no clock at all.
+//
 // Reset: only the control bits (v_q, l_q, sh_v) and acc are reset; data registers
 // are don't-care until their valid bit says otherwise.
 // -----------------------------------------------------------------------------
@@ -45,6 +49,9 @@ module sa_pe #(
     reg  [31:0] sh;
     reg         sh_v;
     wire [31:0] sum;
+    wire        load  = v_q & l_q;
+    wire        sh_en = load | sh_v_in;
+    wire        clk_acc, clk_sh;
 
     sa_mac #(
         .CPA_ARCH (CPA_ARCH)
@@ -61,24 +68,38 @@ module sa_pe #(
         b_q <= b_in;
     end
 
-    // control bits and accumulator
+    // clock gates
+    sa_icg u_icg_acc (
+        .clk  (clk),
+        .en   (v_q),
+        .gclk (clk_acc)
+    );
+
+    sa_icg u_icg_sh (
+        .clk  (clk),
+        .en   (sh_en),
+        .gclk (clk_sh)
+    );
+
+    // control bits
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             v_q <= 1'b0;
             l_q <= 1'b0;
-            acc <= 32'd0;
         end else begin
             v_q <= v_in;
             l_q <= l_in;
-            if (v_q)
-                acc <= l_q ? 32'd0 : sum;
         end
     end
 
-    // result chain
-    wire load = v_q & l_q;
+    // accumulator: clocked only while a beat is present (v_q)
+    always @(posedge clk_acc or negedge rst_n) begin
+        if (!rst_n) acc <= 32'd0;
+        else        acc <= l_q ? 32'd0 : sum;
+    end
 
-    always @(posedge clk) begin
+    // result chain: clocked only on load or when a valid result arrives from below
+    always @(posedge clk_sh) begin
         sh <= load ? sum : sh_in;
     end
 

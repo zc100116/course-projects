@@ -1,0 +1,79 @@
+=== corner ff: Nangate45_fast.lib, clock period 1.200000 ns
+slack max reg2reg 0.5138
+slack max in2reg  0.9904
+slack max reg2out 0.4397
+slack min reg2reg 0.0362
+slack min in2reg  0.1133
+slack min reg2out 0.5461
+worst slack max 0.4397
+worst slack min 0.0362
+tns max 0.0000
+tns min 0.0000
+Clock core_clock
+ 0.2516 source latency u_array.row[12].col[12].u_pe.sh_v$_DFF_PN0_/CK ^
+-0.2127 target latency u_array.row[11].col[12].u_pe.u_icg_sh.u_cg/CK ^
+ 0.0000 CRPR
+--------------
+ 0.0389 setup skew
+
+Startpoint: u_in.hist[27]$_DFF_PN0_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: in_ready (output port clocked by core_clock)
+Path Group: core_clock
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                            0.000    0.000   clock core_clock (rise edge)
+                            0.241    0.241   clock network delay (propagated)
+                   0.009    0.000    0.241 ^ u_in.hist[27]$_DFF_PN0_/CK (DFFR_X1)
+     9   45.489    0.038    0.096    0.337 v u_in.hist[27]$_DFF_PN0_/Q (DFFR_X1)
+     1   39.078    0.013    0.042    0.379 v place26842/Z (BUF_X2)
+     1    6.645    0.031    0.068    0.447 ^ _219398_/ZN (NOR3_X1)
+     2   25.719    0.024    0.032    0.479 v _219399_/ZN (NAND4_X4)
+     2    3.014    0.012    0.027    0.507 ^ _219400_/ZN (NAND3_X1)
+     1    0.261    0.003    0.013    0.520 ^ output262/Z (BUF_X1)
+                   0.003    0.000    0.520 ^ in_ready (out)
+                                     0.520   data arrival time
+
+                            1.200    1.200   clock core_clock (rise edge)
+                            0.000    1.200   clock network delay (propagated)
+                            0.000    1.200   clock reconvergence pessimism
+                           -0.240    0.960   output external delay
+                                     0.960   data required time
+---------------------------------------------------------------------------------
+                                     0.960   data required time
+                                    -0.520   data arrival time
+---------------------------------------------------------------------------------
+                                     0.440   slack (MET)
+
+
+Startpoint: u_in.skew[12].g_delay.a_d[95]$_DFF_P_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: u_in.skew[12].g_delay.a_d[104]$_DFF_P_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                            0.000    0.000   clock core_clock (rise edge)
+                            0.240    0.240   clock network delay (propagated)
+                   0.008    0.000    0.240 ^ u_in.skew[12].g_delay.a_d[95]$_DFF_P_/CK (DFF_X1)
+     1    1.278    0.005    0.051    0.291 ^ u_in.skew[12].g_delay.a_d[95]$_DFF_P_/Q (DFF_X1)
+                   0.005    0.000    0.291 ^ u_in.skew[12].g_delay.a_d[104]$_DFF_P_/D (DFF_X1)
+                                     0.291   data arrival time
+
+                            0.000    0.000   clock core_clock (rise edge)
+                            0.251    0.251   clock network delay (propagated)
+                            0.000    0.251   clock reconvergence pessimism
+                                     0.251 ^ u_in.skew[12].g_delay.a_d[104]$_DFF_P_/CK (DFF_X1)
+                            0.004    0.255   library hold time
+                                     0.255   data required time
+---------------------------------------------------------------------------------
+                                     0.255   data required time
+                                    -0.291   data arrival time
+---------------------------------------------------------------------------------
+                                     0.036   slack (MET)
+
+
