@@ -1,0 +1,4 @@
+=== post-route power, nangate45 typical, clock 1.200000 ns
+=== (1) default activity
+Annotated 151565 pin activities.
+=== (2) VCD activity: gate-level simulation of the routed netlist, window 3000 .. 772200 ps (VCD time unit)

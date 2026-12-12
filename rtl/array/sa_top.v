@@ -11,7 +11,8 @@
 //           edge t_L + 2 + 2i + j, where t_L is the edge that accepted the
 //           tile's last beat (spec sec. 3.3). No back-pressure on the outputs.
 //   Overlap: the next tile computes while the previous one drains; in_ready
-//           enforces >= 2N-1 cycles between the last beats of two tiles.
+//           refuses a last beat that would end an even number d <= 2N-2 of
+//           cycles after an earlier tile's last beat (odd distances are free).
 // -----------------------------------------------------------------------------
 module sa_top #(
     parameter integer N        = 8,

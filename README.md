@@ -2,6 +2,19 @@
 
 2026 秋《数字集成电路设计》课程作业。设计、验证与后端实现全部使用开源工具，在课程虚拟机（`ssh sim-vm`）上运行。
 
+## 课程设计报告（v2）
+
+[在线阅读 Markdown](outputs/12_脉动阵列_课程设计报告.md) · [单文件 HTML](outputs/12_脉动阵列_课程设计报告.html) · [实验记录索引](outputs/evidence/INDEX.md)
+
+下载 HTML 后可离线查看全部插图。8×8 和 16×16 的网表、约束、时序报告及验证日志归档在 [s6-v2](outputs/evidence/s6-v2/)。报告第 5.4 节分别列出独立形式验证与流程内置检查的结果，第 6.4 节和第 9 节说明多工艺角时序限制。
+
+在工程根目录重新生成索引和报告：
+
+```bash
+python3 scripts/evidence_index.py
+python3 scripts/md2html.py outputs/12_脉动阵列_课程设计报告.md outputs/12_脉动阵列_课程设计报告.html
+```
+
 ## 目录
 
 | 目录 | 内容 |

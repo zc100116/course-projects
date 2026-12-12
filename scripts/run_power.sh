@@ -7,7 +7,8 @@
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd); cd "$ROOT"
 OUT=${1:-outputs/evidence/s4-impl/power}
-RES=build/orfs/results/nangate45/sa_top/n8_t1p2
+RES=${RES:-build/orfs/results/nangate45/sa_top/n8_t1p2}
+export GL_NETLIST=$RES/6_final.v
 PY=/opt/eda-open/python-env-20261204/bin/python3
 mkdir -p "$OUT" build/power
 export PATH=$ROOT/scripts/bin:$PATH

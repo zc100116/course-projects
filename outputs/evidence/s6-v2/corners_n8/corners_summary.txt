@@ -1,0 +1,6 @@
+corner PVT                   WNS        TNS  r2r setup   r2r hold  in2r hold r2out hold   hold TNS   f_max r2r
+ss     SS 0.95V 125C     -3.1332 -9762.5137    -3.1332     0.2185    -0.4555     1.4278   -60.0764       230.8
+tt     TT 1.10V 25C       0.0199     0.0000     0.0199     0.0724     0.0290     0.6136     0.0000       847.4
+ff     FF 1.25V 0C        0.5171     0.0000     0.5171     0.0428     0.1124     0.4672     0.0000      1464.3
+clock period 1.2000 ns; slacks in ns; WNS/TNS: setup, all paths; r2r = reg-to-reg, in2r = input-to-reg, r2out = reg-to-output;
+f_max r2r = 1 / (period - reg-to-reg setup WNS) in MHz (IO paths depend on the assumed 20 % IO delays)

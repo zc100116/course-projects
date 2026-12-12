@@ -35,7 +35,8 @@ proc view_reset {} {
 proc snap {name {area ""}} {
   set h [ord::dbu_to_microns [[[ord::get_db_block] getBBox] getDY]]
   set res [expr {double($h) / $::px}]
-  set f $::out/stage_${name}.png
+  set ext [expr {[info exists ::env(IMG_EXT)] ? $::env(IMG_EXT) : "png"}]
+  set f $::out/stage_${name}.$ext
   if {$area eq ""} {
     save_image -resolution $res $f
   } else {

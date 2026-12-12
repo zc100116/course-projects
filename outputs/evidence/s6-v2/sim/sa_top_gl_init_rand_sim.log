@@ -1,0 +1,72 @@
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.12.4 interpreter at /opt/eda-open/python-env-20261204/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 12345
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /opt/eda-open/python-env-20261204/lib64/python3.12/site-packages/cocotb
+     0.00ns WARNING  py.warnings                        /opt/eda-open/python-env-20261204/lib64/python3.12/site-packages/cocotb/_init.py:102: DeprecationWarning: COCOTB_TESTCASE is deprecated in favor of COCOTB_TEST_FILTER
+                                                          _setup_regression_manager()
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_sa_top.t1_directed_single_tile (1/7)
+                                                            One 8x8x8 tile, small values, no bubbles: values and output timing.
+   670.00ns INFO     cocotb.sa_top                      C[0][:] = [44, 47, 30, 48, 41, 44, 47, 30] (matches numpy)
+   670.00ns INFO     cocotb.sa_top                      t1_directed_single_tile: tiles=1 results=64/64 value_errors=0 timing_errors=0 stall_cycles=0 controller_errors=0
+   670.00ns INFO     cocotb.regression                  test_sa_top.t1_directed_single_tile passed
+   670.00ns INFO     cocotb.regression                  running test_sa_top.t2_modes_and_corners (2/7)
+                                                            All four signed/unsigned modes with extreme operands, K = 16.
+  3830.00ns INFO     cocotb.sa_top                      mode UU, all operands 0x80, K=16 -> C[0][0] = 262144
+  3830.00ns INFO     cocotb.sa_top                      mode US, all operands 0x80, K=16 -> C[0][0] = -262144
+  3830.00ns INFO     cocotb.sa_top                      mode SU, all operands 0x80, K=16 -> C[0][0] = -262144
+  3830.00ns INFO     cocotb.sa_top                      mode SS, all operands 0x80, K=16 -> C[0][0] = 262144
+  3830.00ns INFO     cocotb.sa_top                      t2_modes_and_corners: tiles=16 results=1024/1024 value_errors=0 timing_errors=0 stall_cycles=0 controller_errors=0
+  3830.00ns INFO     cocotb.regression                  test_sa_top.t2_modes_and_corners passed
+  3830.00ns INFO     cocotb.regression                  running test_sa_top.t3_random_stream (3/7)
+                                                            150 back-to-back tiles, random K in [1, 48], random modes, 20% input bubbles.
+ 45640.00ns INFO     cocotb.sa_top                      distances between last beats: min 1, 40 of 149 below 2N-1 (all odd)
+ 45640.00ns INFO     cocotb.sa_top                      t3_random_stream: tiles=150 results=9600/9600 value_errors=0 timing_errors=0 stall_cycles=52 controller_errors=0
+ 45640.00ns INFO     cocotb.regression                  test_sa_top.t3_random_stream passed
+ 45640.00ns INFO     cocotb.regression                  running test_sa_top.t4_backpressure (4/7)
+                                                            Short tiles (K = 1..4) back to back: in_ready follows the collision rule exactly.
+ 47420.00ns INFO     cocotb.sa_top                      distances between last beats: [3, 13, 5, 11, 5, 11, 5, 11, 5, 11, 5, 11, 5, 11, 5] (model [3, 13, 5, 11, 5, 11, 5, 11, 5, 11, 5, 11, 5, 11, 5])
+ 47420.00ns INFO     cocotb.sa_top                      t4_backpressure: tiles=16 results=1024/1024 value_errors=0 timing_errors=0 stall_cycles=78 controller_errors=0
+ 47420.00ns INFO     cocotb.regression                  test_sa_top.t4_backpressure passed
+ 47420.00ns INFO     cocotb.regression                  running test_sa_top.t5_tiled_gemm (5/7)
+                                                            A full 40 x 24 @ 24 x 56 signed GEMM computed tile by tile (5 x 7 tiles).
+ 56420.00ns INFO     cocotb.sa_top                      GEMM 40x24 @ 24x56 = 40x56 via 35 tiles: all 2240 results match numpy; C[0][:4] = [26607, 29259, 19965, 21185]
+ 56420.00ns INFO     cocotb.sa_top                      t5_tiled_gemm: tiles=35 results=2240/2240 value_errors=0 timing_errors=0 stall_cycles=0 controller_errors=0
+ 56420.00ns INFO     cocotb.regression                  test_sa_top.t5_tiled_gemm passed
+ 56420.00ns INFO     cocotb.regression                  running test_sa_top.t6_long_accumulation (6/7)
+                                                            K = 33025, UU 255*255: the largest K that cannot overflow (spec 3.2 rule 6).
+387270.01ns INFO     cocotb.sa_top                      K=33025: C[0][0] = 2147450625 = 65025*K (2^31-1 = 2147483647)
+387270.01ns INFO     cocotb.sa_top                      t6_long_accumulation: tiles=1 results=64/64 value_errors=0 timing_errors=0 stall_cycles=0 controller_errors=0
+387270.01ns INFO     cocotb.regression                  test_sa_top.t6_long_accumulation passed
+387270.01ns INFO     cocotb.regression                  running test_sa_top.t7_small_k_throughput (7/7)
+                                                            Bubble-free streams of K = 2..2N-2 tiles: the distances between last beats must equal
+395540.01ns INFO     cocotb.sa_top                      K= 2: distances [3, 13, 3, 13, 3], steady-state utilization 25.0% (fixed 2N-1 rule: 13.3%)
+395540.01ns INFO     cocotb.sa_top                      K= 3: distances [13, 3, 13, 3, 13, 3], steady-state utilization 37.5% (fixed 2N-1 rule: 20.0%)
+395540.01ns INFO     cocotb.sa_top                      K= 4: distances [13, 5, 11, 5, 11, 5], steady-state utilization 50.0% (fixed 2N-1 rule: 26.7%)
+395540.01ns INFO     cocotb.sa_top                      K= 5: distances [11, 5, 11, 5, 11, 5], steady-state utilization 62.5% (fixed 2N-1 rule: 33.3%)
+395540.01ns INFO     cocotb.sa_top                      K= 6: distances [11, 7, 9, 7, 9, 7], steady-state utilization 75.0% (fixed 2N-1 rule: 40.0%)
+395540.01ns INFO     cocotb.sa_top                      K= 7: distances [9, 7, 9, 7, 9, 7], steady-state utilization 87.5% (fixed 2N-1 rule: 46.7%)
+395540.01ns INFO     cocotb.sa_top                      K= 8: distances [9, 9, 9, 9, 9, 9], steady-state utilization 88.9% (fixed 2N-1 rule: 53.3%)
+395540.01ns INFO     cocotb.sa_top                      K= 9: distances [9, 9, 9, 9, 9, 9], steady-state utilization 100.0% (fixed 2N-1 rule: 60.0%)
+395540.01ns INFO     cocotb.sa_top                      K=10: distances [11, 11, 11, 11, 11, 11], steady-state utilization 90.9% (fixed 2N-1 rule: 66.7%)
+395540.01ns INFO     cocotb.sa_top                      K=11: distances [11, 11, 11, 11, 11, 11], steady-state utilization 100.0% (fixed 2N-1 rule: 73.3%)
+395540.01ns INFO     cocotb.sa_top                      K=12: distances [13, 13, 13, 13, 13, 13], steady-state utilization 92.3% (fixed 2N-1 rule: 80.0%)
+395540.01ns INFO     cocotb.sa_top                      K=13: distances [13, 13, 13, 13, 13, 13], steady-state utilization 100.0% (fixed 2N-1 rule: 86.7%)
+395540.01ns INFO     cocotb.sa_top                      K=14: distances [15, 15, 15, 15, 15, 15], steady-state utilization 93.3% (fixed 2N-1 rule: 93.3%)
+395540.01ns INFO     cocotb.sa_top                      t7_small_k_throughput: tiles=78 results=4992/4992 value_errors=0 timing_errors=0 stall_cycles=143 controller_errors=0
+395540.01ns INFO     cocotb.regression                  test_sa_top.t7_small_k_throughput passed
+395540.01ns INFO     cocotb.regression                  *********************************************************************************************
+                                                        ** TEST                                 STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *********************************************************************************************
+                                                        ** test_sa_top.t1_directed_single_tile   PASS         670.00           0.58       1149.05  **
+                                                        ** test_sa_top.t2_modes_and_corners      PASS        3160.00           5.00        632.54  **
+                                                        ** test_sa_top.t3_random_stream          PASS       41810.00         134.05        311.91  **
+                                                        ** test_sa_top.t4_backpressure           PASS        1780.00           2.05        867.13  **
+                                                        ** test_sa_top.t5_tiled_gemm             PASS        9000.00          36.16        248.90  **
+                                                        ** test_sa_top.t6_long_accumulation      PASS      330850.00         567.63        582.86  **
+                                                        ** test_sa_top.t7_small_k_throughput     PASS        8270.00         106.17         77.89  **
+                                                        *********************************************************************************************
+                                                        ** TESTS=7 PASS=7 FAIL=0 SKIP=0                    395540.01         851.66        464.44  **
+                                                        *********************************************************************************************
+[run.py] bench=sa_top_gl sim=icarus tests=8 failed=0

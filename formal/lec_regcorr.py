@@ -210,6 +210,23 @@ def main() -> int:
         if not only:
             continue
         sig = simulate(D[0], D[1], D[3], {k: v[0] for k, v in mp["input"].items()})
+        # a delay register: its next state depends on exactly one register (plus inputs
+        # such as the reset, which async2sync folds into every reset flop)
+        lat_var = {lit >> 1 for lit, _ in D[1]}
+        adef = {x >> 1: (y >> 1, z >> 1) for x, y, z in D[3]}
+
+        def delay(k: int) -> bool:
+            seen, st, regs = set(), [D[1][k][1] >> 1], set()
+            while st and len(regs) < 2 and len(seen) < 64:
+                v = st.pop()
+                if v in seen or v == 0:
+                    continue
+                seen.add(v)
+                if v in lat_var:
+                    regs.add(v)
+                elif v in adef:
+                    st += adef[v]
+            return len(regs) == 1 and not st
         by_sig: dict[int, list[str]] = {}
         for n in matched:
             by_sig.setdefault(sig[idx_of(n)], []).append(n)
@@ -218,7 +235,11 @@ def main() -> int:
             own = [a for a in mp["latch"].get(i, [])]
             base = {re.sub(r"\[\d+\]$", "", a).rsplit(".", 1)[-1] for a in own}
             same = [c for c in cands if re.sub(r"\[\d+\]$", "", c).rsplit(".", 1)[-1] in base]
-            r = (same or cands or [None])[0]
+            # registers that are equal in every reachable state but built differently (a delay
+            # vs. a logic function of other registers) need not be equal inductively, so a
+            # merged delay register is paired with a delay register when one is available
+            kind = [c for c in cands if delay(idx_of(c)) == delay(i)]
+            r = (same or kind or cands or [None])[0]
             if r is None:
                 print(f"  {side} latch {i} {mp['latch'].get(i, ['(unnamed)'])[:2]}: no register with the same behaviour")
                 return 2
@@ -273,6 +294,9 @@ def main() -> int:
     bld.write_aig(out_aig, outs)
     with open(out_pts, "w") as f:
         for i, n in enumerate(names):
+            f.write(f"{i} {n}\n")
+    with open(out_pts.replace("_points.txt", "_inputs.txt"), "w") as f:   # for counterexamples
+        for i, n in enumerate(bld.in_names):
             f.write(f"{i} {n}\n")
     n_const = sum(1 for o in outs if o == 0)
     print(f"compare points: {len(outs)} ({n_const} already identical by structural hashing); "
