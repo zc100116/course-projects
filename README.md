@@ -6,7 +6,7 @@
 
 [在线阅读 Markdown](outputs/12_脉动阵列_课程设计报告.md) · [单文件 HTML](outputs/12_脉动阵列_课程设计报告.html) · [实验记录索引](outputs/evidence/INDEX.md)
 
-下载 HTML 后可离线查看全部插图。8×8 和 16×16 的网表、约束、时序报告及验证日志归档在 [s6-v2](outputs/evidence/s6-v2/)。报告第 5.4 节分别列出独立形式验证与流程内置检查的结果，第 6.4 节和第 9 节说明多工艺角时序限制。
+下载 HTML 后可离线查看全部插图。8×8 和 16×16 的网表、约束、时序报告及验证日志归档在 [01_最终版_V2_8x8与16x16](outputs/evidence/01_最终版_V2_8x8与16x16/)。报告第 5.4 节分别列出独立形式验证与流程内置检查的结果，第 6.4 节和第 9 节说明多工艺角时序限制。
 
 在工程根目录重新生成索引和报告：
 
@@ -32,8 +32,8 @@ python3 scripts/md2html.py outputs/12_脉动阵列_课程设计报告.md outputs
 
 ```bash
 scripts/vm.sh make model-test                                   # 参考模型自检
-scripts/vm.sh make sim BENCH=mac_ref WAVES=1 TAG=s0-smoke       # 仿真 + 日志截图 + 波形截图
-scripts/vm.sh make pnr DESIGN=mac_ref PLATFORM=nangate45 TAG=s0-smoke   # RTL→GDS + 报告/版图收集
+scripts/vm.sh make sim BENCH=mac_ref WAVES=1 TAG=08_参考MAC流程测试       # 仿真 + 日志截图 + 波形截图
+scripts/vm.sh make pnr DESIGN=mac_ref PLATFORM=nangate45 TAG=08_参考MAC流程测试   # RTL→GDS + 报告/版图收集
 scripts/vm.sh make index                                        # 重建 outputs/evidence/INDEX.md
 ```
 
@@ -41,16 +41,16 @@ scripts/vm.sh make index                                        # 重建 outputs
 
 ## 结果留存规则
 
-每次运行都把证据存到 `outputs/evidence/<TAG>/`：
+每次运行都把证据存到 `outputs/evidence/<TAG>/`。目录按实验内容命名，详见[实验数据导航](outputs/evidence/README.md)。
 
-- `sim/`：仿真日志、日志截图（`*_sim_log.png`）、GTKWave 波形截图（`wave_*.png`）
-- `pnr_<平台>_<设计>_<变体>/`：
-  - `reports/`：综合、布局、时钟树、布线、最终时序/功耗/面积报告
-  - `logs/`：各步骤日志
-  - `results/`：最终网表、SDC、DEF、GDS
-  - `images/`：OpenROAD 版图截图、KLayout 渲染的 GDS、报告截图
+- `仿真日志与波形/`：仿真日志、日志截图（`*_sim_log.png`）、GTKWave 波形截图（`wave_*.png`）
+- `8x8_综合与布局布线_V2_1.2ns/` 等实现目录：
+  - `分析报告/`：综合、布局、时钟树、布线、最终时序/功耗/面积报告
+  - `运行日志/`：各步骤日志
+  - `最终设计文件/`：最终网表、SDC、DEF、GDS
+  - `版图与报告截图/`：OpenROAD 版图截图、KLayout 渲染的 GDS、报告截图
 
-GDS、DEF、ODB、SPEF、FST 等大文件只保存在本地，不提交到 git。
+[下载 V2 最终设计文件（8×8 和 16×16）](https://github.com/zc100116/course-projects/releases/tag/advanced-digital-ic-v2.0)。每个 ZIP 包含 GDS、DEF、SPEF、网表、SDC 和 SHA-256 校验清单。ODB、FST 等中间文件保留在虚拟机上。
 
 ## 环境说明（虚拟机上的两处特殊处理）
 

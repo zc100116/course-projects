@@ -5,7 +5,7 @@
 
 - covers the Markdown used in the report: headings, paragraphs, blockquotes, pipe tables,
   fenced code, (nested) lists, images, **bold**, `code`, horizontal rules
-- every image is embedded as base64; if evidence/report_img/<name> exists (a reduced copy
+- every image is embedded as base64; if evidence/09_报告用压缩图片/<name> exists (a reduced copy
   made for the report) it is used instead of the full-size file
 - no external URL of any kind (scripts, styles, fonts, images all inline)
 - table of contents from the ## / ### headings, figures numbered automatically
@@ -86,7 +86,7 @@ class Conv:
 
     def image(self, alt: str, src: str) -> str:
         p = self.root / src
-        small = self.root / "evidence" / "report_img" / p.name
+        small = self.root / "evidence" / "09_报告用压缩图片" / p.name
         f = small if small.exists() else p
         if not f.exists():
             raise SystemExit(f"image not found: {src}")

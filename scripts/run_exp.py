@@ -22,8 +22,10 @@ import pathlib
 import subprocess
 import time
 
+from evidence_paths import implementation_dir
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-TAG = "s2-exp"
+TAG = "05_乘法器与加法器方案对比"
 EVID = ROOT / "outputs" / "evidence" / TAG
 CLOCKS = {"t1p5": 1.5, "t0p9": 0.9}
 
@@ -73,12 +75,12 @@ def cmd_run(a) -> None:
 
 # ------------------------------------------------------------------ report
 def metrics(variant: str) -> dict | None:
-    d = EVID / f"pnr_nangate45_exp_{variant}"
-    f = d / "logs" / "6_report.json"
+    d = EVID / implementation_dir("nangate45", "exp", variant)
+    f = d / "运行日志" / "6_report.json"
     if not f.exists():
         return None
     r = json.loads(f.read_text())
-    s = json.loads((d / "logs" / "1_synth.json").read_text()) if (d / "logs" / "1_synth.json").exists() else {}
+    s = json.loads((d / "运行日志" / "1_synth.json").read_text()) if (d / "运行日志" / "1_synth.json").exists() else {}
     g = lambda k: r.get(k, float("nan"))
     clk = CLOCKS[variant.rsplit("_", 1)[1]]
     ws = g("finish__timing__setup__ws")
@@ -99,7 +101,7 @@ def metrics(variant: str) -> dict | None:
 
 
 def _drc(d: pathlib.Path) -> int:
-    f = d / "reports" / "5_route_drc.rpt"
+    f = d / "分析报告" / "5_route_drc.rpt"
     return sum(1 for l in f.read_text().splitlines() if "violation type" in l.lower()) if f.exists() else -1
 
 
